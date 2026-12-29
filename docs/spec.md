@@ -13,15 +13,82 @@ These decisions clarify the [MVP intent](intent.md) and apply across all five se
 | A new lead may have no company yet | Assign contacts without a company to the “independant” organization. Require an organization and a main contact from that organization for a deal. |
 | Offline startup depends on local assets and installed packages | Allow a one-time online setup. Bundle fonts and assets locally. Verify subsequent starts with external networking disabled and loopback available. |
 
-## Scope and release goal
+## 1. Product and scope
+
+**Folio is the selected design for the MVP.** Use the [Dashboard](mockups/folio-dashboard.html) and [Pipeline](mockups/folio-pipeline.html) as visual references. Their [shared styles](mockups/assets/screens.css) show spacing and typography. The [brand](../.codex/skills/brand/SKILL.md) governs visual choices. This specification defines behavior, including interactions absent from the static pages. Harbor and Horizon remain alternatives for reference only.
+
+| Reader | Start here |
+| --- | --- |
+| Product and design | [Folio](#2-folio-design-system), [screen behavior](#3-screens-and-workflows) |
+| Engineering | [Business rules](#4-business-rules), [storage](#5-data-model-and-integrity), [application design](#6-application-design), [API](#7-json-api) |
+| Operations and QA | [Local operation](#8-local-operation), [verification](#9-verification-and-release) |
+
+### User and outcome
 
 One salesperson runs Accountable on one computer. They land on Dashboard, open Pipeline in one click, update a deal and see the same figures, order and history everywhere, even after restarting offline. The local database is the source of truth.
 
 The MVP excludes sign-in, accounts, shared access, remote hosting, user attribution, dark mode, phone layouts, AI, email, calendar and phone integrations, other currencies, extra reports, tags, custom fields, configurable stages, import and export. ERP and team workflows are future work.
 
-## Screens and interaction
+### Daily journey
 
-Use a persistent left navigation rail in this order: Dashboard, Organizations, Contacts, Deals, Pipeline. Give each section and record a browser route. Preserve list search, sorting and filters when returning from a record. Open create and edit forms in a side panel. Keep input on validation or save failure and identify the field or action that needs attention.
+1. **Plan the day.** Check the forecast, review late work and open a follow-up from Dashboard. Its link opens the record that owns the activity.
+2. **Capture a lead.** Add the contact, choose a company if known and log a call with a due date. Find it again under the Lead filter.
+3. **Track a sale.** Create a deal for that person. Move it through Pipeline or edit it from Deals. Both paths change the same record.
+4. **Review the outcome.** Close the deal, verify the chart and inspect its timeline. A correction to the actual date can move a win between months. Reopening returns the deal to active work.
+
+A successful release meets all ten [intent acceptance criteria](intent.md#success-criteria). A salesperson can complete the journey without internet access, a second data entry step or manual reconciliation.
+
+## 2. Folio design system
+
+### Desktop layout
+
+[Folio Dashboard screenshot](mockups/folio-dashboard.png) · [Folio Pipeline screenshot](mockups/folio-pipeline.png)
+
+| Element | Specification at desktop width |
+| --- | --- |
+| Shell | Fixed 180 px white left rail. Main area on Mist `#F0F4F5` with 24 px outer padding. Keep the route title, date and primary action on one row with 18 px below. |
+| Rail | Use the three-color Accountable mark and wordmark. Left-align 14 px labels and outline icons. Active section has Midnight fill, light text and a rounded rectangle. Include the local save indicator at the bottom. |
+| Panels | White, 11 px corner radius, 19 px vertical and 22 px horizontal padding, 14 px gaps. Avoid outlines, edge stripes, gradients and a rule across the page top. Use spacing to group content. |
+| Type | Instrument Sans for titles (30 px bold), panel headings (21 px bold), body (15 px), controls (14 px) and secondary copy (13 px). JetBrains Mono for identifiers, dates, percentages and amounts. Use Instrument Serif only for occasional editorial accents. Bundle fonts and outline icons locally. |
+| Summary | Three adjacent tiles in the same order on Dashboard and Pipeline. Use relative widths 1.15, 1.15 and 0.85. Set 14 px labels above 32 px semibold figures, with a large line icon aligned right. Use a briefcase, target and stack respectively. |
+| Dashboard grid | Two aligned columns, 1.35 to 1, right column at least 390 px. Pair the sales chart with stage value, then follow-ups with recent activity. Keep section headings visible while scrolling long feeds. |
+| Pipeline grid | Six equal lanes, minimum 182 px each, 10 px gutters. Sticky 10 px radius headers with 11 by 13 px padding. White cards use 9 px radius, 12 by 13 px padding and 7 px vertical gaps. |
+| Smaller laptops | At 1320 px and below reduce main padding to 20 px, summary figures to 27 px and icons to 30 px. Keep the rail labeled. Scroll wide tables and board within their own area. If the chart columns cannot fit at 490 and 352 px, stack them in reading order. Wrap long names and preserve complete amounts and dates. |
+
+### Color, content and controls
+
+| Role | Folio treatment |
+| --- | --- |
+| Open value, New, primary action | Sea Green `#06D6A0` |
+| Expected revenue, Qualified, secondary emphasis | Marigold `#FFC145` |
+| Open deals, Proposal, tertiary emphasis | Coral `#F78C6B` |
+| Negotiation and information | Cerulean `#118AB2` |
+| Late and destructive action | Raspberry `#EF476F`, plus an icon and explicit text |
+| Won and Lost | Sea Green check and Won label, neutral Sea Mist `#CDD8DB` and Lost label |
+| Text | Midnight `#073B4C` on light surfaces and the first three fills. Sea Mist on dark surfaces. Use white on solid information and alert fills. Darken colored small text on white for readability. |
+
+Use saturated fills for summary tiles. Mix each lane color at 31% with white for the header, keeping Midnight labels and white count badges. Use short business labels, sentence case and no exclamation marks. Display USD as **$12,500** or **$12,500.50** when cents matter. Use **USD** in chart legends and currency input labels. Right-align numeric table cells. Abbreviate money only on axes. Show the year on cross-year dates and expose the full date to assistive technology.
+
+### Interaction and accessibility
+
+- Use semantic navigation, real links for records, labeled inputs and buttons. Indicate the active route and sorted column programmatically. Provide a visible focus ring and an accessible name for each icon-only action.
+- Keep all actions available by keyboard. Tab follows visual order. Focus a panel heading or first field on open, keep modal focus inside and restore focus to the trigger on close. Escape cancels a drag or requests dismissal of the top panel.
+- Show errors in text beside the affected field, focus the first error and announce save results and moves. Pair status colors with words or symbols. Check contrast at actual text sizes and use darker variants where needed.
+- Give chart values an equivalent data table and keyboard-accessible details. Keep animation optional and respect reduced motion.
+
+## 3. Screens and workflows
+
+### Navigation and routing
+
+| Rail entry in display order | Route | Record route |
+| --- | --- | --- |
+| Dashboard | `/` | Landing page |
+| Organizations | `/organizations` | `/organizations/:id` |
+| Contacts | `/contacts` | `/contacts/:id` |
+| Deals | `/deals` | `/deals/:id` |
+| Pipeline | `/pipeline` | Cards link to `/deals/:id` |
+
+Support direct loads, refresh and browser Back. Keep search, status, sort key and direction in the list URL. Restore scroll and focus when returning from a record, including the originating card. For a missing record, explain that it is unavailable and offer its list. Use the computer’s local date in the heading.
 
 ### Dashboard
 
@@ -30,12 +97,16 @@ Place **Open pipeline** beside the page title. At laptop width keep the action, 
 | Position | Content and behavior |
 | --- | --- |
 | Top row | Open value and expected revenue, with an open deal count. Link to Pipeline. |
-| Middle left, wide | Line chart of revenue won in USD and aligned bar chart of deals won. Use the same six calendar months ending this month, oldest first. Include zero months. Show exact month, amount and count on hover or focus. |
+| Middle left, wide | A dark green line with point markers and amount labels above an aligned Coral bar chart with deal counts inside the bars. Label the series Revenue won (USD) and Deals won. Use the same six calendar months ending this month, oldest first. Include zero months. Show exact month, amount and count on hover or focus. |
 | Middle right | Four horizontal funnel bands in open stage order. Scale each width to the largest current stage value. Show stage, count and USD value even when zero. |
 | Lower left | Follow-ups grouped into Overdue, Today and Upcoming, earliest due first. Include every unfinished dated activity, its owner link, description, date and Mark done action. |
 | Lower right | Ten most recent activities and stage changes across all records, newest first. Show time, description and a link to the contact or deal. |
 
 Count each currently Won deal once in the month of its actual close date. Sum its full current value for revenue won. Changing a win’s actual close month moves both its count and revenue to the new month. Exclude Lost and open deals. Recalculate after edits, deletion, closing and reopening. Show zero totals, empty charts with labeled axes and helpful empty lists when there is no data.
+
+Use a shared month axis. Calculate the window from the first day of the month five months ago through the end of this month, including year boundaries. Plot revenue and count on independent scales starting at zero. Display a zero count above the baseline if the bar has no height. The four stage tracks are left-aligned, 13 px high, with each width equal to its open value divided by the maximum. When all four values are zero, render only the empty tracks.
+
+Follow-up rows have a completion checkbox, description, linked record name and right-aligned due date. Show the total unfinished count in the heading. Omit empty groups. Activity rows use a type icon, linked record name, description and time today or date for older entries. A stage change in recent activity must use the same wording as the deal timeline. Open the relevant contact or deal on selection.
 
 ### Lists and record pages
 
@@ -49,11 +120,36 @@ Every table, including related tables, supports case-insensitive substring searc
 
 Contacts has an All, Lead, Qualified or Customer status filter. A lead is a contact. When no company is selected, assign the contact to the shared “independant” organization. Create that organization if missing. Show it in the contact list and allow reassignment when the company becomes known. Changing a deal stage leaves contact status unchanged. Show “Late” with a visible alert and expected date on both the row and card when an open deal is past its expected date. Today is on time. Closed deals show their actual close date. Editing this date leaves the expected date and stage history intact. Reopening clears the actual date and uses the saved expected date to determine lateness.
 
-### Pipeline and deal editing
+### List controls and record forms
+
+Use the same white Folio panel for each list. Put search and filters at the left, record count and a Sea Green Add action at the right. Keep row actions separate from the name link. Default organization and contact sorting to name ascending and Deals to close date ascending. Toggle ascending and descending on repeated selection. Use chronological stage order for stages, empty values last and ID as a stable tie break. Search ignores surrounding whitespace. Clear filters restores the full current collection.
+
+Use a right-side form panel, about 440 px wide, with record type and action in the heading, labeled fields, a scrollable body and visible Cancel and Save controls. Display required fields explicitly. A successful create returns to the originating view and identifies the saved record. When filters hide the new row, offer to open it. Cancel leaves the database untouched. Confirm before discarding unsaved fields. Keep entered values after a validation failure.
+
+| Form | Field order and behavior |
+| --- | --- |
+| Organization | Name, website, industry, notes. Show contacts and deals as separate related tables on the detail page. |
+| Contact | Name, status, organization, job title, email, phone. Default Lead. An empty company selection explains the “independant” assignment before saving. Show contact details, linked deals and timeline. |
+| Deal | Name, organization, main contact, value (USD), expected date, stage, probability, actual date when closed. Filter the contact selector to the chosen organization. Clear an incompatible selection on company change. Offer Add contact with that company prefilled when none exists. Return to the unfinished deal after saving the contact. |
+| Activity | Parent shown read-only, type, description, local occurrence date and time, optional follow-up date, completion when dated. Show the saved entry at its chronological position. |
+
+On detail pages put the name, status or stage, Edit and Delete above the content. Show Log activity next to the contact or deal timeline. Offer only legal moves on the deal page. A user changing a deal’s organization must submit a compatible main contact in the same save. For a blocked contact reassignment, link to all deals requiring a different main contact first.
+
+### Pipeline
 
 Show open value and expected revenue above six columns. Each header shows stage, count, total value and expected revenue for its own cards. Closed columns use their fixed probabilities and contribute nothing to the board's open totals. Keep headers visible while scrolling. Allow horizontal scrolling when six readable columns cannot fit.
 
 Cards show deal name, organization, USD value, probability, close date and any Late indicator. Select a card to open its deal. Put **Add deal** in New. Both creation paths start at New with its default probability and append to that column.
+
+Card reading order follows Folio. Put the USD amount opposite the probability badge, then bold deal name, muted company and a calendar icon with date. For a late deal use a warning icon and Raspberry Late badge. Keep the same cue on its Deals row. In the header place stage and count above the total, followed by Expected and a right-aligned amount. Keep empty columns visible with zero amounts and a usable drop area. Never filter closed columns to the chart period.
+
+**Pointer flow.** A click opens the record. Once dragging starts, retain a placeholder, show eligible lanes, and scroll near the board edges. Select the gap according to the pointer’s position relative to each card midpoint. A drop outside the board or Escape cancels without a write.
+
+**Keyboard flow.** Focus a card and press Space to pick it up. Left and Right visit allowed columns in board order. Up and Down change the insertion position. Space commits and Escape cancels. Announce the destination, position and result, returning focus to the card. Enter on an idle card opens the deal.
+
+## 4. Business rules
+
+### Deal lifecycle
 
 | Current stage | Default | Allowed destinations |
 | --- | ---: | --- |
@@ -70,6 +166,17 @@ Show an insertion marker before, between or after cards, including in an empty c
 
 Update cards and totals immediately on a valid drop. Disable overlapping moves while saving. On failure restore the last saved state and show the reason. Rejected changes must leave stage, position, dates, probability, totals and history intact.
 
+### Dates and history
+
+| Operation | Stored changes and reporting effect |
+| --- | --- |
+| Create | Save New at 5%, expected date required, actual date and last open stage empty. Creation produces no stage-change event. |
+| Advance or lose | Read the source from storage. Advancing between open stages preserves the expected date and leaves closure fields empty. Capture the source open stage on closure and set actual date to local today. Preserve the expected date. A loss removes open value and contributes no win. |
+| Win | Only from Negotiation. Remove from open counts and forecast. Add one win and full face value in the actual close month. |
+| Edit a closed deal | Permit actual date correction and ordinary details. Keep the expected date intact. A value or actual date correction recomputes reports without changing the original event timestamp. |
+| Reopen | Use the stored last open stage, clear actual date and last open marker, retain expected date, restore stage probability and recalculate Late. Reverse the current win if applicable. Keep prior events. |
+| Reorder | Preserve all business fields and events. A drop in the same gap is a no-op. |
+
 ### Activities and deletion
 
 Log a Note, Call or Email against exactly one contact or deal. Default the time to now. Allow editing and deleting manual entries and setting or clearing a follow-up date. Show entries newest first by occurrence time, with a stable tie break. Merge stage events into the deal timeline and recent activity. Log each move once, including reopening.
@@ -78,7 +185,17 @@ An unfinished dated activity is a dashboard task. Marking it done from either vi
 
 Every Delete action opens a confirmation naming the record and counting affected links, timeline entries and unfinished tasks where applicable. Explain any block before offering deletion. For example, “Acme has 2 contacts and 1 deal. Reassign or delete them first.” For an eligible deal, “Delete Spring renewal and its 4 timeline entries, including 1 open follow-up? The company and contact will stay.” Cancel changes nothing. Recheck dependencies at save time.
 
-## Data and calculations
+Completion is available only for a dated follow-up. Adding a date starts unfinished. Preserve completion when editing the description. A newly scheduled follow-up on a completed activity starts unfinished when the date changes. Tasks are projections of activities, so repeated edits cannot create duplicate tasks. A deal activity stays on that deal when its main contact changes.
+
+| Delete target | Blockers | Removed together on confirmation |
+| --- | --- | --- |
+| Organization | Any contact or deal, including closed deals | Organization only |
+| Contact | Any deal naming it as main contact | Contact and its manual activities |
+| Deal | None | Deal, manual activities and stage events. Compact its column and recalculate totals. |
+| Manual activity | None | That activity and its derived task |
+| Stage event | No standalone action | Removed only with its deal |
+
+## 5. Data model and integrity
 
 Each record has a stable ID. Trim text and reject blank required names and descriptions. Validate supplied email and website formats. Optional fields may be empty.
 
@@ -92,30 +209,120 @@ Each record has a stable ID. Trim text and reject blank required names and descr
 
 Store money in integer cents. Round each deal's value times its probability divided by 100 to the nearest cent, half up, then sum those amounts for expected revenue. Sum face values for total value. Use the same calculation in every view. Store calendar dates without a time zone and event timestamps in UTC. Use the computer's local calendar for display, monthly buckets, lateness and follow-ups. Refresh date-sensitive labels at local midnight and on return to the app.
 
-## Visual design
+### Persistence contract
 
-Follow the [Accountable brand](../.codex/skills/brand/SKILL.md). Use light mode on laptop and desktop. Set white rounded cards and panels on `#F0F4F5` with generous spacing, no outlines, one-edge decorations or page-top rule. Use solid fills. Use Midnight `#073B4C` for text on light surfaces and Sea Mist `#CDD8DB` on dark surfaces.
+Use integer primary keys generated by the database. The names below are shared by storage and JSON unless explicitly described as derived. All fields are required unless marked with `?`. Missing optional text is stored as null. Store user-entered descriptions as plain text and render them as text.
 
-Use Instrument Sans for headings and body, JetBrains Mono for numbers, currency and identifiers, and Instrument Serif only for an occasional quote or tagline. Right-align monetary columns. Always include currency, for example **USD 12,500.00**. Use short, plain business labels.
+| Table | Fields besides `id` | Constraints |
+| --- | --- | --- |
+| `organizations` | `name`, `website?`, `industry?`, `notes?` | Website uses HTTP or HTTPS. Resolve the shared “independant” name after trimming and case folding. Avoid duplicates during assignment. |
+| `contacts` | `organization_id`, `name`, `status`, `email?`, `phone?`, `job_title?` | Existing organization. Status is lead, qualified or customer. Preserve phone punctuation and leading zeroes. |
+| `deals` | `organization_id`, `main_contact_id`, `name`, `value_cents`, `stage`, `probability`, `expected_close_date`, `actual_close_date?`, `last_open_stage?`, `position` | Nonnegative integer cents. Reject input beyond two decimal places. Open deals have neither closure field. Closed deals require both. Won requires Negotiation as last open stage. |
+| `activities` | `contact_id?`, `deal_id?`, `type`, `description`, `occurred_at`, `follow_up_date?`, `done` | Exactly one parent. Type is note, call or email. Require a date when done. |
+| `stage_events` | `deal_id`, `from_stage`, `to_stage`, `occurred_at` | Distinct valid stages. Append only through the move operation. Store stage codes and render the message from their labels. |
 
-Use Sea Green `#06D6A0` for primary actions, Marigold `#FFC145` for secondary and Coral `#F78C6B` for tertiary, all with Midnight text. Use Cerulean `#118AB2` for information and Raspberry `#EF476F` for alerts with white text. Apply those five colors in that order for adjacent series. Use the first four for open stages, a labeled Sea Green check for Won and a neutral Lost label. Darken green and gold when used as small text on light surfaces. Pair color with labels or icons, provide visible keyboard focus and give charts accessible text equivalents.
+Use foreign keys with restricted deletion for organization and main contact links. Enforce company membership on both sides of every edit. Remove owned activities and events in the parent deletion transaction. Resolve the shared fallback organization and create the contact in one transaction. If an unused fallback was deleted, recreate it on the next unassigned contact.
 
-## Implementation design
+Index contacts by organization, deals by organization and main contact, activities by each parent and occurrence time, unfinished tasks by due date, and events by deal and time. Keep a unique ordered pair of stage and position. Use a temporary non-overlapping position range during renumbering to avoid transient duplicate positions.
+
+### Derived values
+
+- **Expected cents** = integer quotient of `(value_cents × probability + 50) / 100`. For example, a $0.10 New deal contributes $0.01. Two such deals contribute $0.02. Avoid floating-point amounts in the API and database.
+- **Board totals** sum only New, Qualified, Proposal and Negotiation. Won column expected value equals face value. Lost column expected value is zero. Neither column contributes to the three summary tiles.
+- **Calendar rules** use the backend computer’s local date as the shared business date. Use date-only values for close and follow-up dates. Convert activity timestamps from local input to UTC once. Group wins by actual date, even if the event occurred in another month.
+- **Ordering** uses ascending position from zero per stage. Timeline and recent activity use descending occurrence time, then stage events before manual entries, then descending ID. Follow-ups use due date then ID ascending.
+- **Recomputation** derives totals, lateness, tasks and charts from current records. Never persist a separate editable forecast, chart series or dashboard task.
+
+## 6. Application design
 
 Follow [TECH_STACK.md](TECH_STACK.md). Use Node.js 26 (24+ supported), TypeScript, React and Vite in the `frontend/` npm workspace. Prefer TanStack Table, Recharts and dnd-kit for tables, charts and sortable cards. Bundle dependencies, fonts and icons locally. Bind both services to loopback. Use a relative JSON API under `/api` forwarded to FastAPI during development.
 
 Use Python 3.12 with uv in `backend/`, with `pyproject.toml` and `uv.lock` at the root. Use SQLAlchemy Core exclusively for database access, with a persistent local SQLite file and enforced relationships. Keep validation, transitions, aggregation and deletion rules in backend services shared by all views.
 
-| API surface | Responsibility |
+### Responsibilities and data flow
+
+| Boundary | Ownership |
 | --- | --- |
-| Organizations, contacts, deals and activities | Collection reads and creates, individual reads, edits and deletes. Return linked records or IDs and deletion impact. Read small local lists into the client for sorting and filtering. |
-| Deal updates | Accept an optional target stage and insertion position. Use the same update operation for form saves, moves and reorders. Validate against persisted state before writing. |
-| Pipeline and dashboard reads | Return ordered cards and aggregates, monthly series, stage values, tasks and recent activity as appropriate. |
-| Contact and deal timelines | Return ordered manual activities and applicable system events. |
+| React shell | Routes, rail, focus restoration, URL filters, local date refresh, shared typography and components. |
+| Feature views | Summary tiles, sales chart, stage bands, task list, activity feed, record tables, editor panels, timeline and sortable board. Reuse the same Deal editor and summary components across routes. |
+| Client data layer | Typed requests, pending states, cached reads, optimistic board preview and refresh after writes. Use server IDs as stable keys. Keep drafts and drag state local. |
+| FastAPI routes | Parse JSON, validate types, translate service errors, return read models and expose a consistent schema. |
+| Domain services | Enforce lifecycle, relationships, dates, deletion impact and calculations. Apply edits against the stored source state. |
+| Storage | SQLAlchemy Core tables, transaction boundaries, ordered reads and sample data initialization. Keep database access out of views and route handlers. |
 
-In one transaction remove the moving ID from its source order, insert at the requested zero-based index in the resulting destination list, renumber affected columns, save deal changes and write any event. Roll back the whole operation on failure. Commit deletions and dependent cleanup together. After each successful mutation refresh affected lists, details, timelines, board and dashboard from persisted data. Show actionable errors with a retry option for failed reads.
+### Atomic deal update
 
-### Startup and sample data
+1. Read the deal and affected column orders in one write transaction. Validate the complete proposed record, target and index before any persistent change.
+2. Remove the moving ID, then interpret the destination index in the remaining list. For example, moving B to index 2 in A, B, C, D gives A, C, B, D. Allow indices from zero through the remaining destination size inclusive.
+3. Insert once, write contiguous positions and preserve other cards’ relative order. An ordinary edit without a move retains position. New or cross-column moves without an index append.
+4. Only when stage changes, set the destination probability and closure fields and append one event. Persist all changes together. A failed step rolls back the entire operation.
+5. Replace the preview with committed data. Refresh Pipeline, Dashboard, Deals, affected detail pages and related lists. Activity writes refresh the parent timeline and Dashboard. Organization and contact edits refresh every view showing their names.
+
+### Failure and recovery
+
+| State | User experience and recovery |
+| --- | --- |
+| First read | Reserve the page layout while loading. Show a retry action on failure. Never show zero sales as a substitute for an unavailable response. |
+| Empty | Show Add on an empty list or New column. Use “No follow-ups due” and “No recent activity” for empty feeds. Keep all six lanes and all six months. |
+| Saving | Show Saving and prevent duplicate submission. Show Saved locally only after a commit or successful initial load. |
+| Validation or rejected move | Preserve the draft or restore the previous board and announce the reason. Display dependency links for blocked actions. |
+| Unknown write result | If the connection breaks before confirmation, show “Couldn’t confirm save”. Reload affected records before offering another attempt. Avoid blindly replaying creates or moves. |
+| Refresh failure after commit | Retain the successful save. Flag stale views and retry the read without resubmitting the change. |
+| Storage unavailable | Report the database path and action needed. Preserve the existing file. Do not reset or reseed on a read, schema or write failure. |
+
+## 7. JSON API
+
+All paths below are relative to `/api`. Use snake_case fields, lowercase stage and status codes, integer IDs, integer cents and whole percentages. Dates use `YYYY-MM-DD` and timestamps use ISO 8601 with UTC offset. Return objects for individual resources and `{ "items": [...] }` for lists. Accept partial edits with PATCH. An omitted field stays unchanged and explicit null clears a nullable field where allowed.
+
+### Record endpoints
+
+In this table `{resource}` means `organizations`, `contacts`, `deals` or `activities`. Use the fields in section 5. IDs, last open stage, event timestamps and calculated fields are server-owned. Only the move operation can set card order.
+
+| Method and path | Contract |
+| --- | --- |
+| GET `/{resource}` | Full small local collection. Support `organization_id` for contacts and deals, `main_contact_id` for deals. Include related names and counts needed for table display without per-row requests. |
+| POST `/{resource}` | Create, returning 201 and the saved record. A null or omitted contact organization resolves to “independant”. Deal creation accepts only New with its default probability. Reject other initial stages. |
+| GET `/{resource}/{id}` | Return the record and linked identifiers and names. Use filtered collections for related tables. |
+| PATCH `/{resource}/{id}` | Return 200 and the updated record. For a deal accept `stage` and optional `position` in the same request as other edits. For a manual activity keep the parent fixed. |
+| GET `/{resource}/{id}/deletion-impact` | Return `allowed`, blockers with counts and related routes, and counts for affected activities, stage events and unfinished tasks. |
+| DELETE `/{resource}/{id}` | Recheck impact inside the transaction. On success return 204. A new blocker returns 409 and current impact. |
+
+### Screen endpoints
+
+| Read | Response |
+| --- | --- |
+| GET `/pipeline` | `today`, `summary` and six ordered `columns`. Each column supplies stage, default probability, count, value cents, expected cents and ordered cards. Cards include deal fields, organization name, display date, late flag and allowed destination stages. |
+| GET `/dashboard` | Same `today` and `summary`, six chronological `months` with month, won count and won cents, four ordered open `stages` with counts and values, all unfinished `follow_ups` and up to ten `recent` entries. |
+| GET `/contacts/{id}/timeline` or `/deals/{id}/timeline` | Ordered items with `kind` (activity or stage_event), ID, parent type and ID, parent name, occurrence time and type-specific fields. Use kind and ID together as the entry key. |
+
+Read each dashboard or board response from one consistent database snapshot. Both summary objects contain `open_count`, `open_value_cents` and `expected_cents`. To mark a task done, PATCH its activity with `{"done":true}`. Stage history has no public write endpoint.
+
+### Worked request
+
+For a move into the second slot of Negotiation, send `PATCH /api/deals/42` with this body.
+
+```json
+{
+  "stage": "negotiation",
+  "position": 1
+}
+```
+
+For a Proposal deal, the server returns the full saved deal with probability 70 and position 1. A rejected Proposal to Won request returns HTTP 409 with this shape.
+
+```json
+{
+  "error": {
+    "code": "invalid_transition",
+    "message": "Move this deal to Negotiation before marking it Won.",
+    "fields": { "stage": "Choose Negotiation or Lost." }
+  }
+}
+```
+
+Use 404 for missing records, 409 for conflicts with stored state and 422 for invalid fields, incompatible links or out-of-range indices. Include a stable code, a readable message and field errors when applicable. Return a safe error on unexpected failure. Keep stack traces and private CRM content out of browser errors.
+
+## 8. Local operation
 
 Document prerequisites, setup, local URL and these root commands in [STATUS.md](STATUS.md) when implemented. Keep the course README unchanged. Use cross-platform scripts with no network fetch on normal startup.
 
@@ -127,7 +334,46 @@ Document prerequisites, setup, local URL and these root commands in [STATUS.md](
 
 Use fictional companies in several industries, all contact statuses, every stage, multiple cards per open stage, wins and losses spread over recent months, future and late closes, notes, calls, emails and completed, overdue, today and upcoming tasks. Generate dates relative to initialization. Include coherent stage histories and saved last open stages so sample deals can be reopened.
 
-## Release checks
+### Installation, storage and reset
+
+- Use one online setup to install the pinned project dependencies and local assets. Document the supported Node.js, Python, uv and Chrome prerequisites in STATUS. Normal startup must use installed packages without fetching dependencies or external fonts.
+- Resolve the database location from the project root, independent of the launch directory. Use a git-ignored local file such as `data/accountable.sqlite3`. Print the resolved location at startup. Keep user records out of source control and routine logs.
+- On a new file, initialize schema, schema version and seed rows together. On an existing file, verify compatibility before accepting writes. A mismatch must give a recovery message. Never infer a fresh installation from an empty table.
+- Launch services together and print the local URL once ready. If a port is busy or either service fails, identify the problem and stop the companion process. A normal stop must release both ports.
+- For a reset, document stopping the app first. Print the target file and destructive effect. Commit replacement only after validating relationships, positions and history. Roll back on failure. Expose reset only through the local command.
+- Use a separate temporary database for each independent test run. Refuse to initialize test fixtures against the user database. Verify that running the entire suite leaves an existing user record unchanged.
+
+### Seed and mockup distinction
+
+Folio’s dates and figures are illustrative. Keep sample data useful whenever the user starts the product. The visual reference shows only December’s Won cards alongside six months of chart data. In the app, every plotted win must exist as a deal and appear in Won, including older wins below the fold. Do not hard-code chart points or restrict the board to the latest month.
+
+## 9. Verification and release
+
+### Reference scenario from Folio
+
+Use the 15 open cards in the [Folio board](mockups/folio-pipeline.png) as a deterministic test fixture. With the example clock set to December 29, 2026, Annual renewal and Retail pilot are late. The closed cards do not affect these figures.
+
+| Stage | Count | Face value | Expected revenue |
+| --- | ---: | ---: | ---: |
+| New | 5 | $120,000 | $6,000 |
+| Qualified | 4 | $90,000 | $13,500 |
+| Proposal | 3 | $68,000 | $34,000 |
+| Negotiation | 3 | $50,000 | $35,000 |
+| **Open** | **15** | **$328,000** | **$88,500** |
+
+Move Warehouse fit-out ($36,000) from Proposal to the gap between West coast launch and Platform renewal. Proposal becomes two deals worth $32,000 with $16,000 expected. Negotiation becomes four worth $86,000 with $60,200 expected. The summary remains at 15 deals and $328,000 while expected revenue rises by $7,200 to **$95,700**. Verify the card at index 1, probability 70%, one new timeline entry and the same totals after an offline restart.
+
+### Coverage by requirement
+
+| Intent criteria | Automated coverage | Evidence for release |
+| --- | --- | --- |
+| 1, 2 — startup, persistence, reset | Integration tests for new, empty and existing databases. Browser tests for all list actions. | First-run and restart results on each supported OS, plus reset and isolation checks. |
+| 3 — linked records | Relationship validation, status filter, combined search and sort, navigation and blocked deletion. | Walk a company to a contact to a deal and back with filters intact. |
+| 4, 8, 9 — pipeline | Parameterize all source and destination combinations, including Lost from every open stage. Test index boundaries, failures and date rollovers. | Exercise the reference move, editor, keyboard and pointer routes, then restart. |
+| 5, 6 — activity and reporting | Unit tests for task states, date buckets, rounding and event order. Compare dashboard and board responses to known fixtures. | Confirm totals, group membership and timeline after edits and reopenings. |
+| 7, 10 — usability and visual review | Component tests for keyboard focus and view states. Browser tests for navigation, layout and console errors. | Compare to Folio at 1366 × 768 and 1600 × 1000. Inspect other screens, blank states, long names, error messages and scrolling by eye. |
+
+### End-to-end checklist
 
 Use pytest for backend rules and persistence, Vitest for UI behavior and Playwright Test in `e2e/` with installed Google Chrome for complete workflows. Run the following checks against an isolated database.
 
@@ -138,3 +384,5 @@ Use pytest for backend rules and persistence, Vitest for UI behavior and Playwri
 5. Check late, today and future dates on cards and rows. Log, edit and delete all activity types on both parent types. Complete and reopen tasks. Verify dashboard groups, newest-first history and local date boundaries.
 6. Reconcile charts and forecasts against known data, including rounding, empty months, closing, reopening and deletion. Edit a win’s actual close date into the previous month. Verify its count and revenue move together. Reopen it and verify both disappear, the expected date returns and both stage events remain. Repeat with a loss and verify won totals stay unchanged.
 7. Before release, have a person repeat the workflows in a real browser, inspect every section and action against the brand at laptop and desktop widths, check keyboard access and confirm a clean browser console. Record findings and resolve defects before sign-off.
+
+Record the tested revision, operating system, browser, viewport, test results, manual findings and remaining issues in [STATUS.md](STATUS.md). Mark the MVP complete only after all ten intent criteria pass.
