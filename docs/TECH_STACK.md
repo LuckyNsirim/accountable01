@@ -7,7 +7,9 @@ The frontend gets its data from the backend's JSON API. The backend keeps the da
 
 Prefer popular, well-supported libraries to custom code, such as for the data tables, the charts and the drag-and-drop pipeline. Don't hand-roll what a mature library does well.
 
-For now it runs locally. Later, Supabase will provide sign-in and the database, and the app will be deployed to Render.
+Use a [feature-oriented modular monolith](spec.md#feature-packages-and-dependencies). The React frontend and FastAPI backend form one local product with one SQLite database. Group business logic and endpoint calls by feature. Keep cross-feature infrastructure small and dependencies acyclic.
+
+Supabase sign-in and storage and deployment to Render are future work. Keep the local schema versioned and defer provider-specific packages until that work begins.
 
 Commands are npm scripts in a `package.json` at the repo root, with `frontend/` as an npm workspace, so they work the same on Mac, Linux and Windows:
 

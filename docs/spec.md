@@ -241,6 +241,29 @@ Use saturated fills for summary tiles. Mix each lane color at 31% with white for
 
 <a id="spec-086"></a>[SPEC-086](plan.md#track-spec-086) Use Python 3.12 with uv in `backend/`, with `pyproject.toml` and `uv.lock` at the root. Use SQLAlchemy Core exclusively for database access, with a persistent local SQLite file and enforced relationships. Keep validation, transitions, aggregation and deletion rules in backend services shared by all views.
 
+### Feature packages and dependencies
+
+<a id="spec-137"></a>[SPEC-137](plan.md#track-spec-137) **Backend ownership.** Build a modular monolith with one FastAPI application and one local database. Register routers in `backend/main.py` and keep runtime settings in `backend/config.py`. Group code by capability. Within each record package, `routes.py` handles HTTP, `schemas.py` defines the wire format and `service.py` applies business rules using SQLAlchemy Core. Keep queries close to the feature using them.
+
+| Package under `backend/` | Owns |
+| --- | --- |
+| `organizations/` | Company records, linked counts and company deletion checks. |
+| `contacts/` | Contact records, fallback company assignment, membership validation and reassignment checks. |
+| `deals/` | Deal writes and stage events. Keep transition rules in `lifecycle.py`, position updates in `ordering.py` and monetary calculations in `forecast.py`. The service coordinates them in one transaction. |
+| `activities/` | Manual entries and follow-up state. `history.py` reads timelines, recent entries and tasks. Timeline routes keep the contact and deal URLs in section 7. |
+| `pipeline/` | `routes.py` and `queries.py` read the board using Deals rules. Moves use the existing deal PATCH endpoint. |
+| `dashboard/` | `routes.py` and `queries.py` assemble one snapshot using Deals forecasts, Activities history and the monthly sales calculation. Task completion uses the activity PATCH endpoint. |
+
+<a id="spec-138"></a>[SPEC-138](plan.md#track-spec-138) **Frontend ownership.** Mirror these six capabilities under `frontend/src/features/`. Keep screens, feature components, endpoint calls in `api.ts`, local types in `types.ts` and colocated tests together. For example, Deals owns `DealsPage.tsx`, `DealDetailPage.tsx`, `DealForm.tsx` and `DealTable.tsx`. Pipeline reuses the deal form and write call. Dashboard reuses the activity completion call.
+
+Keep routing and page composition in `app/`, common HTTP transport and error parsing in `api/client.ts`, and brand resources in `styles/` and `assets/`. Share components with multiple consumers, such as DataTable, FormPanel, ConfirmDialog and SalesSummary. Keep a single-use component in its feature. Use the page composition layer to supply linked tables and timelines when direct feature imports would form a cycle.
+
+<a id="spec-139"></a>[SPEC-139](plan.md#track-spec-139) **Dependency direction.** Give each rule one owner. Screen queries can call record functions. Record services must work independently of Dashboard and Pipeline. For example, Deals calls the contact membership check using the current connection. Contacts can check dependent deal IDs through the shared table definitions without importing the Deals service. Pass the same connection and business date through a multi-step operation. Only its outer service commits or rolls back. Client previews reconcile with authoritative server results.
+
+Use direct functions and explicit inputs. Avoid generic repositories, base services, CRUD frameworks, catch-all helper packages, dependency containers, event buses and separate command and query infrastructure. Introduce an abstraction when concrete consumers justify it. Add future capabilities such as orders only when scoped, reusing organization and contact IDs and keeping the dependency graph acyclic.
+
+<a id="spec-140"></a>[SPEC-140](plan.md#track-spec-140) **Database evolution.** Keep connection settings and transaction setup in `backend/database/connection.py`, SQLAlchemy Core definitions and the supported version in `schema.py`, and sample initialization in `seed.py`. The MVP supports its initial schema and refuses incompatible files without modifying them. The first change to an existing schema must include a versioned upgrade tested against populated prior data, with rollback on failure. Defer migration tooling and alternative database adapters until needed. Reset is never an upgrade path.
+
 ### Responsibilities and data flow
 
 | <a id="spec-087"></a>[SPEC-087](plan.md#track-spec-087) Boundary | Ownership |
@@ -250,7 +273,7 @@ Use saturated fills for summary tiles. Mix each lane color at 31% with white for
 | Client data layer | Typed requests, pending states, cached reads, optimistic board preview and refresh after writes. Use server IDs as stable keys. Keep drafts and drag state local. |
 | FastAPI routes | Parse JSON, validate types, translate service errors, return read models and expose a consistent schema. |
 | Domain services | Enforce lifecycle, relationships, dates, deletion impact and calculations. Apply edits against the stored source state. |
-| Storage | SQLAlchemy Core tables, transaction boundaries, ordered reads and sample data initialization. Keep database access out of views and route handlers. |
+| Storage | Provide SQLAlchemy Core tables, connections, transaction support and sample initialization. Feature services and queries perform ordered reads. Keep database access out of views and route handlers. |
 
 ### Atomic deal update
 
