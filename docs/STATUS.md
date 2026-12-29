@@ -1,1 +1,1 @@
-The MVP interview is complete. `docs/intent.md` records the five-section scope, deal progression rules and offline acceptance walkthrough. Implementation has not started.
+The MVP interview is complete. [Intent](intent.md) records the scope and offline walkthrough. The [MVP specification](spec.md) covers requirements, design, six confirmed decisions and release checks. Implementation has not started.
