@@ -1,0 +1,94 @@
+import { useQuery, useMutation, QueryClient } from "@tanstack/react-query";
+export const client = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: false,
+      refetchOnWindowFocus: false,
+      networkMode: "always",
+    },
+    mutations: { networkMode: "always", retry: false },
+  },
+});
+export type Impact = {
+  allowed: boolean;
+  blockers: { count: number; route: string; resource: string }[];
+  activities: number;
+  stage_events: number;
+  unfinished_tasks: number;
+};
+export class Failure extends Error {
+  constructor(
+    message: string,
+    public fields: Record<string, string> = {},
+    public impact?: Impact,
+    public unknown = false,
+    public status = 0,
+  ) {
+    super(message);
+  }
+}
+export async function request<T>(
+  path: string,
+  method = "GET",
+  body?: unknown,
+): Promise<T> {
+  try {
+    const r = await fetch("/api/" + path, {
+      method,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    const data = r.status === 204 ? null : await r.json();
+    if (!r.ok)
+      throw new Failure(
+        data.error?.message || "Request failed.",
+        data.error?.fields,
+        data.error?.impact,
+        false,
+        r.status,
+      );
+    return data;
+  } catch (e) {
+    if (e instanceof Failure) throw e;
+    throw new Failure(
+      method === "GET" ? "Could not load records." : "Couldn’t confirm save",
+      {},
+      undefined,
+      method !== "GET",
+    );
+  }
+}
+export function read<T>(path: string, enabled = true) {
+  return useQuery<T, Failure>({
+    queryKey: [path],
+    queryFn: () => request<T>(path),
+    enabled,
+  });
+}
+export function useSave<T, V>(
+  write: (input: V) => Promise<T>,
+  deleted?: string,
+) {
+  return useMutation<T, Failure, V>({
+    mutationFn: write,
+    onSettled: async (_, error) => {
+      if (!error || error.unknown)
+        await client.invalidateQueries({
+          predicate: (q) =>
+            !deleted ||
+            !(
+              q.queryKey[0] === deleted ||
+              String(q.queryKey[0]).startsWith(deleted + "/")
+            ),
+        });
+    },
+  });
+}
+export type Row = { id: number; name: string; [field: string]: any };
+export type Draft = Record<string, any>;
+export type Resource = {
+  kind: string;
+  label: string;
+  columns: Record<string, string>;
+  save: (draft: Draft) => Promise<Row>;
+};

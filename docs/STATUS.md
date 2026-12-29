@@ -1,18 +1,75 @@
-Folio is the selected MVP design. The [specification](spec.md) translates the [intent](intent.md) into screen behavior, business rules, data and API contracts, local operation and acceptance checks. Implementation has not started.
+# Accountable local MVP
 
-The [package design](spec.md#feature-packages-and-dependencies) groups backend and frontend code by feature. SPEC-137 through SPEC-140 cover ownership, dependency direction and schema evolution.
+The Windows working tree implements the five Folio screens. **Release remains open.** The [plan](plan.md) tracks evidence against the [specification](spec.md). No commits were made.
 
-The [implementation plan](plan.md#running-separate-sessions) assigns 140 requirements to 40 session blocks. All are **Planned**. Start with **1A**. Once its contracts land, **1B, 1C and 1D** can run concurrently. No implementation tests or release reviews have run.
+## Run locally
 
-| Phase | Blocks | Verified / active requirements |
-| --- | ---: | ---: |
-| 1 | 6 | 0 / 15 |
-| 2 | 7 | 0 / 10 |
-| 3 | 6 | 0 / 24 |
-| 4 | 5 | 0 / 14 |
-| 5 | 11 | 0 / 64 |
-| 6 | 5 | 0 / 13 |
+Use Node.js 26 (24+ supported), npm, uv, Python 3.12 and installed Google Chrome. From the repository root, complete setup once with internet access.
 
-The integration owner records each block's revision, changed paths, test results, manual findings and remaining blockers here. Link the evidence from the corresponding plan rows.
+```sh
+uv sync --frozen
+npm ci
+```
 
-Three [visual mockups](mockups/) pair Dashboard and Pipeline pages with Playwright screenshots. Open [Harbor](mockups/harbor-dashboard.html), [Horizon](mockups/horizon-dashboard.html) or [Folio](mockups/folio-dashboard.html) locally and select **Open pipeline** to compare boards. These pages use sample data and shared local assets.
+- `npm run dev` starts FastAPI on 127.0.0.1 port 8000 and Vite on port 5173. Wait for Ready, then open [Dashboard](http://127.0.0.1:5173/). Press Ctrl+C to stop both. If a port is occupied, free it before retrying.
+- `npm test` runs pytest, launcher tests, Vitest and Playwright in installed Chrome. It uses private temporary databases and ports, starts its own servers and stops at a failing suite. No running app is required. Screenshots go to `test-results/review/`.
+- `npm run build` type-checks and bundles the frontend. `uv run ruff check backend` checks Python.
+- **Stop the app before running `npm run seed`. This permanently replaces all CRM records with fresh samples.** Back up the file first to keep edits.
+
+Storage lives at `data/accountable.sqlite3` relative to the project root. A missing file gets relative-date samples once. An intentionally empty store stays empty. On refusal, preserve the file, check access and restore a compatible backup if necessary. Reset cannot upgrade a database. Keep `CRM_TEST_DIR`, `CRM_DATE`, `UI_PORT` and `API_PORT` unset for normal use.
+
+On Pipeline, click a card or press Enter to open it. Drag to a gap or press Space, use Left and Right for lanes and Up and Down for position, then Space to save or Escape to cancel. After an uncertain save, check the refreshed record before trying again.
+
+## Evidence
+
+Tested 2026-12-29 on Windows 10 build 19045, Node 24.14.1, npm 11.18.0, uv 0.11.6, CPython 3.12.12 and Chrome 158.0.8127.108. One sequential work session based on `d3879252186b6c3d690cdb66181c998dadee5c49`. The uncommitted candidate has SHA-256 `277b738ca8ff2f299204db94e2da50fec9aa27c0b30d915a6c46fd8d8e6ab058` over 112 sorted implementation paths, each followed by a NUL byte and its contents. This includes manifests, locks, scripts, tests, .gitignore and both application trees. Documentation and generated output are excluded.
+
+The 2026-12-29 Windows run of `npm test` exited 0 with 30 pytest cases, 4 process checks, 12 Vitest cases and 19 Playwright tests passing. A separate seeded sentinel file supplied through the parent environment had the same hash before and after the suite. No default database was created. `npm run build`, Ruff, Prettier and `git diff --check` passed. Logs and captures are local, ignored outputs. Dependency setup used project-local caches because the default caches were inaccessible here.
+
+| Phase | Verified / active | Open SPEC numbers |
+| --- | ---: | --- |
+| 1 | 15 / 15 | None |
+| 2 | 9 / 10 | 018 |
+| 3 | 24 / 24 | None |
+| 4 | 13 / 14 | 048 |
+| 5 | 62 / 64 | 019, 138 |
+| 6 | 2 / 13 | 006, 119, 129, 007, 009, 016, 017, 135, 010, 127, 136 |
+
+The linked test files identify cases by SPEC number or workflow. [Tracking check](../backend/tests/test_plan.py) compares all 140 anchors and return links. Implemented rows need additional evidence. Blocked rows need an external platform or human review.
+
+### Phase 1
+
+1A–1F cover [startup](../scripts/dev.mjs), [test supervision](../scripts/test.mjs), [configuration](../backend/config.py) and [storage](../backend/database/). [Launcher tests](../scripts/startup.test.mjs) exercise both busy ports, the root dev command, shutdown, another working directory and a restart after deleting all records. [Storage](../backend/tests/test_storage.py), [safety](../backend/tests/test_safety.py), [seed](../backend/tests/test_seed.py) and [contracts](../backend/tests/test_contracts.py) check schema, relationships, failure rollback, inaccessible and incompatible files. The versioned constraint and schema comparison refuse unrecognized files. [Folio](../e2e/folio.spec.ts) also exercises root reset on isolated storage.
+
+### Phase 2
+
+2A–2G cover the [shell](../frontend/src/app/), [components](../frontend/src/components/), [organizations](../backend/organizations/) and [contacts](../backend/contacts/). [Directory tests](../backend/tests/test_directory.py), [tables](../frontend/src/components/DataTable.test.tsx), [forms](../frontend/src/components/FormPanel.test.tsx), [directory walkthrough](../e2e/directory.spec.ts) and [organization CRUD](../e2e/lifecycle.spec.ts) check the shared “independant” fallback, reassignment, hidden creates, retained drafts and blocked deletes. Finish inspecting accessible names and focus rings across controls.
+
+### Phase 3
+
+3A–3F cover [deal rules and service](../backend/deals/) and the [editor](../frontend/src/features/deals/). [Deal tests](../backend/tests/test_deals.py) enumerate all stage pairs and inject a failure before event insertion. [Contracts](../backend/tests/test_contracts.py) cover invalid links, closed blockers, loss and reopening. [Nested contact](../e2e/deals.spec.ts) and [editor matrix](../e2e/editor.spec.ts) check shared drafts and allowed targets. [Table sorting](../frontend/src/features/deals/DealTable.test.tsx) checks dates, cents, both directions of stage order, ties and clearing filters. [Related records](../e2e/relations.spec.ts) checks contact and deal prefills, editing, searching, sorting and deleting from linked tables.
+
+### Phase 4
+
+4A–4E cover [board queries](../backend/pipeline/) and [input, preview and persistence](../frontend/src/features/pipeline/). [Board API](../backend/tests/test_pipeline.py), [gaps](../frontend/src/features/pipeline/input.test.ts), [preview](../frontend/src/features/pipeline/state.test.ts), [pointer and keyboard](../e2e/pipeline.spec.ts), [empty target](../e2e/gaps.spec.ts) and [recovery](../e2e/recovery.spec.ts) exercise order, cancellation, pending locks, rollback, an uncertain response and read-only retry. The empty-target test supplies an empty Lost lane for one read and sends the move to the real service. Check edge scrolling in a longer board by hand.
+
+### Phase 5
+
+5A–5K cover [activities](../backend/activities/), [Dashboard](../backend/dashboard/) and [frontend features](../frontend/src/features/). [Reporting](../backend/tests/test_reporting.py), [clock](../backend/tests/test_clock.py), [resume](../frontend/src/app/navigation.test.tsx), [charts and groups](../frontend/src/features/dashboard/Dashboard.test.tsx), [activities](../e2e/activities.spec.ts) and [lifecycle](../e2e/lifecycle.spec.ts) cover task and history ordering, current sales, month correction and reopening. [Folio](../e2e/folio.spec.ts) separates the fixed 15-card scenario from rolling samples. The move preserves $328,000 open and raises expected revenue from $88,500 to $95,700. The $10,000 override case raises it by $2,500. Both check order after a process restart.
+
+Package review traced Pipeline through the Deals client to the deal service and one stage event. Dashboard task completion calls Activities. Both screens reuse Deals forecasts on one connection per request. The shell composes related tables and timelines. Record writes do not depend on the screen query packages. Some reads and tests still live in shared components or integration tests. [Related records](../e2e/relations.spec.ts) verifies renamed records on Dashboard and Pipeline, chronological activity insertion, date labels, scoped deletion and an older win outside the reporting period. [Navigation and recovery](../e2e/recovery.spec.ts) verifies a missing record, keyboard entry, focus return and Back to a scrolled card. Further review covers feature ownership and the full modal tab order.
+
+### Phase 6
+
+6A–6E remain open. [Screens](../e2e/screens.spec.ts) captures all five routes at 1366 × 768, 1600 × 1000, 1320 × 800 and 1024 × 768. Visual inspection found clipped chart endpoints and wrapping action labels. The line and bars now share month centers, and actions stay on one line. The browser checks block non-loopback page requests. The restart scenario also reports offline browser status. These checks do not establish host-level network isolation.
+
+| Intent | Evidence and outstanding review |
+| --- | --- |
+| 1 | Fresh samples, Dashboard, readiness and restart on Windows. Repeat cold start with external networking disabled on each OS. |
+| 2–3 | Directory, editor, nested creation, relationship checks and reset. Related-table creation, edits and cleanup are also covered. |
+| 4, 8–9 | Folio, lifecycle, editor, gaps and recovery checks. Review edge scrolling and keyboard focus manually. |
+| 5–6 | Both activity owners, dashboard completion, timeline reopening, reporting and clock checks. An older win was retained on the board and excluded from all six months. |
+| 7 | Compare [Dashboard](mockups/folio-dashboard.png) and [Pipeline](mockups/folio-pipeline.png) with the local captures. Full contrast, long-content and visual inspection is pending. |
+| 10 | A person must repeat the complete daily journey in Chrome with console inspection. No human sign-off recorded. |
+
+Release requires Windows, macOS and Linux reports for the same revision after one online setup, with external traffic disabled and loopback available. Repeat dev, edit, stop, restart, reset and test isolation, then record OS, Chrome, viewport, outcomes and issues. This workspace provided Windows only. The course README and mockups are unchanged.

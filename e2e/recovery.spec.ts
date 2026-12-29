@@ -1,0 +1,97 @@
+import { test, expect } from "@playwright/test";
+for (const mode of ["reject", "unknown", "stale"])
+  test("SPEC-096 097 098 " + mode, async ({ page: p }) => {
+    let writes = 0,
+      failRead = false;
+    await p.route("**/api/pipeline", (route) =>
+      failRead ? route.abort() : route.continue(),
+    );
+    await p.route("**/api/deals/*", async (route) => {
+      if (route.request().method() !== "PATCH") return route.continue();
+      writes++;
+      if (mode === "reject")
+        return route.fulfill({
+          status: 409,
+          json: { error: { message: "Move rejected" } },
+        });
+      const response = await route.fetch();
+      if (mode === "unknown") return route.abort();
+      failRead = true;
+      return route.fulfill({ response });
+    });
+    await p.goto("/pipeline");
+    const from = p.locator("[data-stage=proposal] .card").first();
+    const id = await from.getAttribute("id");
+    await from.focus();
+    for (const key of ["Space", "ArrowRight", "Space"])
+      await p.keyboard.press(key);
+    if (mode === "stale") {
+      await expect(p.getByText(/may be stale/)).toBeVisible();
+      failRead = false;
+      await p.getByText("Retry").click();
+    } else
+      await expect(
+        p.getByText(
+          mode === "reject" ? "Move rejected" : "Couldn’t confirm save",
+        ),
+      ).toBeVisible();
+    const stage = mode === "reject" ? "proposal" : "negotiation";
+    await expect(p.locator("[data-stage=" + stage + "] #" + id)).toBeVisible();
+    expect(writes).toBe(1);
+  });
+test("SPEC-093 023 039 019 020 retry, draft, focus and Back", async ({
+  page: p,
+}) => {
+  await p.route("**/api/dashboard", (r) => r.abort(), { times: 1 });
+  await p.goto("/");
+  await expect(p.locator(".summary")).toHaveCount(0);
+  await p.getByRole("button", { name: "Retry" }).click();
+  await expect(p.locator(".summary")).toBeVisible();
+  await p.getByText("Open pipeline").click();
+  const link = p.locator(".card").first();
+  await link.click();
+  await p.getByRole("button", { name: "Edit", exact: true }).first().click();
+  const name = p.getByLabel("Name (required)");
+
+  await expect(name).toBeFocused();
+  await name.fill("  ");
+  await p.getByText("Save", { exact: true }).click();
+  await expect(name).toHaveAttribute("aria-invalid", "true");
+  await expect(name).toBeFocused();
+  await p.keyboard.press("Escape");
+  await p.getByText("Discard", { exact: true }).click();
+  await expect(
+    p.getByRole("button", { name: "Edit", exact: true }).first(),
+  ).toBeFocused();
+  await p.goBack();
+  await expect(link).toBeFocused();
+});
+
+test("SPEC-018 019 023 missing record and keyboard return to scrolled card", async ({
+  page: p,
+}) => {
+  await p.goto("/deals/99999999");
+  await expect(p.getByText(/record is unavailable/)).toBeVisible();
+  await p.getByRole("link", { name: "Open deals" }).click();
+  await expect(p.locator("tbody a").first()).toBeVisible();
+  await p.goto("/pipeline");
+  const link = p.locator("[data-stage=won] .card").last();
+  await link.focus();
+  const board = p.locator(".board");
+  const scroll = await board.evaluate((el) => el.scrollTop);
+  expect(scroll).toBeGreaterThan(0);
+  await p.keyboard.press("Enter");
+  await expect(p).toHaveURL(/deals\/\d+$/);
+  const edit = p.getByRole("button", { name: "Edit", exact: true }).first();
+  await edit.focus();
+  await p.keyboard.press("Enter");
+  const dialog = p.getByRole("dialog");
+  await expect(dialog.getByLabel("Name (required)")).toBeFocused();
+  await p.keyboard.press("Tab");
+  await expect(dialog.getByLabel(/Organization/)).toBeFocused();
+  await p.keyboard.press("Escape");
+  await expect(edit).toBeFocused();
+  await p.goBack();
+  await expect(link).toBeFocused();
+  await expect.poll(() => board.evaluate((el) => el.scrollTop)).toBe(scroll);
+});

@@ -1,0 +1,181 @@
+import { useState } from "react";
+import {
+  ResponsiveContainer,
+  LineChart,
+  BarChart,
+  Bar,
+  Line,
+  XAxis,
+  YAxis,
+  LabelList,
+  CartesianGrid,
+} from "recharts";
+import { usd, title } from "../../components/format";
+import type { Stage, Month } from "./types";
+export function Bands({ stages }: { stages: Stage[] }) {
+  const largest = Math.max(...stages.map((s) => s.value_cents));
+  return (
+    <section className="funnel">
+      <h2>Open value by stage</h2>
+      <div className="bands">
+        {stages.map((s, i) => (
+          <div key={s.stage}>
+            <div className="row">
+              <b>
+                {title(s.stage)} <em>{s.count}</em>
+              </b>
+              <strong>{usd(s.value_cents)}</strong>
+            </div>
+            <div className="track">
+              <div
+                style={{
+                  width: (largest ? (100 * s.value_cents) / largest : 0) + "%",
+                  background: ["#06d6a0", "#ffc145", "#f78c6b", "#118ab2"][i],
+                }}
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+export function Sales({ months }: { months: Month[] }) {
+  const [active, show] = useState<Month>();
+  const data = months.map((m) => ({
+    ...m,
+    label: new Date(m.month + "-01T12:00").toLocaleString("en-US", {
+      month: "short",
+    }),
+  }));
+  const margin = { left: 0, right: 10, top: 22, bottom: 0 };
+  return (
+    <section>
+      <h2>
+        Sales won{" "}
+        <small>
+          {data[0].label}{" "}
+          {data[0].month.slice(0, 4) !== data[5].month.slice(0, 4)
+            ? data[0].month.slice(0, 4)
+            : ""}{" "}
+          – {data[5].label} {data[5].month.slice(0, 4)}
+        </small>
+      </h2>
+      <div className="legend">
+        <i style={{ background: "#00785e" }} />
+        Revenue won (USD)
+        <i style={{ background: "#f78c6b" }} />
+        Deals won
+      </div>
+      <div className="plot">
+        <ResponsiveContainer width="100%" height={133}>
+          <LineChart data={data} margin={margin}>
+            <CartesianGrid
+              vertical={false}
+              stroke="#cdd8db"
+              strokeDasharray="4 4"
+            />
+            <XAxis hide dataKey="label" scale="band" />
+            <YAxis
+              width={52}
+              tickFormatter={(n) =>
+                n >= 100000 ? "$" + n / 100000 + "k" : usd(n)
+              }
+              tickCount={5}
+              domain={[0, "auto"]}
+              axisLine={false}
+              tickLine={false}
+            />
+            <Line
+              dataKey="won_cents"
+              isAnimationActive={false}
+              stroke="#00785e"
+              strokeWidth={3}
+              dot={{ r: 5, fill: "white", strokeWidth: 3 }}
+            >
+              <LabelList
+                position="top"
+                offset={12}
+                formatter={(v) => usd(Number(v))}
+              />
+            </Line>
+          </LineChart>
+        </ResponsiveContainer>
+        <ResponsiveContainer width="100%" height={100}>
+          <BarChart data={data} margin={{ ...margin, top: 14 }}>
+            <YAxis
+              width={52}
+              allowDecimals={false}
+              tickCount={3}
+              axisLine={false}
+              tickLine={false}
+            />
+            <XAxis dataKey="label" tickLine={false} interval={0} />
+            <Bar
+              dataKey="won_count"
+              barSize={38}
+              isAnimationActive={false}
+              fill="#f78c6b"
+              radius={[4, 4, 0, 0]}
+            >
+              <LabelList
+                position="center"
+                fill="#073b4c"
+                formatter={(v) => Number(v) || ""}
+              />
+              <LabelList
+                position="top"
+                formatter={(v) => (Number(v) ? "" : "0")}
+              />
+            </Bar>
+          </BarChart>
+        </ResponsiveContainer>
+        <div className="points">
+          {months.map((m) => (
+            <button
+              key={m.month}
+              onFocus={() => show(m)}
+              onBlur={() => show(undefined)}
+              onMouseEnter={() => show(m)}
+              onMouseLeave={() => show(undefined)}
+              aria-label={
+                m.month +
+                " " +
+                usd(m.won_cents) +
+                " · " +
+                m.won_count +
+                " deals"
+              }
+            />
+          ))}
+        </div>
+        {active && (
+          <output>
+            {active.month} · {usd(active.won_cents)} · {active.won_count} deals
+          </output>
+        )}
+      </div>
+      <details>
+        <summary>Sales data</summary>
+        <table>
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Revenue won (USD)</th>
+              <th>Deals won</th>
+            </tr>
+          </thead>
+          <tbody>
+            {months.map((m) => (
+              <tr key={m.month}>
+                <td>{m.month}</td>
+                <td className="num">{usd(m.won_cents)}</td>
+                <td className="num">{m.won_count}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </details>
+    </section>
+  );
+}

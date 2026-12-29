@@ -1,0 +1,363 @@
+aside {
+  background: white;
+  color: var(--muted);
+}
+main {
+  overflow-wrap: anywhere;
+}
+main a:not(.cta, .summary, .card) {
+  color: #116881;
+  font-weight: 600;
+}
+main a:hover {
+  text-decoration: underline;
+}
+section + section {
+  margin-top: 14px;
+}
+.grid section {
+  margin: 0;
+}
+.toolbar,
+.actions,
+footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.toolbar {
+  margin-bottom: 16px;
+}
+.toolbar h2 {
+  margin-right: 12px;
+}
+.toolbar small,
+.toolbar h2 + button,
+.toolbar b {
+  margin-left: auto;
+}
+.folio button {
+  margin: 0;
+  width: auto;
+  font: 600 14px Instrument;
+  background: #edf3f4;
+  cursor: pointer;
+}
+.folio button.primary {
+  background: var(--green);
+}
+.folio button.danger {
+  color: #ab2044;
+  background: #ffedf2;
+}
+button:hover {
+  filter: brightness(0.95);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+input:not([type="checkbox"]),
+textarea,
+select {
+  width: auto;
+  height: auto;
+  padding: 10px 12px;
+  border: 1px solid #b3c6cc;
+  border-radius: 8px;
+  font: inherit;
+  color: inherit;
+  background: white;
+}
+.scroll {
+  overflow: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+td,
+th {
+  text-align: left;
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--page);
+  min-width: 100px;
+  max-width: 360px;
+}
+.folio th button {
+  background: none;
+  white-space: nowrap;
+  color: var(--muted);
+  padding: 0;
+}
+.num {
+  text-align: right;
+  font: 14px Jet;
+}
+.actions {
+  flex-wrap: nowrap;
+}
+dialog {
+  margin: 0 0 0 auto;
+  border: 0;
+  color: var(--ink);
+  width: 440px;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+}
+dialog::backdrop {
+  background: #04232e55;
+}
+form {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+}
+form h2,
+footer,
+.body {
+  padding: 24px;
+}
+footer {
+  justify-content: flex-end;
+}
+.body {
+  flex: 1;
+  overflow: auto;
+  background: var(--page);
+}
+label {
+  display: grid;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+label input,
+label select,
+textarea {
+  min-width: 0;
+}
+textarea {
+  min-height: 120px;
+}
+[role="alert"] {
+  color: #a91f41;
+}
+dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+dt {
+  color: var(--muted);
+  font-size: 13px;
+}
+dd {
+  margin: 5px 0;
+  white-space: pre-wrap;
+}
+@media (max-width: 1320px) {
+  body.folio {
+    --pad: 20px;
+  }
+  .metric strong {
+    font-size: 27px;
+  }
+  .folio .symbol svg {
+    width: 30px;
+    height: 30px;
+  }
+  .folio .grid {
+    grid-template-columns: minmax(490px, 1.35fr) minmax(352px, 1fr);
+  }
+}
+@media (max-width: 1076px) {
+  .folio .grid,
+  .summary {
+    grid-template-columns: 1fr;
+  }
+  .heading {
+    flex-wrap: wrap;
+  }
+}
+.card {
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+.card:hover article {
+  box-shadow: 0 3px 12px #073b4c20;
+}
+.card article .due {
+  margin: 5px 0 0;
+  flex-wrap: wrap;
+}
+.card time {
+  margin: 0;
+}
+.alert svg,
+.due svg {
+  width: 15px;
+  height: 15px;
+  vertical-align: middle;
+}
+.ghost {
+  opacity: 0.32;
+}
+.lane {
+  min-height: 50vh;
+}
+.eligible {
+  background: #118ab211;
+}
+.marker {
+  box-shadow: 0 -4px #118ab2;
+}
+.marker:empty {
+  height: 4px;
+  background: #118ab2;
+  margin-top: 8px;
+}
+.lane button {
+  width: 100%;
+  margin-top: 8px;
+}
+.sr {
+  position: absolute;
+  clip-path: inset(50%);
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+}
+.folio .symbol svg {
+  display: block;
+}
+.board {
+  padding-top: 3px;
+}
+.plot {
+  position: relative;
+  font: 11px Jet;
+}
+.points {
+  position: absolute;
+  inset: 0 10px 0 52px;
+  display: flex;
+}
+.folio .points button {
+  background: transparent;
+  flex: 1;
+}
+.plot output {
+  position: absolute;
+  bottom: 34%;
+  left: 25%;
+  background: var(--ink);
+  color: white;
+  padding: 8px;
+  pointer-events: none;
+}
+summary {
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+}
+h2 small {
+  float: right;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.badge {
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.feed h2 {
+  z-index: 1;
+}
+.item {
+  padding-block: 6px;
+  flex-wrap: wrap;
+}
+.item > div {
+  min-width: 0;
+  flex: 1;
+}
+.feed h3:not(.alert) {
+  color: var(--muted);
+}
+.recharts-text {
+  fill: var(--ink);
+}
+main a:has(> .summary) {
+  color: var(--ink);
+  text-decoration: none;
+}
+main .summary {
+  color: var(--ink);
+}
+.legend i + i {
+  margin-left: 18px;
+}
+.folio .plot button:focus-visible {
+  outline-offset: -2px;
+}
+.lane .price {
+  flex-wrap: wrap;
+}
+article strong,
+header strong,
+.metric strong {
+  overflow-wrap: normal;
+}
+.metric {
+  min-width: 0;
+  overflow: auto;
+}
+.lane header small {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.board {
+  padding-right: 8px;
+}
+.lane {
+  scroll-margin-top: 100px;
+}
+.card {
+  scroll-margin-top: 100px;
+}
+button,
+.cta,
+.num {
+  white-space: nowrap;
+}
+.folio .actions button {
+  flex-shrink: 0;
+}
+.plot .recharts-label {
+  font-size: 12px;
+  font-weight: 650;
+  fill: var(--ink);
+}
+.plot .recharts-cartesian-axis-tick-value {
+  font-size: 12px;
+}
+.scroll table {
+  min-width: 940px;
+}
+.scroll table:has(th:nth-child(7)) {
+  min-width: 1060px;
+}
+.plot .recharts-label {
+  paint-order: stroke;
+  stroke: white;
+  stroke-width: 3px;
+}
+.plot .recharts-bar .recharts-label {
+  stroke: none;
+}

@@ -1,0 +1,240 @@
+import { useState, type KeyboardEvent, type CSSProperties } from "react";
+import { Link } from "react-router-dom";
+import {
+  DndContext,
+  PointerSensor,
+  useDraggable,
+  useSensor,
+  useSensors,
+  DragOverlay,
+} from "@dnd-kit/core";
+import { Calendar, CheckCircle } from "lucide-react";
+import { SalesSummary } from "../../components/SalesSummary";
+import { title, usd, Due, stages } from "../../components/format";
+import { useSave } from "../../api/client";
+import type { Deal } from "../deals/types";
+import { useBoard, commit } from "./api";
+import { next, pointer } from "./input";
+import { preview } from "./state";
+import type { Intent, Board } from "./types";
+const allowed = (d: Deal) =>
+  stages.filter((s) => s === d.stage || d.allowed_targets.includes(s));
+function Card({
+  d,
+  keyboard,
+  disabled,
+}: {
+  d: Deal;
+  keyboard: (e: KeyboardEvent, d: Deal) => void;
+  disabled: boolean;
+}) {
+  const { setNodeRef, listeners, isDragging } = useDraggable({
+    id: d.id,
+    data: { card: d },
+    disabled,
+  });
+  return (
+    <Link
+      draggable={false}
+      id={"deal-" + d.id}
+      className={"card" + (isDragging ? " ghost" : "")}
+      ref={setNodeRef}
+      {...listeners}
+      onKeyDown={(e) => keyboard(e, d)}
+      to={"/deals/" + d.id}
+    >
+      <article>
+        <div className="price row">
+          <strong>{usd(d.value_cents)}</strong>
+          <em>{d.probability}%</em>
+        </div>
+        <b>{d.name}</b>
+        <small>{d.organization_name}</small>
+        <div className="due">
+          <Calendar />
+          <Due row={d} />
+        </div>
+      </article>
+    </Link>
+  );
+}
+export function Pipeline({ add }: { add: () => void }) {
+  const query = useBoard(),
+    write = useSave(commit);
+  const [pending, setPending] = useState<Board>();
+  const [drag, setDrag] = useState<Deal>();
+  const [intent, mark] = useState<Intent>();
+  const [message, say] = useState("");
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
+  );
+  const board = pending || query.data;
+  if (!board)
+    return query.isPending ? <section>Loading pipeline…</section> : null;
+  const locked = !!pending || query.isError;
+  function focus(id: number) {
+    requestAnimationFrame(() => document.getElementById("deal-" + id)?.focus());
+  }
+  function drop(i?: Intent) {
+    setDrag(undefined);
+    mark(undefined);
+    if (!i || locked) {
+      say("Move cancelled");
+      return;
+    }
+    const { card, stage, position } = i;
+    if (stage === card.stage && position === card.position) {
+      say("Order unchanged");
+      return;
+    }
+    setPending(preview(board!, i));
+    say("Saving");
+    write.mutate(i, {
+      onSuccess: () =>
+        say(
+          "Moved " +
+            card.name +
+            " to " +
+            title(stage) +
+            ", position " +
+            (position + 1),
+        ),
+      onError: (e) => say(e.message),
+      onSettled: () => {
+        setPending(undefined);
+        focus(card.id);
+      },
+    });
+  }
+  function keyboard(e: KeyboardEvent, d: Deal) {
+    if (locked) return;
+    if (!drag && e.key === " ") {
+      e.preventDefault();
+      setDrag(d);
+      mark({ card: d, stage: d.stage, position: d.position });
+      return;
+    }
+    if (
+      !intent ||
+      drag?.id !== d.id ||
+      ![
+        "Escape",
+        " ",
+        "ArrowUp",
+        "ArrowDown",
+        "ArrowLeft",
+        "ArrowRight",
+      ].includes(e.key)
+    )
+      return;
+    e.preventDefault();
+    if (e.key === "Escape") return drop();
+    if (e.key === " ") return drop(intent);
+    const stage = next(
+      allowed(d),
+      intent.stage,
+      e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : 0,
+    );
+    const max =
+      board!.columns.find((c) => c.stage === stage)!.count -
+      Number(stage === d.stage);
+    const position = Math.min(
+      max,
+      Math.max(
+        0,
+        intent.position +
+          (e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0),
+      ),
+    );
+    mark({ card: d, stage, position });
+    document
+      .querySelector('[data-stage="' + stage + '"]')
+      ?.scrollIntoView({ inline: "nearest", block: "nearest" });
+  }
+  return (
+    <>
+      <SalesSummary summary={board.summary} />
+      <div role="status" className={write.error ? "alert" : "sr"}>
+        {intent
+          ? title(intent.stage) + ", position " + (intent.position + 1)
+          : message}
+      </div>
+      <DndContext
+        sensors={sensors}
+        onDragStart={(e) => setDrag(e.active.data.current?.card)}
+        onDragCancel={() => drop()}
+        onDragMove={(e) => {
+          const ev = e.activatorEvent as PointerEvent,
+            card: Deal = e.active.data.current?.card;
+          const to = pointer(
+            ev.clientX + e.delta.x,
+            ev.clientY + e.delta.y,
+            card.id,
+          );
+          mark(
+            to && allowed(card).includes(to.stage)
+              ? { ...to, card }
+              : undefined,
+          );
+        }}
+        onDragEnd={() => drop(intent)}
+      >
+        <div className="board" aria-busy={locked}>
+          {board.columns.map((c, i) => {
+            const dest = intent?.stage === c.stage ? intent : undefined;
+            const before =
+              dest &&
+              c.cards.filter((d) => d.id !== dest.card.id)[dest.position];
+            return (
+              <div
+                key={c.stage}
+                data-stage={c.stage}
+                className={
+                  "lane" +
+                  (drag && allowed(drag).includes(c.stage) ? " eligible" : "")
+                }
+                style={
+                  {
+                    "--stage": [
+                      "#06d6a0",
+                      "#ffc145",
+                      "#f78c6b",
+                      "#118ab2",
+                      "#06d6a0",
+                      "#cdd8db",
+                    ][i],
+                  } as CSSProperties
+                }
+              >
+                <header>
+                  <h2>
+                    {i === 4 ? <CheckCircle /> : <i />}
+                    {title(c.stage)} <em>{c.count}</em>
+                  </h2>
+                  <strong>{usd(c.value_cents)}</strong>
+                  <small>
+                    Expected <span>{usd(c.expected_cents)}</span>
+                  </small>
+                </header>
+                {c.cards.map((d) => (
+                  <div key={d.id} className={d === before ? "marker" : ""}>
+                    <Card d={d} keyboard={keyboard} disabled={locked} />
+                  </div>
+                ))}
+                {dest && !before && <div className="marker" />}
+                {!i && (
+                  <button className="primary" disabled={locked} onClick={add}>
+                    Add deal
+                  </button>
+                )}
+              </div>
+            );
+          })}
+        </div>
+        <DragOverlay style={{ pointerEvents: "none" }} dropAnimation={null}>
+          {drag && <article>{drag.name}</article>}
+        </DragOverlay>
+      </DndContext>
+    </>
+  );
+}

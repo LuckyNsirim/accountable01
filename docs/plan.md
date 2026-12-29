@@ -74,21 +74,21 @@ The six phases describe milestones. **Use the Needs column to schedule sessions.
 
 | Spec | Block | Primary proof | Check | Status | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| <a id="track-spec-085"></a>[SPEC-085](spec.md#spec-085) | 1A | Review | Review workspace, local bundles, proxy and bind addresses | Planned | — |
-| <a id="track-spec-086"></a>[SPEC-086](spec.md#spec-086) | 1A | Review | Review uv layout, Python runtime and Core-only persistence | Planned | — |
-| <a id="track-spec-077"></a>[SPEC-077](spec.md#spec-077) | 1B | Integration | Inspect all five schemas and exercise constraints | Planned | — |
-| <a id="track-spec-140"></a>[SPEC-140](spec.md#spec-140) | 1B | Integration | Verify schema ownership and safe refusal of incompatible files | Planned | — |
-| <a id="track-spec-099"></a>[SPEC-099](spec.md#spec-099) | 1B | Integration | Preserve inaccessible files and report recovery steps | Planned | — |
-| <a id="track-spec-120"></a>[SPEC-120](spec.md#spec-120) | 1B | Integration | Launch from another directory and check path and logs | Planned | — |
-| <a id="track-spec-121"></a>[SPEC-121](spec.md#spec-121) | 1B | Integration | Test new, empty and incompatible files | Planned | — |
-| <a id="track-spec-122"></a>[SPEC-122](spec.md#spec-122) | 1C | Integration | Test busy ports, readiness and shutdown | Planned | — |
-| <a id="track-spec-117"></a>[SPEC-117](spec.md#spec-117) | 1D | Integration | Propagate suite failure and manage test services | Planned | — |
-| <a id="track-spec-124"></a>[SPEC-124](spec.md#spec-124) | 1D | Integration | Refuse user database and verify sentinel survives suite | Planned | — |
-| <a id="track-spec-128"></a>[SPEC-128](spec.md#spec-128) | 1D | Review | Check suite tools, installed Chrome and isolation | Planned | — |
-| <a id="track-spec-116"></a>[SPEC-116](spec.md#spec-116) | 1E | Integration | Reset samples atomically | Planned | — |
-| <a id="track-spec-118"></a>[SPEC-118](spec.md#spec-118) | 1E | Integration | Validate relative samples, stage histories and task variety | Planned | — |
-| <a id="track-spec-123"></a>[SPEC-123](spec.md#spec-123) | 1E | Integration | Check reset warning, validation and rollback | Planned | — |
-| <a id="track-spec-115"></a>[SPEC-115](spec.md#spec-115) | 1F | Integration | Start both services and preserve empty database | Planned | — |
+| <a id="track-spec-085"></a>[SPEC-085](spec.md#spec-085) | 1A | Review | Review workspace, local bundles, proxy and bind addresses | Verified | [Phase 1](STATUS.md#phase-1) |
+| <a id="track-spec-086"></a>[SPEC-086](spec.md#spec-086) | 1A | Review | Review uv layout, Python runtime and Core-only persistence | Verified | [Phase 1](STATUS.md#phase-1) |
+| <a id="track-spec-077"></a>[SPEC-077](spec.md#spec-077) | 1B | Integration | Inspect all five schemas and exercise constraints | Verified | [Phase 1](STATUS.md#phase-1) |
+| <a id="track-spec-140"></a>[SPEC-140](spec.md#spec-140) | 1B | Integration | Verify schema ownership and safe refusal of incompatible files | Verified | [Phase 1](STATUS.md#phase-1) |
+| <a id="track-spec-099"></a>[SPEC-099](spec.md#spec-099) | 1B | Integration | Preserve inaccessible files and report recovery steps | Verified | [Phase 1](STATUS.md#phase-1) |
+| <a id="track-spec-120"></a>[SPEC-120](spec.md#spec-120) | 1B | Integration | Launch from another directory and check path and logs | Verified | [Phase 1](STATUS.md#phase-1) |
+| <a id="track-spec-121"></a>[SPEC-121](spec.md#spec-121) | 1B | Integration | Test new, empty and incompatible files | Verified | [Phase 1](STATUS.md#phase-1) |
+| <a id="track-spec-122"></a>[SPEC-122](spec.md#spec-122) | 1C | Integration | Test busy ports, readiness and shutdown | Verified | [Phase 1](STATUS.md#phase-1) |
+| <a id="track-spec-117"></a>[SPEC-117](spec.md#spec-117) | 1D | Integration | Propagate suite failure and manage test services | Verified | [Phase 1](STATUS.md#phase-1) |
+| <a id="track-spec-124"></a>[SPEC-124](spec.md#spec-124) | 1D | Integration | Refuse user database and verify sentinel survives suite | Verified | [Phase 1](STATUS.md#phase-1) |
+| <a id="track-spec-128"></a>[SPEC-128](spec.md#spec-128) | 1D | Review | Check suite tools, installed Chrome and isolation | Verified | [Phase 1](STATUS.md#phase-1) |
+| <a id="track-spec-116"></a>[SPEC-116](spec.md#spec-116) | 1E | Integration | Reset samples atomically | Verified | [Phase 1](STATUS.md#phase-1) |
+| <a id="track-spec-118"></a>[SPEC-118](spec.md#spec-118) | 1E | Integration | Validate relative samples, stage histories and task variety | Verified | [Phase 1](STATUS.md#phase-1) |
+| <a id="track-spec-123"></a>[SPEC-123](spec.md#spec-123) | 1E | Integration | Check reset warning, validation and rollback | Verified | [Phase 1](STATUS.md#phase-1) |
+| <a id="track-spec-115"></a>[SPEC-115](spec.md#spec-115) | 1F | Integration | Start both services and preserve empty database | Verified | [Phase 1](STATUS.md#phase-1) |
 
 ### Phase 2 — Folio navigation, organizations and contacts
 
@@ -106,16 +106,16 @@ The six phases describe milestones. **Use the Needs column to schedule sessions.
 
 | Spec | Block | Primary proof | Check | Status | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| <a id="track-spec-011"></a>[SPEC-011](spec.md#spec-011) | 2A | Review | Inspect shell spacing, rail, panels and save indicator | Planned | — |
-| <a id="track-spec-012"></a>[SPEC-012](spec.md#spec-012) | 2A | Review | Inspect local fonts, icons and type sizes | Planned | — |
-| <a id="track-spec-076"></a>[SPEC-076](spec.md#spec-076) | 2B | Integration | Check generated IDs, nulls and plain-text round trip | Planned | — |
-| <a id="track-spec-078"></a>[SPEC-078](spec.md#spec-078) | 2B | Integration | Enforce foreign keys and atomic fallback reuse or recreation | Planned | — |
-| <a id="track-spec-093"></a>[SPEC-093](spec.md#spec-093) | 2C | Vitest | Fail initial read and retry without fabricated zero values | Planned | — |
-| <a id="track-spec-039"></a>[SPEC-039](spec.md#spec-039) | 2D | Vitest | Check panel controls, discard, retained drafts and hidden creates | Planned | — |
-| <a id="track-spec-095"></a>[SPEC-095](spec.md#spec-095) | 2D | Vitest | Prevent duplicates and delay saved indicator until commit | Planned | — |
-| <a id="track-spec-070"></a>[SPEC-070](spec.md#spec-070) | 2E | pytest unit | Validate organization fields | Planned | — |
-| <a id="track-spec-041"></a>[SPEC-041](spec.md#spec-041) | 2F | E2E | Check default Lead and fallback explanation | Planned | — |
-| <a id="track-spec-018"></a>[SPEC-018](spec.md#spec-018) | 2G | Vitest | Check semantic controls, names, sort state and focus rings | Planned | — |
+| <a id="track-spec-011"></a>[SPEC-011](spec.md#spec-011) | 2A | Review | Inspect shell spacing, rail, panels and save indicator | Verified | [Phase 2](STATUS.md#phase-2) |
+| <a id="track-spec-012"></a>[SPEC-012](spec.md#spec-012) | 2A | Review | Inspect local fonts, icons and type sizes | Verified | [Phase 2](STATUS.md#phase-2) |
+| <a id="track-spec-076"></a>[SPEC-076](spec.md#spec-076) | 2B | Integration | Check generated IDs, nulls and plain-text round trip | Verified | [Phase 2](STATUS.md#phase-2) |
+| <a id="track-spec-078"></a>[SPEC-078](spec.md#spec-078) | 2B | Integration | Enforce foreign keys and atomic fallback reuse or recreation | Verified | [Phase 2](STATUS.md#phase-2) |
+| <a id="track-spec-093"></a>[SPEC-093](spec.md#spec-093) | 2C | Vitest | Fail initial read and retry without fabricated zero values | Verified | [Phase 2](STATUS.md#phase-2) |
+| <a id="track-spec-039"></a>[SPEC-039](spec.md#spec-039) | 2D | Vitest | Check panel controls, discard, retained drafts and hidden creates | Verified | [Phase 2](STATUS.md#phase-2) |
+| <a id="track-spec-095"></a>[SPEC-095](spec.md#spec-095) | 2D | Vitest | Prevent duplicates and delay saved indicator until commit | Verified | [Phase 2](STATUS.md#phase-2) |
+| <a id="track-spec-070"></a>[SPEC-070](spec.md#spec-070) | 2E | pytest unit | Validate organization fields | Verified | [Phase 2](STATUS.md#phase-2) |
+| <a id="track-spec-041"></a>[SPEC-041](spec.md#spec-041) | 2F | E2E | Check default Lead and fallback explanation | Verified | [Phase 2](STATUS.md#phase-2) |
+| <a id="track-spec-018"></a>[SPEC-018](spec.md#spec-018) | 2G | Vitest | Check semantic controls, names, sort state and focus rings | Implemented | [Phase 2](STATUS.md#phase-2) |
 
 ### Phase 3 — Deals and the transaction behind every move
 
@@ -132,30 +132,30 @@ The six phases describe milestones. **Use the Needs column to schedule sessions.
 
 | Spec | Block | Primary proof | Check | Status | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| <a id="track-spec-001"></a>[SPEC-001](spec.md#spec-001) | 3A | pytest unit | Check all six defaults and reject closed overrides | Planned | — |
-| <a id="track-spec-050"></a>[SPEC-050](spec.md#spec-050) | 3A | pytest unit | Enumerate every stage pair including each Lost return stage | Planned | — |
-| <a id="track-spec-054"></a>[SPEC-054](spec.md#spec-054) | 3A | pytest unit | Create New at 5% without history | Planned | — |
-| <a id="track-spec-055"></a>[SPEC-055](spec.md#spec-055) | 3A | pytest unit | Preserve expected date and capture source on loss | Planned | — |
-| <a id="track-spec-072"></a>[SPEC-072](spec.md#spec-072) | 3A | pytest unit | Validate deal links, amounts, dates, percentages and position | Planned | — |
-| <a id="track-spec-079"></a>[SPEC-079](spec.md#spec-079) | 3B | Integration | Verify indexes and collision-free lane renumbering | Planned | — |
-| <a id="track-spec-089"></a>[SPEC-089](spec.md#spec-089) | 3B | pytest unit | Check post-removal index bounds and B to slot 2 | Planned | — |
-| <a id="track-spec-090"></a>[SPEC-090](spec.md#spec-090) | 3B | Integration | Preserve neighbor order and append unpositioned moves | Planned | — |
-| <a id="track-spec-080"></a>[SPEC-080](spec.md#spec-080) | 3C | pytest unit | Round two ten-cent New deals to two expected cents | Planned | — |
-| <a id="track-spec-081"></a>[SPEC-081](spec.md#spec-081) | 3C | pytest unit | Verify closed lane amounts and open-only summary | Planned | — |
-| <a id="track-spec-038"></a>[SPEC-038](spec.md#spec-038) | 3D | Vitest | Verify default sorts, ties, blanks and clearing filters | Planned | — |
-| <a id="track-spec-042"></a>[SPEC-042](spec.md#spec-042) | 3D | E2E | Change company and add a matching contact inside a deal draft | Planned | — |
-| <a id="track-spec-059"></a>[SPEC-059](spec.md#spec-059) | 3E | Integration | Preserve all fields and events on reorder and no-op | Planned | — |
-| <a id="track-spec-064"></a>[SPEC-064](spec.md#spec-064) | 3E | Integration | Block company deletion including closed links | Planned | — |
-| <a id="track-spec-071"></a>[SPEC-071](spec.md#spec-071) | 3E | Integration | Check contact defaults, membership and blocked reassignment | Planned | — |
-| <a id="track-spec-074"></a>[SPEC-074](spec.md#spec-074) | 3E | Integration | Verify system-only transition fields | Planned | — |
-| <a id="track-spec-088"></a>[SPEC-088](spec.md#spec-088) | 3E | Integration | Validate entire edit against stored state before writes | Planned | — |
-| <a id="track-spec-091"></a>[SPEC-091](spec.md#spec-091) | 3E | Integration | Inject a failure and verify full rollback | Planned | — |
-| <a id="track-spec-101"></a>[SPEC-101](spec.md#spec-101) | 3E | Integration | Reject client writes to server-owned fields | Planned | — |
-| <a id="track-spec-112"></a>[SPEC-112](spec.md#spec-112) | 3E | Integration | Replay slot 1 success and invalid Proposal to Won conflict | Planned | — |
-| <a id="track-spec-005"></a>[SPEC-005](spec.md#spec-005) | 3F | E2E | Assign “independant” and require a matching deal contact | Planned | — |
-| <a id="track-spec-033"></a>[SPEC-033](spec.md#spec-033) | 3F | E2E | Exercise search, sort, CRUD and prefills on every related list | Planned | — |
-| <a id="track-spec-034"></a>[SPEC-034](spec.md#spec-034) | 3F | E2E | Check organization fields and linked tables | Planned | — |
-| <a id="track-spec-040"></a>[SPEC-040](spec.md#spec-040) | 3F | E2E | Check organization form and related tables | Planned | — |
+| <a id="track-spec-001"></a>[SPEC-001](spec.md#spec-001) | 3A | pytest unit | Check all six defaults and reject closed overrides | Verified | [Phase 3](STATUS.md#phase-3) |
+| <a id="track-spec-050"></a>[SPEC-050](spec.md#spec-050) | 3A | pytest unit | Enumerate every stage pair including each Lost return stage | Verified | [Phase 3](STATUS.md#phase-3) |
+| <a id="track-spec-054"></a>[SPEC-054](spec.md#spec-054) | 3A | pytest unit | Create New at 5% without history | Verified | [Phase 3](STATUS.md#phase-3) |
+| <a id="track-spec-055"></a>[SPEC-055](spec.md#spec-055) | 3A | pytest unit | Preserve expected date and capture source on loss | Verified | [Phase 3](STATUS.md#phase-3) |
+| <a id="track-spec-072"></a>[SPEC-072](spec.md#spec-072) | 3A | pytest unit | Validate deal links, amounts, dates, percentages and position | Verified | [Phase 3](STATUS.md#phase-3) |
+| <a id="track-spec-079"></a>[SPEC-079](spec.md#spec-079) | 3B | Integration | Verify indexes and collision-free lane renumbering | Verified | [Phase 3](STATUS.md#phase-3) |
+| <a id="track-spec-089"></a>[SPEC-089](spec.md#spec-089) | 3B | pytest unit | Check post-removal index bounds and B to slot 2 | Verified | [Phase 3](STATUS.md#phase-3) |
+| <a id="track-spec-090"></a>[SPEC-090](spec.md#spec-090) | 3B | Integration | Preserve neighbor order and append unpositioned moves | Verified | [Phase 3](STATUS.md#phase-3) |
+| <a id="track-spec-080"></a>[SPEC-080](spec.md#spec-080) | 3C | pytest unit | Round two ten-cent New deals to two expected cents | Verified | [Phase 3](STATUS.md#phase-3) |
+| <a id="track-spec-081"></a>[SPEC-081](spec.md#spec-081) | 3C | pytest unit | Verify closed lane amounts and open-only summary | Verified | [Phase 3](STATUS.md#phase-3) |
+| <a id="track-spec-038"></a>[SPEC-038](spec.md#spec-038) | 3D | Vitest | Verify default sorts, ties, blanks and clearing filters | Verified | [Phase 3](STATUS.md#phase-3) |
+| <a id="track-spec-042"></a>[SPEC-042](spec.md#spec-042) | 3D | E2E | Change company and add a matching contact inside a deal draft | Verified | [Phase 3](STATUS.md#phase-3) |
+| <a id="track-spec-059"></a>[SPEC-059](spec.md#spec-059) | 3E | Integration | Preserve all fields and events on reorder and no-op | Verified | [Phase 3](STATUS.md#phase-3) |
+| <a id="track-spec-064"></a>[SPEC-064](spec.md#spec-064) | 3E | Integration | Block company deletion including closed links | Verified | [Phase 3](STATUS.md#phase-3) |
+| <a id="track-spec-071"></a>[SPEC-071](spec.md#spec-071) | 3E | Integration | Check contact defaults, membership and blocked reassignment | Verified | [Phase 3](STATUS.md#phase-3) |
+| <a id="track-spec-074"></a>[SPEC-074](spec.md#spec-074) | 3E | Integration | Verify system-only transition fields | Verified | [Phase 3](STATUS.md#phase-3) |
+| <a id="track-spec-088"></a>[SPEC-088](spec.md#spec-088) | 3E | Integration | Validate entire edit against stored state before writes | Verified | [Phase 3](STATUS.md#phase-3) |
+| <a id="track-spec-091"></a>[SPEC-091](spec.md#spec-091) | 3E | Integration | Inject a failure and verify full rollback | Verified | [Phase 3](STATUS.md#phase-3) |
+| <a id="track-spec-101"></a>[SPEC-101](spec.md#spec-101) | 3E | Integration | Reject client writes to server-owned fields | Verified | [Phase 3](STATUS.md#phase-3) |
+| <a id="track-spec-112"></a>[SPEC-112](spec.md#spec-112) | 3E | Integration | Replay slot 1 success and invalid Proposal to Won conflict | Verified | [Phase 3](STATUS.md#phase-3) |
+| <a id="track-spec-005"></a>[SPEC-005](spec.md#spec-005) | 3F | E2E | Assign “independant” and require a matching deal contact | Verified | [Phase 3](STATUS.md#phase-3) |
+| <a id="track-spec-033"></a>[SPEC-033](spec.md#spec-033) | 3F | E2E | Exercise search, sort, CRUD and prefills on every related list | Verified | [Phase 3](STATUS.md#phase-3) |
+| <a id="track-spec-034"></a>[SPEC-034](spec.md#spec-034) | 3F | E2E | Check organization fields and linked tables | Verified | [Phase 3](STATUS.md#phase-3) |
+| <a id="track-spec-040"></a>[SPEC-040](spec.md#spec-040) | 3F | E2E | Check organization form and related tables | Verified | [Phase 3](STATUS.md#phase-3) |
 
 ### Phase 4 — Pipeline and daily sales workflow
 
@@ -171,20 +171,20 @@ The six phases describe milestones. **Use the Needs column to schedule sessions.
 
 | Spec | Block | Primary proof | Check | Status | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| <a id="track-spec-108"></a>[SPEC-108](spec.md#spec-108) | 4A | Integration | Validate ordered Pipeline response and legal destinations | Planned | — |
-| <a id="track-spec-015"></a>[SPEC-015](spec.md#spec-015) | 4B | Review | Check lane dimensions, gutters, headers and cards | Planned | — |
-| <a id="track-spec-047"></a>[SPEC-047](spec.md#spec-047) | 4B | Review | Inspect late badges, empty targets and older closed cards | Planned | — |
-| <a id="track-spec-048"></a>[SPEC-048](spec.md#spec-048) | 4C | E2E | Drag across midpoints and edges, cancel outside or with Escape | Planned | — |
-| <a id="track-spec-049"></a>[SPEC-049](spec.md#spec-049) | 4C | E2E | Pick up, navigate, drop, cancel and open by keyboard | Planned | — |
-| <a id="track-spec-052"></a>[SPEC-052](spec.md#spec-052) | 4C | E2E | Insert before, between, below and into empty lanes | Planned | — |
-| <a id="track-spec-053"></a>[SPEC-053](spec.md#spec-053) | 4D | E2E | Check immediate totals, pending lock and rollback | Planned | — |
-| <a id="track-spec-096"></a>[SPEC-096](spec.md#spec-096) | 4D | E2E | Restore board or draft with actionable errors | Planned | — |
-| <a id="track-spec-097"></a>[SPEC-097](spec.md#spec-097) | 4D | E2E | Drop response and reread before retrying | Planned | — |
-| <a id="track-spec-037"></a>[SPEC-037](spec.md#spec-037) | 4E | E2E | Check status filters, fallback, reassignment and late rows | Planned | — |
-| <a id="track-spec-045"></a>[SPEC-045](spec.md#spec-045) | 4E | E2E | Reconcile six headers and open totals while scrolling | Planned | — |
-| <a id="track-spec-046"></a>[SPEC-046](spec.md#spec-046) | 4E | E2E | Create via both paths and compare card fields | Planned | — |
-| <a id="track-spec-051"></a>[SPEC-051](spec.md#spec-051) | 4E | E2E | Compare editor and board overrides, dates and immutable events | Planned | — |
-| <a id="track-spec-132"></a>[SPEC-132](spec.md#spec-132) | 4E | E2E | Run editor, API and board matrix with rollback and reorder | Planned | — |
+| <a id="track-spec-108"></a>[SPEC-108](spec.md#spec-108) | 4A | Integration | Validate ordered Pipeline response and legal destinations | Verified | [Phase 4](STATUS.md#phase-4) |
+| <a id="track-spec-015"></a>[SPEC-015](spec.md#spec-015) | 4B | Review | Check lane dimensions, gutters, headers and cards | Verified | [Phase 4](STATUS.md#phase-4) |
+| <a id="track-spec-047"></a>[SPEC-047](spec.md#spec-047) | 4B | Review | Inspect late badges, empty targets and older closed cards | Verified | [Phase 4](STATUS.md#phase-4) |
+| <a id="track-spec-048"></a>[SPEC-048](spec.md#spec-048) | 4C | E2E | Drag across midpoints and edges, cancel outside or with Escape | Implemented | [Phase 4](STATUS.md#phase-4) |
+| <a id="track-spec-049"></a>[SPEC-049](spec.md#spec-049) | 4C | E2E | Pick up, navigate, drop, cancel and open by keyboard | Verified | [Phase 4](STATUS.md#phase-4) |
+| <a id="track-spec-052"></a>[SPEC-052](spec.md#spec-052) | 4C | E2E | Insert before, between, below and into empty lanes | Verified | [Phase 4](STATUS.md#phase-4) |
+| <a id="track-spec-053"></a>[SPEC-053](spec.md#spec-053) | 4D | E2E | Check immediate totals, pending lock and rollback | Verified | [Phase 4](STATUS.md#phase-4) |
+| <a id="track-spec-096"></a>[SPEC-096](spec.md#spec-096) | 4D | E2E | Restore board or draft with actionable errors | Verified | [Phase 4](STATUS.md#phase-4) |
+| <a id="track-spec-097"></a>[SPEC-097](spec.md#spec-097) | 4D | E2E | Drop response and reread before retrying | Verified | [Phase 4](STATUS.md#phase-4) |
+| <a id="track-spec-037"></a>[SPEC-037](spec.md#spec-037) | 4E | E2E | Check status filters, fallback, reassignment and late rows | Verified | [Phase 4](STATUS.md#phase-4) |
+| <a id="track-spec-045"></a>[SPEC-045](spec.md#spec-045) | 4E | E2E | Reconcile six headers and open totals while scrolling | Verified | [Phase 4](STATUS.md#phase-4) |
+| <a id="track-spec-046"></a>[SPEC-046](spec.md#spec-046) | 4E | E2E | Create via both paths and compare card fields | Verified | [Phase 4](STATUS.md#phase-4) |
+| <a id="track-spec-051"></a>[SPEC-051](spec.md#spec-051) | 4E | E2E | Compare editor and board overrides, dates and immutable events | Verified | [Phase 4](STATUS.md#phase-4) |
+| <a id="track-spec-132"></a>[SPEC-132](spec.md#spec-132) | 4E | E2E | Run editor, API and board matrix with rollback and reorder | Verified | [Phase 4](STATUS.md#phase-4) |
 
 ### Phase 5 — Timelines, follow-ups and Dashboard
 
@@ -206,70 +206,70 @@ The six phases describe milestones. **Use the Needs column to schedule sessions.
 
 | Spec | Block | Primary proof | Check | Status | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| <a id="track-spec-063"></a>[SPEC-063](spec.md#spec-063) | 5A | pytest unit | Test completion reset, rescheduling and task uniqueness | Planned | — |
-| <a id="track-spec-065"></a>[SPEC-065](spec.md#spec-065) | 5A | Integration | Protect main contacts and remove eligible owned activities | Planned | — |
-| <a id="track-spec-067"></a>[SPEC-067](spec.md#spec-067) | 5A | Integration | Remove only selected activity and task | Planned | — |
-| <a id="track-spec-073"></a>[SPEC-073](spec.md#spec-073) | 5A | pytest unit | Require one activity parent and valid completion state | Planned | — |
-| <a id="track-spec-068"></a>[SPEC-068](spec.md#spec-068) | 5B | Integration | Deny standalone event deletion | Planned | — |
-| <a id="track-spec-083"></a>[SPEC-083](spec.md#spec-083) | 5B | pytest unit | Check position, timeline and task tie breaks | Planned | — |
-| <a id="track-spec-110"></a>[SPEC-110](spec.md#spec-110) | 5B | Integration | Verify both timeline endpoints and composite keys | Planned | — |
-| <a id="track-spec-030"></a>[SPEC-030](spec.md#spec-030) | 5C | pytest unit | Recalculate current wins after edits, deletes and reopenings | Planned | — |
-| <a id="track-spec-056"></a>[SPEC-056](spec.md#spec-056) | 5C | Integration | Reconcile Negotiation to Won at full value | Planned | — |
-| <a id="track-spec-057"></a>[SPEC-057](spec.md#spec-057) | 5C | Integration | Correct closed value and date without retiming history | Planned | — |
-| <a id="track-spec-058"></a>[SPEC-058](spec.md#spec-058) | 5C | Integration | Reopen to saved stage and reverse only a current win | Planned | — |
-| <a id="track-spec-082"></a>[SPEC-082](spec.md#spec-082) | 5C | pytest unit | Check local date and UTC conversion across a month boundary | Planned | — |
-| <a id="track-spec-043"></a>[SPEC-043](spec.md#spec-043) | 5D | E2E | Check fixed activity owner and chronological insertion | Planned | — |
-| <a id="track-spec-004"></a>[SPEC-004](spec.md#spec-004) | 5E | Vitest | Verify the exact stage label and current values | Planned | — |
-| <a id="track-spec-021"></a>[SPEC-021](spec.md#spec-021) | 5E | E2E | Verify chart table, keyboard details and reduced motion | Planned | — |
-| <a id="track-spec-026"></a>[SPEC-026](spec.md#spec-026) | 5E | Vitest | Verify aligned six-month line and bars with exact details | Planned | — |
-| <a id="track-spec-027"></a>[SPEC-027](spec.md#spec-027) | 5E | Vitest | Check four stage widths and zero labels | Planned | — |
-| <a id="track-spec-031"></a>[SPEC-031](spec.md#spec-031) | 5E | Vitest | Check year boundaries, zero axes, bars and empty tracks | Planned | — |
-| <a id="track-spec-032"></a>[SPEC-032](spec.md#spec-032) | 5F | Vitest | Check counts, hidden groups, dates and identical move text | Planned | — |
-| <a id="track-spec-084"></a>[SPEC-084](spec.md#spec-084) | 5G | Integration | Derive summaries, lateness and tasks after mutations | Planned | — |
-| <a id="track-spec-109"></a>[SPEC-109](spec.md#spec-109) | 5G | Integration | Validate Dashboard periods, tasks and recent entries | Planned | — |
-| <a id="track-spec-111"></a>[SPEC-111](spec.md#spec-111) | 5G | Integration | Check consistent snapshots, shared summaries and task PATCH | Planned | — |
-| <a id="track-spec-066"></a>[SPEC-066](spec.md#spec-066) | 5K | Integration | Delete deal, compact lane and recalculate totals | Planned | — |
-| <a id="track-spec-069"></a>[SPEC-069](spec.md#spec-069) | 5K | pytest unit | Reject blank required text and invalid email or website | Planned | — |
-| <a id="track-spec-100"></a>[SPEC-100](spec.md#spec-100) | 5K | Integration | Check wire types, envelopes and omitted versus null fields | Planned | — |
-| <a id="track-spec-102"></a>[SPEC-102](spec.md#spec-102) | 5K | Integration | Check all collections, filters, related names and counts | Planned | — |
-| <a id="track-spec-103"></a>[SPEC-103](spec.md#spec-103) | 5K | Integration | Verify 201, fallback assignment and New-only creation | Planned | — |
-| <a id="track-spec-104"></a>[SPEC-104](spec.md#spec-104) | 5K | Integration | Verify individual reads and linked IDs | Planned | — |
-| <a id="track-spec-105"></a>[SPEC-105](spec.md#spec-105) | 5K | Integration | Check partial updates, combined moves and fixed owners | Planned | — |
-| <a id="track-spec-106"></a>[SPEC-106](spec.md#spec-106) | 5K | Integration | Verify impact counts, routes and blockers | Planned | — |
-| <a id="track-spec-107"></a>[SPEC-107](spec.md#spec-107) | 5K | Integration | Check 204 and stale confirmation conflict with updated impact | Planned | — |
-| <a id="track-spec-113"></a>[SPEC-113](spec.md#spec-113) | 5K | Integration | Check 404, 409, 422 and safe unexpected errors | Planned | — |
-| <a id="track-spec-003"></a>[SPEC-003](spec.md#spec-003) | 5H | E2E | Block linked deletes and confirm scoped cleanup | Planned | — |
-| <a id="track-spec-035"></a>[SPEC-035](spec.md#spec-035) | 5H | E2E | Check contact fields, main deals and timeline | Planned | — |
-| <a id="track-spec-036"></a>[SPEC-036](spec.md#spec-036) | 5H | E2E | Check deal links, forecast, actions and history | Planned | — |
-| <a id="track-spec-044"></a>[SPEC-044](spec.md#spec-044) | 5H | E2E | Check detail actions, legal moves and reassignment links | Planned | — |
-| <a id="track-spec-060"></a>[SPEC-060](spec.md#spec-060) | 5H | E2E | Edit and delete each activity type on both owners | Planned | — |
-| <a id="track-spec-062"></a>[SPEC-062](spec.md#spec-062) | 5H | E2E | Verify named confirmation, counts, links and cancellation | Planned | — |
-| <a id="track-spec-130"></a>[SPEC-130](spec.md#spec-130) | 5H | E2E | Complete list, relationship and cleanup walkthrough | Planned | — |
-| <a id="track-spec-002"></a>[SPEC-002](spec.md#spec-002) | 5I | E2E | Correct a win then reopen and reconcile dates, history and totals | Planned | — |
-| <a id="track-spec-013"></a>[SPEC-013](spec.md#spec-013) | 5I | Vitest | Compare tile proportions, order and values on both routes | Planned | — |
-| <a id="track-spec-014"></a>[SPEC-014](spec.md#spec-014) | 5I | Review | Check Dashboard grid and scrolling headers | Planned | — |
-| <a id="track-spec-022"></a>[SPEC-022](spec.md#spec-022) | 5I | E2E | Open all five routes and detail links directly | Planned | — |
-| <a id="track-spec-024"></a>[SPEC-024](spec.md#spec-024) | 5I | Review | Check laptop visibility and one-click Pipeline access | Planned | — |
-| <a id="track-spec-025"></a>[SPEC-025](spec.md#spec-025) | 5I | E2E | Match summary and link to Pipeline | Planned | — |
-| <a id="track-spec-028"></a>[SPEC-028](spec.md#spec-028) | 5I | E2E | Group all pending tasks by date and complete from Dashboard | Planned | — |
-| <a id="track-spec-029"></a>[SPEC-029](spec.md#spec-029) | 5I | E2E | Limit merged recent feed to ten with working owner links | Planned | — |
-| <a id="track-spec-094"></a>[SPEC-094](spec.md#spec-094) | 5I | E2E | Check empty lists, feeds, six months and six lanes | Planned | — |
-| <a id="track-spec-125"></a>[SPEC-125](spec.md#spec-125) | 5I | E2E | Reconcile all historical cards with rolling chart data | Planned | — |
-| <a id="track-spec-134"></a>[SPEC-134](spec.md#spec-134) | 5I | E2E | Reconcile charts across correction, reopen, loss and deletion | Planned | — |
-| <a id="track-spec-019"></a>[SPEC-019](spec.md#spec-019) | 5J | E2E | Check tab order, modal focus, Escape and focus return | Planned | — |
-| <a id="track-spec-020"></a>[SPEC-020](spec.md#spec-020) | 5J | E2E | Check first error focus, move announcements and status cues | Planned | — |
-| <a id="track-spec-023"></a>[SPEC-023](spec.md#spec-023) | 5J | E2E | Restore URL, focus and scroll on Back and handle missing records | Planned | — |
-| <a id="track-spec-061"></a>[SPEC-061](spec.md#spec-061) | 5J | E2E | Complete and reopen tasks and keep them on closure | Planned | — |
-| <a id="track-spec-075"></a>[SPEC-075](spec.md#spec-075) | 5J | E2E | Check per-deal cents and local rollover at midnight and resume | Planned | — |
-| <a id="track-spec-087"></a>[SPEC-087](spec.md#spec-087) | 5J | Review | Review all six ownership boundaries and shared components | Planned | — |
-| <a id="track-spec-137"></a>[SPEC-137](spec.md#spec-137) | 5J | Review | Trace record writes and screen queries to their backend owners | Planned | — |
-| <a id="track-spec-138"></a>[SPEC-138](spec.md#spec-138) | 5J | Review | Inspect feature-local clients, types, tests and shared UI consumers | Planned | — |
-| <a id="track-spec-139"></a>[SPEC-139](spec.md#spec-139) | 5J | Review | Check import direction, single rule ownership and transaction scope | Planned | — |
-| <a id="track-spec-092"></a>[SPEC-092](spec.md#spec-092) | 5J | E2E | Refresh all affected routes after moves, edits and renames | Planned | — |
-| <a id="track-spec-098"></a>[SPEC-098](spec.md#spec-098) | 5J | E2E | Fail refresh after commit and retry only the read | Planned | — |
-| <a id="track-spec-126"></a>[SPEC-126](spec.md#spec-126) | 5J | E2E | Reproduce Folio baseline, late cards, exact move and restart | Planned | — |
-| <a id="track-spec-131"></a>[SPEC-131](spec.md#spec-131) | 5J | E2E | Verify $2,500 override delta across restart and both feeds | Planned | — |
-| <a id="track-spec-133"></a>[SPEC-133](spec.md#spec-133) | 5J | E2E | Verify late dates, activity lifecycle and task groups | Planned | — |
+| <a id="track-spec-063"></a>[SPEC-063](spec.md#spec-063) | 5A | pytest unit | Test completion reset, rescheduling and task uniqueness | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-065"></a>[SPEC-065](spec.md#spec-065) | 5A | Integration | Protect main contacts and remove eligible owned activities | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-067"></a>[SPEC-067](spec.md#spec-067) | 5A | Integration | Remove only selected activity and task | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-073"></a>[SPEC-073](spec.md#spec-073) | 5A | pytest unit | Require one activity parent and valid completion state | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-068"></a>[SPEC-068](spec.md#spec-068) | 5B | Integration | Deny standalone event deletion | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-083"></a>[SPEC-083](spec.md#spec-083) | 5B | pytest unit | Check position, timeline and task tie breaks | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-110"></a>[SPEC-110](spec.md#spec-110) | 5B | Integration | Verify both timeline endpoints and composite keys | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-030"></a>[SPEC-030](spec.md#spec-030) | 5C | pytest unit | Recalculate current wins after edits, deletes and reopenings | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-056"></a>[SPEC-056](spec.md#spec-056) | 5C | Integration | Reconcile Negotiation to Won at full value | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-057"></a>[SPEC-057](spec.md#spec-057) | 5C | Integration | Correct closed value and date without retiming history | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-058"></a>[SPEC-058](spec.md#spec-058) | 5C | Integration | Reopen to saved stage and reverse only a current win | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-082"></a>[SPEC-082](spec.md#spec-082) | 5C | pytest unit | Check local date and UTC conversion across a month boundary | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-043"></a>[SPEC-043](spec.md#spec-043) | 5D | E2E | Check fixed activity owner and chronological insertion | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-004"></a>[SPEC-004](spec.md#spec-004) | 5E | Vitest | Verify the exact stage label and current values | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-021"></a>[SPEC-021](spec.md#spec-021) | 5E | E2E | Verify chart table, keyboard details and reduced motion | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-026"></a>[SPEC-026](spec.md#spec-026) | 5E | Vitest | Verify aligned six-month line and bars with exact details | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-027"></a>[SPEC-027](spec.md#spec-027) | 5E | Vitest | Check four stage widths and zero labels | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-031"></a>[SPEC-031](spec.md#spec-031) | 5E | Vitest | Check year boundaries, zero axes, bars and empty tracks | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-032"></a>[SPEC-032](spec.md#spec-032) | 5F | Vitest | Check counts, hidden groups, dates and identical move text | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-084"></a>[SPEC-084](spec.md#spec-084) | 5G | Integration | Derive summaries, lateness and tasks after mutations | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-109"></a>[SPEC-109](spec.md#spec-109) | 5G | Integration | Validate Dashboard periods, tasks and recent entries | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-111"></a>[SPEC-111](spec.md#spec-111) | 5G | Integration | Check consistent snapshots, shared summaries and task PATCH | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-066"></a>[SPEC-066](spec.md#spec-066) | 5K | Integration | Delete deal, compact lane and recalculate totals | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-069"></a>[SPEC-069](spec.md#spec-069) | 5K | pytest unit | Reject blank required text and invalid email or website | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-100"></a>[SPEC-100](spec.md#spec-100) | 5K | Integration | Check wire types, envelopes and omitted versus null fields | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-102"></a>[SPEC-102](spec.md#spec-102) | 5K | Integration | Check all collections, filters, related names and counts | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-103"></a>[SPEC-103](spec.md#spec-103) | 5K | Integration | Verify 201, fallback assignment and New-only creation | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-104"></a>[SPEC-104](spec.md#spec-104) | 5K | Integration | Verify individual reads and linked IDs | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-105"></a>[SPEC-105](spec.md#spec-105) | 5K | Integration | Check partial updates, combined moves and fixed owners | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-106"></a>[SPEC-106](spec.md#spec-106) | 5K | Integration | Verify impact counts, routes and blockers | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-107"></a>[SPEC-107](spec.md#spec-107) | 5K | Integration | Check 204 and stale confirmation conflict with updated impact | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-113"></a>[SPEC-113](spec.md#spec-113) | 5K | Integration | Check 404, 409, 422 and safe unexpected errors | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-003"></a>[SPEC-003](spec.md#spec-003) | 5H | E2E | Block linked deletes and confirm scoped cleanup | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-035"></a>[SPEC-035](spec.md#spec-035) | 5H | E2E | Check contact fields, main deals and timeline | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-036"></a>[SPEC-036](spec.md#spec-036) | 5H | E2E | Check deal links, forecast, actions and history | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-044"></a>[SPEC-044](spec.md#spec-044) | 5H | E2E | Check detail actions, legal moves and reassignment links | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-060"></a>[SPEC-060](spec.md#spec-060) | 5H | E2E | Edit and delete each activity type on both owners | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-062"></a>[SPEC-062](spec.md#spec-062) | 5H | E2E | Verify named confirmation, counts, links and cancellation | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-130"></a>[SPEC-130](spec.md#spec-130) | 5H | E2E | Complete list, relationship and cleanup walkthrough | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-002"></a>[SPEC-002](spec.md#spec-002) | 5I | E2E | Correct a win then reopen and reconcile dates, history and totals | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-013"></a>[SPEC-013](spec.md#spec-013) | 5I | Vitest | Compare tile proportions, order and values on both routes | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-014"></a>[SPEC-014](spec.md#spec-014) | 5I | Review | Check Dashboard grid and scrolling headers | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-022"></a>[SPEC-022](spec.md#spec-022) | 5I | E2E | Open all five routes and detail links directly | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-024"></a>[SPEC-024](spec.md#spec-024) | 5I | Review | Check laptop visibility and one-click Pipeline access | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-025"></a>[SPEC-025](spec.md#spec-025) | 5I | E2E | Match summary and link to Pipeline | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-028"></a>[SPEC-028](spec.md#spec-028) | 5I | E2E | Group all pending tasks by date and complete from Dashboard | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-029"></a>[SPEC-029](spec.md#spec-029) | 5I | E2E | Limit merged recent feed to ten with working owner links | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-094"></a>[SPEC-094](spec.md#spec-094) | 5I | E2E | Check empty lists, feeds, six months and six lanes | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-125"></a>[SPEC-125](spec.md#spec-125) | 5I | E2E | Reconcile all historical cards with rolling chart data | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-134"></a>[SPEC-134](spec.md#spec-134) | 5I | E2E | Reconcile charts across correction, reopen, loss and deletion | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-019"></a>[SPEC-019](spec.md#spec-019) | 5J | E2E | Check tab order, modal focus, Escape and focus return | Implemented | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-020"></a>[SPEC-020](spec.md#spec-020) | 5J | E2E | Check first error focus, move announcements and status cues | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-023"></a>[SPEC-023](spec.md#spec-023) | 5J | E2E | Restore URL, focus and scroll on Back and handle missing records | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-061"></a>[SPEC-061](spec.md#spec-061) | 5J | E2E | Complete and reopen tasks and keep them on closure | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-075"></a>[SPEC-075](spec.md#spec-075) | 5J | E2E | Check per-deal cents and local rollover at midnight and resume | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-087"></a>[SPEC-087](spec.md#spec-087) | 5J | Review | Review all six ownership boundaries and shared components | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-137"></a>[SPEC-137](spec.md#spec-137) | 5J | Review | Trace record writes and screen queries to their backend owners | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-138"></a>[SPEC-138](spec.md#spec-138) | 5J | Review | Inspect feature-local clients, types, tests and shared UI consumers | Implemented | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-139"></a>[SPEC-139](spec.md#spec-139) | 5J | Review | Check import direction, single rule ownership and transaction scope | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-092"></a>[SPEC-092](spec.md#spec-092) | 5J | E2E | Refresh all affected routes after moves, edits and renames | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-098"></a>[SPEC-098](spec.md#spec-098) | 5J | E2E | Fail refresh after commit and retry only the read | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-126"></a>[SPEC-126](spec.md#spec-126) | 5J | E2E | Reproduce Folio baseline, late cards, exact move and restart | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-131"></a>[SPEC-131](spec.md#spec-131) | 5J | E2E | Verify $2,500 override delta across restart and both feeds | Verified | [Phase 5](STATUS.md#phase-5) |
+| <a id="track-spec-133"></a>[SPEC-133](spec.md#spec-133) | 5J | E2E | Verify late dates, activity lifecycle and task groups | Verified | [Phase 5](STATUS.md#phase-5) |
 
 ### Phase 6 — Offline and release verification
 
@@ -287,19 +287,19 @@ Each platform session follows [Manual release evidence](#manual-release-evidence
 
 | Spec | Block | Primary proof | Check | Status | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| <a id="track-spec-006"></a>[SPEC-006](spec.md#spec-006) | 6A | Review | Cold start offline after one online setup | Planned | — |
-| <a id="track-spec-119"></a>[SPEC-119](spec.md#spec-119) | 6B | Review | Verify prerequisites and offline assets after setup | Planned | — |
-| <a id="track-spec-129"></a>[SPEC-129](spec.md#spec-129) | 6C | E2E | Run fresh start, offline restart and reset on all three OSes | Planned | — |
-| <a id="track-spec-007"></a>[SPEC-007](spec.md#spec-007) | 6D | Review | Compare screens with Folio and brand guidance | Planned | — |
-| <a id="track-spec-009"></a>[SPEC-009](spec.md#spec-009) | 6D | E2E | Complete the daily journey from follow-up to corrected win | Planned | — |
-| <a id="track-spec-016"></a>[SPEC-016](spec.md#spec-016) | 6D | Review | Check 1320 px breakpoint, stacking and overflow below it | Planned | — |
-| <a id="track-spec-017"></a>[SPEC-017](spec.md#spec-017) | 6D | Review | Compare every color role, lane tint, label, USD and date format | Planned | — |
-| <a id="track-spec-135"></a>[SPEC-135](spec.md#spec-135) | 6D | Review | Repeat all workflows visually with clean console | Planned | — |
-| <a id="track-spec-008"></a>[SPEC-008](spec.md#spec-008) | 6E | Review | Review single-user scope, exclusions and local persistence | Planned | — |
-| <a id="track-spec-010"></a>[SPEC-010](spec.md#spec-010) | 6E | Review | Reconcile all ten intent criteria | Planned | — |
-| <a id="track-spec-114"></a>[SPEC-114](spec.md#spec-114) | 6E | Review | Review run instructions and unchanged course README | Planned | — |
-| <a id="track-spec-127"></a>[SPEC-127](spec.md#spec-127) | 6E | Review | Match evidence to every intent coverage row | Planned | — |
-| <a id="track-spec-136"></a>[SPEC-136](spec.md#spec-136) | 6E | Review | Record release metadata, findings and unresolved issues | Planned | — |
+| <a id="track-spec-006"></a>[SPEC-006](spec.md#spec-006) | 6A | Review | Cold start offline after one online setup | Blocked | [Phase 6](STATUS.md#phase-6) |
+| <a id="track-spec-119"></a>[SPEC-119](spec.md#spec-119) | 6B | Review | Verify prerequisites and offline assets after setup | Blocked | [Phase 6](STATUS.md#phase-6) |
+| <a id="track-spec-129"></a>[SPEC-129](spec.md#spec-129) | 6C | E2E | Run fresh start, offline restart and reset on all three OSes | Blocked | [Phase 6](STATUS.md#phase-6) |
+| <a id="track-spec-007"></a>[SPEC-007](spec.md#spec-007) | 6D | Review | Compare screens with Folio and brand guidance | Implemented | [Phase 6](STATUS.md#phase-6) |
+| <a id="track-spec-009"></a>[SPEC-009](spec.md#spec-009) | 6D | E2E | Complete the daily journey from follow-up to corrected win | Implemented | [Phase 6](STATUS.md#phase-6) |
+| <a id="track-spec-016"></a>[SPEC-016](spec.md#spec-016) | 6D | Review | Check 1320 px breakpoint, stacking and overflow below it | Implemented | [Phase 6](STATUS.md#phase-6) |
+| <a id="track-spec-017"></a>[SPEC-017](spec.md#spec-017) | 6D | Review | Compare every color role, lane tint, label, USD and date format | Implemented | [Phase 6](STATUS.md#phase-6) |
+| <a id="track-spec-135"></a>[SPEC-135](spec.md#spec-135) | 6D | Review | Repeat all workflows visually with clean console | Blocked | [Phase 6](STATUS.md#phase-6) |
+| <a id="track-spec-008"></a>[SPEC-008](spec.md#spec-008) | 6E | Review | Review single-user scope, exclusions and local persistence | Verified | [Phase 6](STATUS.md#phase-6) |
+| <a id="track-spec-010"></a>[SPEC-010](spec.md#spec-010) | 6E | Review | Reconcile all ten intent criteria | Blocked | [Phase 6](STATUS.md#phase-6) |
+| <a id="track-spec-114"></a>[SPEC-114](spec.md#spec-114) | 6E | Review | Review run instructions and unchanged course README | Verified | [Phase 6](STATUS.md#phase-6) |
+| <a id="track-spec-127"></a>[SPEC-127](spec.md#spec-127) | 6E | Review | Match evidence to every intent coverage row | Blocked | [Phase 6](STATUS.md#phase-6) |
+| <a id="track-spec-136"></a>[SPEC-136](spec.md#spec-136) | 6E | Review | Record release metadata, findings and unresolved issues | Blocked | [Phase 6](STATUS.md#phase-6) |
 
 ## Risks
 
