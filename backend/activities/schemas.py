@@ -1,23 +1,22 @@
-from datetime import date
 from typing import Literal
 
 from pydantic import AwareDatetime, StrictBool, StrictInt, field_validator
 
-from backend.http import Input
+from backend.http import Day, Input
 
 
 class Edit(Input):
     type: Literal["note", "call", "email"] = None
     description: str = None
     occurred_at: AwareDatetime = None
-    follow_up_date: date | None = None
+    follow_up_date: Day | None = None
     done: StrictBool = False
 
-    @field_validator("follow_up_date", mode="before")
+    @field_validator("occurred_at", mode="before")
     @classmethod
-    def calendar(cls, v):
-        if v is not None and (not isinstance(v, str) or len(v) != 10):
-            raise ValueError("Use YYYY-MM-DD")
+    def timestamp(cls, v):
+        if not isinstance(v, str) or v[10:11].upper() != "T":
+            raise ValueError("Use an ISO 8601 timestamp with a UTC offset")
         return v
 
 

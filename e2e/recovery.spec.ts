@@ -1,4 +1,20 @@
 import { test, expect } from "@playwright/test";
+test("SPEC-023 Back after deletion replaces cached details", async ({
+  page,
+  request,
+}) => {
+  const path = "/api/organizations";
+  const name = "Deleted history record";
+  const { id } = await (await request.post(path, { data: { name } })).json();
+  await page.goto("/organizations/" + id);
+  await expect(page.getByRole("heading", { name })).toBeVisible();
+  await page.getByRole("link", { name: "Organizations", exact: true }).click();
+  await expect(page.getByRole("link", { name })).toBeVisible();
+  expect((await request.delete(path + "/" + id)).status()).toBe(204);
+  await page.goBack();
+  await expect(page.getByText(/This record is unavailable/)).toBeVisible();
+  await expect(page.getByRole("heading", { name })).toHaveCount(0);
+});
 for (const mode of ["reject", "unknown", "stale"])
   test("SPEC-096 097 098 " + mode, async ({ page: p }) => {
     let writes = 0,
@@ -95,7 +111,9 @@ test("SPEC-018 019 023 missing record and keyboard return to scrolled card", asy
   await expect(link).toBeFocused();
   await expect.poll(() => board.evaluate((el) => el.scrollTop)).toBe(scroll);
 });
-test("SPEC-039 Back requires confirmation before discarding a draft", async ({ page }) => {
+test("SPEC-039 Back requires confirmation before discarding a draft", async ({
+  page,
+}) => {
   await page.goto("/");
   await page.getByRole("link", { name: "Organizations" }).click();
   await page.getByRole("button", { name: /Add organization/i }).click();

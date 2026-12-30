@@ -2,6 +2,23 @@
 
 The Windows working tree implements the five Folio screens. **Release remains open.** The [plan](plan.md) tracks evidence against the [specification](spec.md). No commits were made.
 
+## Follow-up review of d17f51d on 2026-12-30
+
+All four Important findings were reproduced and fixed in the working tree. The review listed no separate nits.
+
+On Windows with Chrome 158.0.8127.108, `npm test` passed all 77 tests (36 pytest, 4 launcher, 15 Vitest, 22 Playwright). The run used fresh pytest temporary and cache directories under ignored `tmp/` because Windows denied access to the defaults. The frontend build and Ruff passed. Phase 6 release checks remain open.
+
+| Finding | Requirements |
+| --- | --- |
+| Database exceptions can include private CRM values in server logs. | SPEC-120 |
+| Back can show cached details after a record is deleted. | SPEC-023, SPEC-092 |
+| Scrolling while dragging can shift the drop target away from the pointer. | SPEC-048, SPEC-052 |
+| Calendar dates and activity timestamps accept Unix timestamps. | SPEC-100 |
+
+[Backend regression tests](../backend/tests/test_review.py) reproduce a failed write with synthetic private values and check that the API rejects Unix timestamps. SQLAlchemy now hides bound parameters, and the API checks date and timestamp formats before parsing.
+
+[Back navigation](../e2e/recovery.spec.ts) now gives a missing-record response priority over cached details. Confirmed deletions clear cached record data without refetching the open confirmation dialog. [Pipeline](../e2e/gaps.spec.ts) uses viewport pointer coordinates to keep the insertion marker aligned after horizontal and vertical scrolling.
+
 ## Branch review on 2026-12-30
 
 All six Important findings against `73ccb6d` were reproduced and fixed in the Windows working tree. The review listed no separate nits.

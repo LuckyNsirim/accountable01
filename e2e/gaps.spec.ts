@@ -1,4 +1,24 @@
 import { test, expect } from "./support/test";
+test("SPEC-048 052 drag stays aligned after scrolling both axes", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.goto("/pipeline");
+  const board = page.locator(".board");
+  const source = page.locator("[data-stage=proposal] .card").first();
+  const target = page.locator("[data-stage=negotiation] .card").nth(1);
+  await source.hover();
+  await page.mouse.down();
+  const start = (await source.boundingBox())!;
+  await page.mouse.move(start.x + 20, start.y + 20);
+  await expect(page.locator(".ghost")).toBeVisible();
+  await board.evaluate((el) => el.scrollTo(190, 100));
+  const box = (await target.boundingBox())!;
+  await page.mouse.move(box.x + 60, box.y + 20, { steps: 6 });
+  await expect(target.locator("..")).toHaveClass("marker");
+  await page.keyboard.press("Escape");
+  await page.mouse.up();
+});
 test("SPEC-048 052 053 059 132 pointer cancel, empty lane and pending lock", async ({
   page: p,
   request,

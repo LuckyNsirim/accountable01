@@ -1,13 +1,8 @@
-from datetime import date
-from typing import Annotated, Literal
+from typing import Literal
 
-from pydantic import BeforeValidator, Field, StrictInt
+from pydantic import Field, StrictInt
 
-from backend.http import Input
-
-Day = Annotated[
-    date, BeforeValidator(lambda v: v if isinstance(v, str) and len(v) == 10 else None)
-]
+from backend.http import Day, Input
 
 
 class Edit(Input):

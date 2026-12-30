@@ -1,13 +1,26 @@
+import re
+from datetime import date
 from typing import Annotated
 
 from fastapi import Depends, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, ConfigDict, field_validator
+from pydantic import BaseModel, BeforeValidator, ConfigDict, field_validator
 from sqlalchemy import Connection
 
 from backend.config import path
 from backend.database.connection import transaction
+
+
+def calendar_day(value):
+    if not isinstance(value, str) or not re.fullmatch(
+        r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value
+    ):
+        raise ValueError("Use YYYY-MM-DD")
+    return value
+
+
+Day = Annotated[date, BeforeValidator(calendar_day)]
 
 
 class Input(BaseModel):

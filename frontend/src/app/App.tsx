@@ -48,13 +48,14 @@ function Detail({
   action: Actions;
 }) {
   const q = read<Row>(r.kind + "/" + id);
-  const d = q.data;
-  if (!d)
-    return q.error?.status === 404 ? (
+  if (q.error?.status === 404)
+    return (
       <section>
         This record is unavailable. <Link to={"/" + r.kind}>Open {r.kind}</Link>
       </section>
-    ) : null;
+    );
+  const d = q.data;
+  if (!d) return null;
   return (
     <>
       <section>

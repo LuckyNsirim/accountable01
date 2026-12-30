@@ -72,15 +72,20 @@ export function useSave<T, V>(
   return useMutation<T, Failure, V>({
     mutationFn: write,
     onSettled: async (_, error) => {
-      if (!error || error.unknown)
-        await client.invalidateQueries({
-          predicate: (q) =>
-            !deleted ||
-            !(
-              q.queryKey[0] === deleted ||
-              String(q.queryKey[0]).startsWith(deleted + "/")
-            ),
-        });
+      if (error && !error.unknown) return;
+      const removed = (path: unknown) =>
+        !!deleted &&
+        (path === deleted || String(path).startsWith(deleted + "/"));
+      await client.invalidateQueries({
+        predicate: (q) => !removed(q.queryKey[0]),
+      });
+      if (deleted && !error) {
+        // Clear stale data without remounting observers while the dialog closes.
+        client.setQueriesData(
+          { predicate: (q) => removed(q.queryKey[0]) },
+          null,
+        );
+      }
     },
   });
 }

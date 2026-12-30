@@ -1,4 +1,10 @@
-import { useState, type KeyboardEvent, type CSSProperties } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type CSSProperties,
+} from "react";
 import { Link } from "react-router-dom";
 import {
   DndContext,
@@ -66,6 +72,15 @@ export function Pipeline({ add }: { add: () => void }) {
   const [drag, setDrag] = useState<Deal>();
   const [intent, mark] = useState<Intent>();
   const [message, say] = useState("");
+  // dnd-kit includes scrolling in its delta. Hit testing needs viewport coordinates.
+  const cursor = useRef<PointerEvent | null>(null);
+  useEffect(() => {
+    function track(event: PointerEvent) {
+      if (event.isPrimary) cursor.current = event;
+    }
+    document.addEventListener("pointermove", track, true);
+    return () => document.removeEventListener("pointermove", track, true);
+  }, []);
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
   );
@@ -165,13 +180,9 @@ export function Pipeline({ add }: { add: () => void }) {
         onDragStart={(e) => setDrag(e.active.data.current?.card)}
         onDragCancel={() => drop()}
         onDragMove={(e) => {
-          const ev = e.activatorEvent as PointerEvent,
+          const ev = cursor.current ?? (e.activatorEvent as PointerEvent),
             card: Deal = e.active.data.current?.card;
-          const to = pointer(
-            ev.clientX + e.delta.x,
-            ev.clientY + e.delta.y,
-            card.id,
-          );
+          const to = pointer(ev.clientX, ev.clientY, card.id);
           mark(
             to && allowed(card).includes(to.stage)
               ? { ...to, card }

@@ -15,6 +15,7 @@ lock = threading.Lock()
 def connect(path):
     engine = create_engine(
         URL.create("sqlite", database=str(path)),
+        hide_parameters=True,
         connect_args={"check_same_thread": False},
     )
 
