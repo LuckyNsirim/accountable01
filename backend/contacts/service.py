@@ -71,6 +71,6 @@ def impact(c, id):
     )
 
 
-def remove(c, id):
-    deletion.check(impact(c, id))
+def remove(c, id, confirmed_counts=None):
+    deletion.check(impact(c, id), confirmed_counts)
     c.execute(t.delete().where(t.c.id == id))

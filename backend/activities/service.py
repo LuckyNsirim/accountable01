@@ -50,6 +50,8 @@ def save(c, id, data):
         data["done"] = False
     if data.get("done") and not due:
         raise Problem("Choose a date before completing a follow-up.", "follow_up_date")
+    if id is None and data.get("done"):
+        raise Problem("Save the follow-up before marking it done.", "done")
     if id is None:
         id = c.execute(t.insert().values(**data)).inserted_primary_key[0]
     elif data:
@@ -62,6 +64,6 @@ def impact(c, id):
     return deletion.impact(c, owned=t.c.id == id)
 
 
-def remove(c, id):
-    detail(c, id)
+def remove(c, id, confirmed_counts=None):
+    deletion.check(impact(c, id), confirmed_counts)
     c.execute(t.delete().where(t.c.id == id))

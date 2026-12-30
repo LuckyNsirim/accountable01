@@ -77,6 +77,7 @@ def test_SPEC_063_073_083_105_107_113(api):
         {"contact_id": None},
         {"deal_id": 1},
         {"done": True},
+        {"done": True, "follow_up_date": "2026-12-29"},
         {"description": "  "},
         {"type": "meeting"},
     ]:
@@ -125,3 +126,14 @@ def test_SPEC_063_073_083_105_107_113(api):
     assert api.get(url).status_code == 404
     assert api.get(a).json() == {"items": []}
     assert api.post("/api/stage_events", json={}).status_code in [404, 405]
+
+
+def test_SPEC_062_new_activity_requires_fresh_confirmation(api):
+    contact = create(api)["main_contact_id"]
+    url = f"/api/contacts/{contact}"
+    body = {"contact_id": contact, "type": "note", "description": "New"}
+    assert api.post("/api/activities", json=body).status_code == 201
+    response = api.delete(url + "?confirmed_counts=0,0,0")
+    assert response.status_code == 409
+    assert response.json()["error"]["impact"]["activities"] == 1
+    assert api.delete(url + "?confirmed_counts=1,0,0").status_code == 204

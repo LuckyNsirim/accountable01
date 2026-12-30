@@ -40,5 +40,5 @@ def impact(id: int, c: DB):
 
 
 @router.delete("/{id}", status_code=204)
-def remove(id: int, c: DB):
-    service.remove(c, id)
+def remove(id: int, c: DB, confirmed_counts: str | None = None):
+    service.remove(c, id, confirmed_counts)

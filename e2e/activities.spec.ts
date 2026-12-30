@@ -12,6 +12,7 @@ for (const kind of ["contacts", "deals"])
         await dialog.getByLabel("Type").selectOption(type);
         await dialog.getByLabel(/Description/).fill("Proof " + type);
         await dialog.getByLabel("Follow-up date").fill("2026-12-29");
+        await expect(dialog.getByLabel("Done")).toHaveCount(0);
         await dialog.getByText("Save", { exact: true }).click();
         const row = p.locator(".item").filter({ hasText: "Proof " + type });
         await row.getByText("Edit").click();

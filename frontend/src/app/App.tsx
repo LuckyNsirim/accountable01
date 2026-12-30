@@ -2,6 +2,7 @@ import { useState, useEffect, lazy, Suspense } from "react";
 import { useNavigation } from "./navigation";
 import {
   useNavigate,
+  useBlocker,
   NavLink,
   Link,
   useLocation,
@@ -127,6 +128,18 @@ function Detail({
 }
 export function App() {
   useNavigation();
+  // Include both the deal draft and any nested contact editor.
+  const blocker = useBlocker(() => !!document.querySelector('dialog[open][data-dirty="true"]'));
+  useEffect(() => {
+    if (blocker.state !== "blocked") return;
+    if (document.querySelector('dialog[open][data-saving="true"]')) {
+      blocker.reset();
+    } else if (window.confirm("Discard unsaved changes and leave this page?")) {
+      blocker.proceed();
+    } else {
+      blocker.reset();
+    }
+  }, [blocker]);
   const navigate = useNavigate();
   const { pathname } = useLocation(),
     [, kind = "dashboard", id] = pathname.split("/"),

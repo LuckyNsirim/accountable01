@@ -40,15 +40,28 @@ export function Panel({
   const path = r.kind + "/" + d.id;
   const preview = read<Impact>(path + "/deletion-impact", !!remove);
   const save = useSave(
-    (v: Draft) => (remove ? request<Row>(path, "DELETE") : r.save(v)),
+    (v: Draft) => {
+      if (!remove) return r.save(v);
+      const counts = [v.activities, v.stage_events, v.unfinished_tasks].join(",");
+      const suffix = r.kind === "organizations" ? "" : "?confirmed_counts=" + counts;
+      return request<Row>(path + suffix, "DELETE");
+    },
     remove ? path : undefined,
   );
-  const impact = save.error?.impact || preview.data;
+  const impact = remove && (preview.isFetching || preview.isError)
+    ? undefined
+    : save.error?.impact || (remove ? preview.data : undefined);
+  const dirty = !remove && JSON.stringify(original.current) !== JSON.stringify(d);
+  useEffect(() => {
+    if (!dirty) return;
+    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [dirty]);
   const cancel = () => {
     if (save.isPending) return;
     if (discard) ask(false);
-    else if (!remove && JSON.stringify(original.current) !== JSON.stringify(d))
-      ask(true);
+    else if (dirty) ask(true);
     else close();
   };
   useEffect(() => {
@@ -75,6 +88,8 @@ export function Panel({
   return createPortal(
     <dialog
       ref={dialog}
+      data-dirty={dirty}
+      data-saving={save.isPending}
       aria-label={label}
       onCancel={(e) => {
         e.preventDefault();
@@ -87,7 +102,7 @@ export function Panel({
           e.stopPropagation();
           e.preventDefault();
           if (!save.isPending && !discard && (!remove || impact?.allowed))
-            save.mutate(prepare ? prepare(d) : d, {
+            save.mutate(remove ? impact! : prepare ? prepare(d) : d, {
               onSuccess: (v) => close(v),
             });
         }}
@@ -108,7 +123,7 @@ export function Panel({
                   name: key,
                   "aria-invalid": !!error,
                   value: (fieldValue ? fieldValue(d, key) : d[key]) ?? "",
-                  disabled: type === "fixed",
+                  disabled: save.isPending || type === "fixed",
                   onChange: (
                     e: React.ChangeEvent<
                       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
@@ -165,7 +180,7 @@ export function Panel({
               },
             )
           )}
-          {!remove && children?.(d, set)}
+          {!remove && !save.isPending && children?.(d, set)}
           {impact && (
             <>
               <p>
@@ -175,7 +190,7 @@ export function Panel({
               {impact.blockers.map((b) => (
                 <p key={b.route}>
                   Reassign or delete{" "}
-                  <Link onClick={() => close()} to={b.route}>
+                  <Link to={b.route}>
                     {b.count} {b.resource}
                   </Link>{" "}
                   first.

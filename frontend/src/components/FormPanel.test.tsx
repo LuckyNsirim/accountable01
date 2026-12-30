@@ -13,6 +13,9 @@ import { client, Failure } from "../api/client";
 import { OrganizationForm } from "../features/organizations/OrganizationForm";
 import { organizations } from "../features/organizations/api";
 import { Panel } from "./FormPanel";
+import { DealForm } from "../features/deals/DealForm";
+import { deals } from "../features/deals/api";
+import { usd } from "./format";
 beforeAll(() => {
   HTMLDialogElement.prototype.showModal = function () {
     this.open = true;
@@ -78,6 +81,7 @@ test("SPEC-095 duplicate submission while pending", async () => {
   const button = screen.getByText("Save");
   fireEvent.click(button);
   await screen.findByText("Saving");
+  expect(screen.getByLabelText("Name (required)").matches(":disabled")).toBe(true);
   fireEvent.click(button);
   expect(save).toHaveBeenCalledOnce();
   resolve({ id: 1, name: "Hi" });
@@ -112,4 +116,40 @@ test("SPEC-062 linked deletion displays counts and blocks submit", async () => {
   await screen.findByText("4 contacts");
   expect(screen.getByText(/5 timeline entries/)).toBeTruthy();
   expect(screen.queryByRole("button", { name: "Delete" })).toBeNull();
+});
+
+test("SPEC-062 cached approval cannot authorize deletion during or after a failed refresh", async () => {
+  client.setQueryData(["organizations/1/deletion-impact"], {
+    allowed: true, blockers: [], activities: 0, stage_events: 0, unfinished_tasks: 0,
+  });
+  let fail!: () => void;
+  vi.stubGlobal("fetch", () => new Promise((_, reject) => { fail = () => reject(Error()); }));
+  render(
+    <QueryClientProvider client={client}>
+      <Panel resource={organizations} initial={{ id: 1, name: "Company" }}
+        fields={[]} remove close={() => {}} />
+    </QueryClientProvider>,
+  );
+  const button = () => screen.queryByRole("button", { name: "Delete" });
+  expect(button()).toBeNull();
+  fail();
+  await screen.findByText("Retry preview");
+  expect(button()).toBeNull();
+});
+
+test("SPEC-075 preserve exact cents when editing a large deal", () => {
+  vi.stubGlobal("fetch", async () => Response.json({ items: [] }));
+  render(
+    <QueryClientProvider client={client}>
+      <DealForm resource={deals} initial={{ id: 1, value_cents: 9007199254740990 }}
+        close={() => {}} />
+    </QueryClientProvider>,
+  );
+  expect((screen.getByLabelText(/Value/) as HTMLInputElement).value).toBe("90071992547409.90");
+  expect(usd(9007199254740990)).toBe("$90,071,992,547,409.90");
+});
+
+test("SPEC-057 clearing the actual date reports a field error", async () => {
+  await expect(deals.save({ id: 1, stage: "won", value_cents: "1", actual_close_date: "" }))
+    .rejects.toMatchObject({ fields: { actual_close_date: expect.any(String) } });
 });

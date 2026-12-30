@@ -2,6 +2,23 @@
 
 The Windows working tree implements the five Folio screens. **Release remains open.** The [plan](plan.md) tracks evidence against the [specification](spec.md). No commits were made.
 
+## Branch review on 2026-12-30
+
+All six Important findings against `73ccb6d` were reproduced and fixed in the Windows working tree. The review listed no separate nits.
+
+| Finding | Requirements |
+| --- | --- |
+| Back navigation discards unsaved drafts without confirmation. | SPEC-039 |
+| Edits during a pending save can be lost. | SPEC-095 |
+| Converting large cent values through floating-point dollars can change the amount on edit. | SPEC-075, SPEC-080 |
+| Clearing a closed deal's actual date silently keeps the old date. | SPEC-020, SPEC-057 |
+| A cached deletion preview can authorize deletion during a failed or pending refresh. | SPEC-062 |
+| New dated activities can start completed. | SPEC-063 |
+
+[Browser tests](../e2e/recovery.spec.ts) cover keeping and discarding drafts on Back. [Form tests](../frontend/src/components/FormPanel.test.tsx) cover locked fields during saves, exact cents, required actual dates and unavailable deletion previews. The UI sends the confirmed activity, event and unfinished task counts when deleting records with history. [API tests](../backend/tests/test_reporting.py) verify that changed counts require fresh confirmation and that new activities cannot start completed. [Activity tests](../e2e/activities.spec.ts) cover both parent types.
+
+On December 30, `npm test` passed all 70 tests on Windows with installed Chrome (31 pytest, 4 launcher, 15 Vitest, 20 Playwright). The frontend build, Ruff and `git diff --check` passed. The separate Phase 6 release checks remain open.
+
 ## Run locally
 
 Use Node.js 26 (24+ supported), npm, uv, Python 3.12 and installed Google Chrome. From the repository root, complete setup once with internet access.

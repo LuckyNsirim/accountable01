@@ -25,7 +25,9 @@ export function ActivityForm(props: Editor) {
         ["description", "Description (required)", "textarea"],
         ["occurred_at", "Occurred at (required)", "datetime-local"],
         ["follow_up_date", "Follow-up date", "date"],
-        ...(v.follow_up_date ? [["done", "Done", "checkbox"] as Field] : []),
+        ...(d.id && v.follow_up_date && v.follow_up_date === d.follow_up_date
+          ? [["done", "Done", "checkbox"] as Field]
+          : []),
       ]}
     />
   );

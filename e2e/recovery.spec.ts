@@ -95,3 +95,23 @@ test("SPEC-018 019 023 missing record and keyboard return to scrolled card", asy
   await expect(link).toBeFocused();
   await expect.poll(() => board.evaluate((el) => el.scrollTop)).toBe(scroll);
 });
+test("SPEC-039 Back requires confirmation before discarding a draft", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Organizations" }).click();
+  await page.getByRole("button", { name: /Add organization/i }).click();
+  const field = page.getByLabel("Name (required)");
+  await field.fill("Unsaved");
+  for (const discard of [false, true]) {
+    const prompt = page.waitForEvent("dialog", { timeout: 3000 });
+    await page.evaluate(() => history.back());
+    const dialog = await prompt;
+    if (discard) await dialog.accept();
+    else {
+      await dialog.dismiss();
+      await expect(page).toHaveURL(/\/organizations$/);
+      await expect(field).toHaveValue("Unsaved");
+    }
+  }
+  await expect(page).toHaveURL(/\/$/);
+  await expect(field).toHaveCount(0);
+});

@@ -85,7 +85,8 @@ def impact(c, id):
     )
 
 
-def remove(c, id):
+def remove(c, id, confirmed_counts=None):
+    deletion.check(impact(c, id), confirmed_counts)
     stage = detail(c, id)["stage"]
     c.execute(t.delete().where(t.c.id == id))
     rewrite(c, {stage: lane(c, stage)})

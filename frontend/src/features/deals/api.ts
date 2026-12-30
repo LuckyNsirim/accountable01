@@ -25,6 +25,10 @@ export const deals: Resource = {
     probability,
     actual_close_date,
   }) => {
+    if (actual_close_date === "")
+      throw new Failure("Check the actual date", {
+        actual_close_date: "Closed deals require an actual date.",
+      });
     if (!/^\d+(\.\d{1,2})?$/.test(value_cents || ""))
       throw new Failure("Check the amount", {
         value_cents: "Use USD with up to two decimals.",
@@ -51,7 +55,7 @@ export const deals: Resource = {
             : probability === ""
               ? null
               : Number(probability),
-        actual_close_date: actual_close_date || undefined,
+        actual_close_date: actual_close_date ?? undefined,
       },
     );
   },

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { dollars } from "../../components/format";
 import { Panel, type Editor } from "../../components/FormPanel";
 import { ContactForm } from "../contacts/ContactForm";
 import { contacts } from "../contacts/api";
@@ -13,7 +14,7 @@ export function DealForm(props: Editor) {
     stage: "new",
     probability: 5,
     ...row,
-    value_cents: row.id ? (row.value_cents / 100).toFixed(2) : "",
+    value_cents: row.id ? dollars(row.value_cents) : "",
   };
   const choices = (id: number) =>
     people.data?.items.filter((v) => v.organization_id === id) || [];
@@ -61,7 +62,7 @@ export function DealForm(props: Editor) {
         ],
         ...(row.actual_close_date && d.stage === row.stage
           ? [
-              ["actual_close_date", "Actual date", "date"] as [
+              ["actual_close_date", "Actual date (required)", "date"] as [
                 string,
                 string,
                 string,
