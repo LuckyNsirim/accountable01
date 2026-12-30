@@ -1,7 +1,8 @@
 import { useState } from "react";
 import {
   ResponsiveContainer,
-  LineChart,
+  ComposedChart,
+  Area,
   BarChart,
   Bar,
   Line,
@@ -48,7 +49,7 @@ export function Sales({ months }: { months: Month[] }) {
       month: "short",
     }),
   }));
-  const margin = { left: 0, right: 10, top: 22, bottom: 0 };
+  const margin = { left: 0, right: 10, top: 26, bottom: 8 };
   return (
     <section>
       <h2>
@@ -68,8 +69,8 @@ export function Sales({ months }: { months: Month[] }) {
         Deals won
       </div>
       <div className="plot">
-        <ResponsiveContainer width="100%" height={133}>
-          <LineChart data={data} margin={margin}>
+        <ResponsiveContainer width="100%" height={138}>
+          <ComposedChart data={data} margin={margin}>
             <CartesianGrid
               vertical={false}
               stroke="#cdd8db"
@@ -78,6 +79,8 @@ export function Sales({ months }: { months: Month[] }) {
             <XAxis hide dataKey="label" scale="band" />
             <YAxis
               width={52}
+              interval={0}
+              tick={{ fill: "#526f79" }}
               tickFormatter={(n) =>
                 n >= 100000 ? "$" + n / 100000 + "k" : usd(n)
               }
@@ -85,6 +88,13 @@ export function Sales({ months }: { months: Month[] }) {
               domain={[0, "auto"]}
               axisLine={false}
               tickLine={false}
+            />
+            <Area
+              dataKey="won_cents"
+              stroke="none"
+              fill="#00785e"
+              fillOpacity={0.07}
+              isAnimationActive={false}
             />
             <Line
               dataKey="won_cents"
@@ -94,23 +104,27 @@ export function Sales({ months }: { months: Month[] }) {
               dot={{ r: 5, fill: "white", strokeWidth: 3 }}
             >
               <LabelList
+                className="revenue-label"
                 position="top"
+                fill="#073b4c"
                 offset={12}
                 formatter={(v) => usd(Number(v))}
               />
             </Line>
-          </LineChart>
+          </ComposedChart>
         </ResponsiveContainer>
-        <ResponsiveContainer width="100%" height={100}>
-          <BarChart data={data} margin={{ ...margin, top: 14 }}>
-            <YAxis
-              width={52}
-              allowDecimals={false}
-              tickCount={3}
-              axisLine={false}
+        <ResponsiveContainer width="100%" height={92}>
+          <BarChart data={data} margin={{ ...margin, top: 16, bottom: 0 }}>
+            <YAxis hide domain={[0, "dataMax"]} />
+            <XAxis
+              dataKey="label"
               tickLine={false}
+              axisLine={false}
+              tick={{ fill: "#526f79" }}
+              interval={0}
+              height={23}
+              padding={{ left: 52 }}
             />
-            <XAxis dataKey="label" tickLine={false} interval={0} />
             <Bar
               dataKey="won_count"
               barSize={38}
@@ -125,6 +139,7 @@ export function Sales({ months }: { months: Month[] }) {
               />
               <LabelList
                 position="top"
+                fill="#073b4c"
                 formatter={(v) => (Number(v) ? "" : "0")}
               />
             </Bar>

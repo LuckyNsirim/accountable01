@@ -520,6 +520,7 @@ article > b {
 }
 .folio header em {
   background: white;
+  margin-left: auto;
 }
 .folio article {
   padding: 12px 13px;

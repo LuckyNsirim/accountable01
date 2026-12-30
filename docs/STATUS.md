@@ -12,7 +12,7 @@ npm ci
 ```
 
 - `npm run dev` starts FastAPI on 127.0.0.1 port 8000 and Vite on port 5173. Wait for Ready, then open [Dashboard](http://127.0.0.1:5173/). Press Ctrl+C to stop both. If a port is occupied, free it before retrying.
-- `npm test` runs pytest, launcher tests, Vitest and Playwright in installed Chrome. It uses private temporary databases and ports, starts its own servers and stops at a failing suite. No running app is required. Screenshots go to `test-results/review/`.
+- `npm test` runs pytest, all `scripts/**/*.test.mjs` launcher tests, Vitest and Playwright in installed Chrome. It continues after suite failures and exits nonzero if any suite fails. It starts its own servers with temporary databases and ports. The test runner defaults `UV_CACHE_DIR` to the repository's `.uv-cache/`. Screenshots go to `test-results/review/`.
 - `npm run build` type-checks and bundles the frontend. `uv run ruff check backend` checks Python.
 - **Stop the app before running `npm run seed`. This permanently replaces all CRM records with fresh samples.** Back up the file first to keep edits.
 
@@ -24,7 +24,9 @@ On Pipeline, click a card or press Enter to open it. Drag to a gap or press Spac
 
 Tested 2026-12-29 on Windows 10 build 19045, Node 24.14.1, npm 11.18.0, uv 0.11.6, CPython 3.12.12 and Chrome 158.0.8127.108. One sequential work session based on `d3879252186b6c3d690cdb66181c998dadee5c49`. The uncommitted candidate has SHA-256 `277b738ca8ff2f299204db94e2da50fec9aa27c0b30d915a6c46fd8d8e6ab058` over 112 sorted implementation paths, each followed by a NUL byte and its contents. This includes manifests, locks, scripts, tests, .gitignore and both application trees. Documentation and generated output are excluded.
 
-The 2026-12-29 Windows run of `npm test` exited 0 with 30 pytest cases, 4 process checks, 12 Vitest cases and 19 Playwright tests passing. A separate seeded sentinel file supplied through the parent environment had the same hash before and after the suite. No default database was created. `npm run build`, Ruff, Prettier and `git diff --check` passed. Logs and captures are local, ignored outputs. Dependency setup used project-local caches because the default caches were inaccessible here.
+The 2026-12-29 Windows run of `npm test` exited 0 with 30 pytest cases, 4 process checks, 12 Vitest cases and 19 Playwright tests passing. A separate run with a temporary failing pytest case exited 1 after all three later suites passed. The temporary case was removed.
+
+A separate seeded sentinel file supplied through the parent environment had the same hash before and after the suite. No default database was created. `npm run build`, Ruff, Prettier and `git diff --check` passed. Logs and captures are local, ignored outputs. Dependency setup used project-local caches because the default caches were inaccessible here.
 
 | Phase | Verified / active | Open SPEC numbers |
 | --- | ---: | --- |
@@ -69,7 +71,7 @@ Package review traced Pipeline through the Deals client to the deal service and 
 | 2–3 | Directory, editor, nested creation, relationship checks and reset. Related-table creation, edits and cleanup are also covered. |
 | 4, 8–9 | Folio, lifecycle, editor, gaps and recovery checks. Review edge scrolling and keyboard focus manually. |
 | 5–6 | Both activity owners, dashboard completion, timeline reopening, reporting and clock checks. An older win was retained on the board and excluded from all six months. |
-| 7 | Compare [Dashboard](mockups/folio-dashboard.png) and [Pipeline](mockups/folio-pipeline.png) with the local captures. Full contrast, long-content and visual inspection is pending. |
+| 7 | Compared [Dashboard](mockups/folio-dashboard.png) at 1600 ? 1149 and [Pipeline](mockups/folio-pipeline.png) at 1600 ? 1100 in Chrome with Playwright. Adjusted tall feeds, sales chart fill and labels, stage counts, Add deal placement and late cards. The app retains live records, cross-year dates and the Sales data table. Full contrast and long-content review remain open. |
 | 10 | A person must repeat the complete daily journey in Chrome with console inspection. No human sign-off recorded. |
 
 Release requires Windows, macOS and Linux reports for the same revision after one online setup, with external traffic disabled and loopback available. Repeat dev, edit, stop, restart, reset and test isolation, then record OS, Chrome, viewport, outcomes and issues. This workspace provided Windows only. The course README and mockups are unchanged.

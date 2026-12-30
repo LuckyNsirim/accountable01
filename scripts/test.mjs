@@ -2,12 +2,14 @@ import { once } from "node:events";
 import { spawnSync, fork } from "node:child_process";
 import { temporary } from "./temporary.mjs";
 import { rmSync } from "node:fs";
+import { resolve } from "node:path";
 const env = await temporary();
+env.UV_CACHE_DIR ??= resolve(".uv-cache");
 let dev;
 try {
   for (const [cmd, ...args] of [
     ["uv", "run", "--frozen", "--offline", "pytest", "-q"],
-    [process.execPath, "--test", "scripts/startup.test.mjs"],
+    [process.execPath, "--test", "scripts/**/*.test.mjs"],
     [process.execPath, process.env.npm_execpath, "test", "-w", "frontend"],
     [process.execPath, "node_modules/@playwright/test/cli.js", "test"],
   ]) {
@@ -21,11 +23,8 @@ try {
       ]);
     }
     const r = spawnSync(cmd, args, { env, stdio: "inherit" });
-    if (r.error) throw r.error;
-    if (r.status !== 0) {
-      process.exitCode = r.status || 1;
-      break;
-    }
+    if (r.error) console.error(r.error);
+    if (r.error || r.status !== 0) process.exitCode = 1;
   }
 } finally {
   if (dev?.connected) {

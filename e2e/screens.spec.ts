@@ -7,6 +7,7 @@ test("SPEC-007 016 022 024 135 Folio review", async ({ page: p, browser }) => {
   for (const [width, height] of [
     [1366, 768],
     [1600, 1000],
+    [1600, 1149],
     [1320, 800],
     [1024, 768],
   ]) {
@@ -34,12 +35,24 @@ test("SPEC-007 016 022 024 135 Folio review", async ({ page: p, browser }) => {
       expect(
         await p.evaluate(() => document.documentElement.scrollWidth),
       ).toBeLessThanOrEqual(width);
+      if (height === 1149 && !route) {
+        for (const feed of await p.locator(".feed").all())
+          expect(
+            await feed.evaluate((el) => el.scrollHeight - el.clientHeight),
+          ).toBeLessThanOrEqual(1);
+      }
+      if (route === "pipeline") {
+        await expect(
+          p.locator(".lane").first().locator("header + button"),
+        ).toHaveText("Add deal");
+      }
       await p.screenshot({
         path:
           "test-results/review/" +
           (route || "dashboard") +
           "-" +
           width +
+          (height === 1149 ? "-tall" : "") +
           ".png",
       });
     }

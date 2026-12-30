@@ -191,12 +191,20 @@ dd {
 .card:hover article {
   box-shadow: 0 3px 12px #073b4c20;
 }
-.card article .due {
-  margin: 5px 0 0;
+.card .due {
   flex-wrap: wrap;
 }
 .card time {
   margin: 0;
+  color: inherit;
+}
+.card .alert b {
+  margin-left: auto;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: #bc254a;
+  color: white;
+  font: 700 12px Instrument;
 }
 .alert svg,
 .due svg {
@@ -221,9 +229,10 @@ dd {
   background: #118ab2;
   margin-top: 8px;
 }
-.lane button {
+.folio .lane button {
   width: 100%;
-  margin-top: 8px;
+  margin-top: 7px;
+  font-size: 15px;
 }
 .sr {
   position: absolute;
@@ -234,9 +243,6 @@ dd {
 }
 .folio .symbol svg {
   display: block;
-}
-.board {
-  padding-top: 3px;
 }
 .plot {
   position: relative;
@@ -279,8 +285,20 @@ h2 small {
   z-index: 1;
 }
 .item {
-  padding-block: 6px;
   flex-wrap: wrap;
+}
+@media (min-height: 1100px) {
+  .grid .feed {
+    height: auto;
+    min-height: 385px;
+    max-height: calc(100vh - 580px);
+  }
+  .folio .feed:last-child .item {
+    min-height: 46px;
+  }
+  .folio .feed h3 {
+    margin-top: 16px;
+  }
 }
 .item > div {
   min-width: 0;
@@ -322,9 +340,6 @@ header strong,
   justify-content: space-between;
   flex-wrap: wrap;
 }
-.board {
-  padding-right: 8px;
-}
 .lane {
   scroll-margin-top: 100px;
 }
@@ -353,11 +368,8 @@ button,
 .scroll table:has(th:nth-child(7)) {
   min-width: 1060px;
 }
-.plot .recharts-label {
+.plot .revenue-label {
   paint-order: stroke;
   stroke: white;
   stroke-width: 3px;
-}
-.plot .recharts-bar .recharts-label {
-  stroke: none;
 }

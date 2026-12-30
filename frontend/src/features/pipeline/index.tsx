@@ -8,9 +8,9 @@ import {
   useSensors,
   DragOverlay,
 } from "@dnd-kit/core";
-import { Calendar, CheckCircle } from "lucide-react";
+import { CalendarDays, CheckCircle, Plus, TriangleAlert } from "lucide-react";
 import { SalesSummary } from "../../components/SalesSummary";
-import { title, usd, Due, stages } from "../../components/format";
+import { title, usd, dateLabel, stages } from "../../components/format";
 import { useSave } from "../../api/client";
 import type { Deal } from "../deals/types";
 import { useBoard, commit } from "./api";
@@ -50,9 +50,10 @@ function Card({
         </div>
         <b>{d.name}</b>
         <small>{d.organization_name}</small>
-        <div className="due">
-          <Calendar />
-          <Due row={d} />
+        <div className={d.late ? "due alert" : "due"}>
+          {d.late ? <TriangleAlert /> : <CalendarDays />}
+          <time aria-label={d.display_date}>{dateLabel(d.display_date)}</time>
+          {d.late && <b>Late</b>}
         </div>
       </article>
     </Link>
@@ -216,17 +217,17 @@ export function Pipeline({ add }: { add: () => void }) {
                     Expected <span>{usd(c.expected_cents)}</span>
                   </small>
                 </header>
+                {!i && (
+                  <button className="primary" disabled={locked} onClick={add}>
+                    <Plus /> Add deal
+                  </button>
+                )}
                 {c.cards.map((d) => (
                   <div key={d.id} className={d === before ? "marker" : ""}>
                     <Card d={d} keyboard={keyboard} disabled={locked} />
                   </div>
                 ))}
                 {dest && !before && <div className="marker" />}
-                {!i && (
-                  <button className="primary" disabled={locked} onClick={add}>
-                    Add deal
-                  </button>
-                )}
               </div>
             );
           })}
