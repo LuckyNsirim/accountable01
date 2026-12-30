@@ -10,15 +10,11 @@ export function ActivityForm(props: Editor) {
   const local = new Date(+t - t.getTimezoneOffset() * 60000)
     .toISOString()
     .slice(0, 16);
+  const initial = { type: "note", ...d, occurred_at: local };
   return (
     <Panel
       {...props}
-      prepare={(draft) => ({
-        ...draft,
-        occurred_at:
-          d.id && draft.occurred_at === local ? undefined : draft.occurred_at,
-      })}
-      initial={{ type: "note", ...d, occurred_at: local }}
+      initial={initial}
       fields={(v) => [
         ["parent_name", "Record", "fixed"],
         ["type", "Type", "select", ["note", "call", "email"]],
@@ -43,6 +39,7 @@ export function Timeline({
 }) {
   const q = read<{ items: Entry[] }>(kind + "/" + row.id + "/timeline");
   const write = useSave(complete);
+  const locked = write.isPending || q.isFetching || q.isError;
   return (
     <section>
       <div className="toolbar">
@@ -78,15 +75,18 @@ export function Timeline({
             <>
               {e.follow_up_date && (
                 <button
-                  disabled={write.isPending}
+                  disabled={locked}
                   onClick={() => write.mutate(e)}
                 >
                   {e.done ? "Reopen" : "Mark done"}
                 </button>
               )}
-              <button onClick={() => action(activities, e)}>Edit</button>
+              <button disabled={locked} onClick={() => action(activities, e)}>
+                Edit
+              </button>
               <button
                 className="danger"
+                disabled={locked}
                 onClick={() => action(activities, e, true)}
               >
                 Delete

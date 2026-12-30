@@ -1,7 +1,11 @@
 import { request, type Resource, Failure } from "../../api/client";
 import type { Deal } from "./types";
-export const move = (id: number, stage: string, position?: number) =>
-  request<Deal>("deals/" + id, "PATCH", { stage, position });
+export const move = (card: Deal, stage: string, position: number) =>
+  request<Deal>("deals/" + card.id, "PATCH", {
+    expected_stage: card.stage,
+    stage: stage === card.stage ? undefined : stage,
+    position,
+  });
 export const deals: Resource = {
   kind: "deals",
   label: "deal",
@@ -29,16 +33,19 @@ export const deals: Resource = {
       throw new Failure("Check the actual date", {
         actual_close_date: "Closed deals require an actual date.",
       });
-    if (!/^\d+(\.\d{1,2})?$/.test(value_cents || ""))
-      throw new Failure("Check the amount", {
-        value_cents: "Use USD with up to two decimals.",
-      });
-    const [dollars, fraction = ""] = String(value_cents).split(".");
-    const cents = Number(dollars + fraction.padEnd(2, "0"));
-    if (!Number.isSafeInteger(cents))
-      throw new Failure("Check the amount", {
-        value_cents: "Enter a smaller amount.",
-      });
+    let cents: number | undefined;
+    if (!id || value_cents !== undefined) {
+      if (!/^\d+(\.\d{1,2})?$/.test(value_cents || ""))
+        throw new Failure("Check the amount", {
+          value_cents: "Use USD with up to two decimals.",
+        });
+      const [dollars, fraction = ""] = String(value_cents).split(".");
+      cents = Number(dollars + fraction.padEnd(2, "0"));
+      if (!Number.isSafeInteger(cents))
+        throw new Failure("Check the amount", {
+          value_cents: "Enter a smaller amount.",
+        });
+    }
     return request<Deal>(
       "deals" + (id ? "/" + id : ""),
       id ? "PATCH" : "POST",

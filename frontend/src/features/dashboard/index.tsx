@@ -16,7 +16,7 @@ export function Dashboard() {
       <div className="grid">
         <Sales months={r.months} />
         <Bands stages={r.stages} />
-        <Feeds report={r} />
+        <Feeds report={r} readOnly={q.isFetching || q.isError} />
       </div>
     </>
   );

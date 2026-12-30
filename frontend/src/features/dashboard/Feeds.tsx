@@ -8,12 +8,23 @@ import type { Entry } from "../activities/types";
 import type { Report } from "./types";
 export const group = (d: string, today: string) =>
   d < today ? "Overdue" : d === today ? "Today" : "Upcoming";
-function Owner({ e }: { e: Entry }) {
+function Owner({ e, feed }: { e: Entry; feed: "tasks" | "recent" }) {
   return (
-    <Link to={"/" + e.parent_type + "s/" + e.parent_id}>{e.parent_name}</Link>
+    <Link
+      data-entry={feed + "-" + e.kind + "-" + e.id}
+      to={"/" + e.parent_type + "s/" + e.parent_id}
+    >
+      {e.parent_name}
+    </Link>
   );
 }
-export function Feeds({ report: r }: { report: Report }) {
+export function Feeds({
+  report: r,
+  readOnly,
+}: {
+  report: Report;
+  readOnly: boolean;
+}) {
   const write = useSave(complete);
   return (
     <>
@@ -37,13 +48,13 @@ export function Feeds({ report: r }: { report: Report }) {
                 <input
                   type="checkbox"
                   checked={write.isPending && write.variables?.id === e.id}
-                  disabled={write.isPending}
+                  disabled={write.isPending || readOnly}
                   aria-label={"Mark done " + e.description}
                   onChange={() => write.mutate(e)}
                 />
                 <div>
                   <b>{e.description}</b>
-                  <Owner e={e} />
+                  <Owner e={e} feed="tasks" />
                 </div>
                 <time
                   aria-label={date}
@@ -87,7 +98,7 @@ export function Feeds({ report: r }: { report: Report }) {
                 <Icon />
               </span>
               <div>
-                <Owner e={e} />
+                <Owner e={e} feed="recent" />
                 <small>{e.description}</small>
               </div>
               <time aria-label={t.toLocaleString()}>

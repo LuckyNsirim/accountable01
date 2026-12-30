@@ -5,9 +5,15 @@ export default defineConfig({
   optimizeDeps: { entries: ["index.html"] },
   server: {
     host: "127.0.0.1",
+    cors: false,
     strictPort: true,
     port: Number(process.env.UI_PORT || 5173),
-    proxy: { "/api": "http://127.0.0.1:" + (process.env.API_PORT || 8000) },
+    proxy: {
+      "/api": {
+        target: "http://127.0.0.1:" + (process.env.API_PORT || 8000),
+        changeOrigin: false,
+      },
+    },
   },
   test: { environment: "jsdom" },
 });

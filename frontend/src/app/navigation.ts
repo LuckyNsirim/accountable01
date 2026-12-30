@@ -4,7 +4,7 @@ import { client } from "../api/client";
 
 const history = new Map<
   string,
-  { href: string; y: number; x: number; top: number }
+  { href: string; entry?: string; y: number; x: number; top: number }
 >();
 export function useNavigation() {
   const location = useLocation(),
@@ -14,7 +14,9 @@ export function useNavigation() {
     if (restore) {
       const link = Array.from(
         document.querySelectorAll<HTMLAnchorElement>("main a"),
-      ).find((a) => a.href === restore.href);
+      ).find(
+        (a) => a.href === restore.href && a.dataset.entry === restore.entry,
+      );
       link?.focus({ preventScroll: true });
       link?.closest(".board,.scroll,.feed")?.scrollTo(restore.x, restore.top);
       window.scrollTo(0, restore.y);
@@ -25,6 +27,7 @@ export function useNavigation() {
       const area = link.closest(".board,.scroll,.feed");
       history.set(location.key, {
         href: link.href,
+        entry: link.dataset.entry,
         y: window.scrollY,
         x: area?.scrollLeft || 0,
         top: area?.scrollTop || 0,

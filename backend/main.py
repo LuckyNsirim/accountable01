@@ -1,7 +1,9 @@
 import os
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.middleware.trustedhost import TrustedHostMiddleware
+from fastapi.responses import JSONResponse
 
 from backend.activities.routes import router as activities
 from backend.activities.timelines import router as timelines
@@ -28,6 +30,21 @@ async def lifespan(app):
 
 
 app = FastAPI(lifespan=lifespan)
+
+
+@app.middleware("http")
+async def same_origin(request: Request, call_next):
+    # The UI proxy preserves the browser's Host, including its port.
+    origin = request.headers.get("origin")
+    if origin is not None and origin != "http://" + request.headers["host"]:
+        return JSONResponse(
+            {"error": {"code": "forbidden_origin", "message": "Use the local app."}},
+            status_code=403,
+        )
+    return await call_next(request)
+
+
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
 handlers(app)
 for router in (
     organizations,

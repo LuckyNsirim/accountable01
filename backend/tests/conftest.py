@@ -10,7 +10,7 @@ from backend.main import app
 def api(tmp_path, monkeypatch):
     monkeypatch.setenv("CRM_TEST_DIR", str(tmp_path / "accountable-test"))
     monkeypatch.setenv("CRM_DATE", "2026-12-29")
-    with TestClient(app) as client:
+    with TestClient(app, base_url="http://127.0.0.1") as client:
         with transaction(app.state.db) as c:
             for t in reversed(metadata.sorted_tables):
                 c.execute(t.delete())

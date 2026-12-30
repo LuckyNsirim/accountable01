@@ -5,7 +5,7 @@ from backend.contacts.service import membership
 from backend.database import impact as deletion
 from backend.database.schema import activities, contacts, events, organizations
 from backend.database.schema import deals as t
-from backend.http import found
+from backend.http import Problem, found
 
 from .forecast import expected
 from .lifecycle import targets, transition
@@ -51,6 +51,12 @@ def detail(c, id, day=None):
 def save(c, id, data):
     day = today()
     old = detail(c, id, day) if id is not None else {}
+    if id is not None and data.pop("expected_stage", old["stage"]) != old["stage"]:
+        raise Problem(
+            "This deal changed stage. Review the updated board before moving it.",
+            status=409,
+            code="stale_stage",
+        )
     merged = old | data
     membership(c, merged["main_contact_id"], merged["organization_id"])
     if id is None:

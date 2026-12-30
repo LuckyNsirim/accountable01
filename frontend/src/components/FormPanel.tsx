@@ -2,6 +2,7 @@ import { createPortal } from "react-dom";
 import { useRef, useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import {
+  changedFields,
   read,
   request,
   useSave,
@@ -41,7 +42,7 @@ export function Panel({
   const preview = read<Impact>(path + "/deletion-impact", !!remove);
   const save = useSave(
     (v: Draft) => {
-      if (!remove) return r.save(v);
+      if (!remove) return r.save(changedFields(original.current, v));
       const counts = [v.activities, v.stage_events, v.unfinished_tasks].join(",");
       const suffix = r.kind === "organizations" ? "" : "?confirmed_counts=" + counts;
       return request<Row>(path + suffix, "DELETE");

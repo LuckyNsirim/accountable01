@@ -4,6 +4,8 @@ from pydantic import Field, StrictInt
 
 from backend.http import Day, Input
 
+Stage = Literal["new", "qualified", "proposal", "negotiation", "won", "lost"]
+
 
 class Edit(Input):
     name: str = None
@@ -12,7 +14,8 @@ class Edit(Input):
     value_cents: StrictInt = Field(default=None, ge=0, le=9007199254740991)
     expected_close_date: Day = None
     actual_close_date: Day = None
-    stage: Literal["new", "qualified", "proposal", "negotiation", "won", "lost"] = None
+    stage: Stage = None
+    expected_stage: Stage = None
     position: StrictInt = Field(default=None, ge=0)
     probability: StrictInt = Field(default=None, ge=0, le=100)
 

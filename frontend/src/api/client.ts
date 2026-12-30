@@ -72,12 +72,13 @@ export function useSave<T, V>(
   return useMutation<T, Failure, V>({
     mutationFn: write,
     onSettled: async (_, error) => {
-      if (error && !error.unknown) return;
+      // A conflict means our cached view may no longer match the database.
+      if (error && !error.unknown && error.status !== 409) return;
       const removed = (path: unknown) =>
         !!deleted &&
         (path === deleted || String(path).startsWith(deleted + "/"));
       await client.invalidateQueries({
-        predicate: (q) => !removed(q.queryKey[0]),
+        predicate: (q) => !!error || !removed(q.queryKey[0]),
       });
       if (deleted && !error) {
         // Clear stale data without remounting observers while the dialog closes.
@@ -91,6 +92,14 @@ export function useSave<T, V>(
 }
 export type Row = { id: number; name: string; [field: string]: any };
 export type Draft = Record<string, any>;
+export function changedFields(initial: Draft, draft: Draft): Draft {
+  if (!initial.id) return draft;
+  return Object.fromEntries(
+    Object.entries(draft).filter(
+      ([key, value]) => key === "id" || value !== initial[key],
+    ),
+  );
+}
 export type Resource = {
   kind: string;
   label: string;

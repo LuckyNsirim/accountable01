@@ -26,7 +26,7 @@ export const activities: Resource = {
           : occurred_at
             ? new Date(occurred_at).toISOString()
             : null,
-      follow_up_date: follow_up_date || null,
-      done: !!done,
+      follow_up_date: follow_up_date === "" ? null : follow_up_date,
+      done,
     }),
 };

@@ -61,6 +61,22 @@ def create(api):
     return data
 
 
+def test_SPEC_059_088_move_requires_matching_source_when_supplied(api):
+    deal = api.post("/api/deals", json=create(api)).json()
+    path = f"/api/deals/{deal['id']}"
+    moved = api.patch(path, json={"expected_stage": "new", "stage": "lost"})
+    assert moved.status_code == 200
+    before = api.get(path + "/timeline").json()
+    stale = api.patch(
+        path,
+        json={"expected_stage": "new", "stage": "new", "position": 0, "name": "Stale"},
+    )
+    assert stale.status_code == 409
+    assert stale.json()["error"]["code"] == "stale_stage"
+    assert api.get(path).json() == moved.json()
+    assert api.get(path + "/timeline").json() == before
+
+
 def test_SPEC_072_054_088_091_112(api):
     data = create(api)
     for invalid in [

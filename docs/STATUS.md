@@ -2,6 +2,38 @@
 
 The Windows working tree implements the five Folio screens. **Release remains open.** The [plan](plan.md) tracks evidence against the [specification](spec.md). No commits were made.
 
+## Follow-up review of 1ce7d26 on 2026-12-30
+
+All four Important findings were reproduced and fixed in the working tree. The review listed no separate nits.
+
+| Finding | Requirements |
+| --- | --- |
+| Reordering a stale Negotiation card can reopen a win and remove its revenue. | SPEC-052, SPEC-059 |
+| Saving an older contact or organization draft can overwrite newer changes to untouched fields. | SPEC-100 |
+| The development proxy permits other local browser origins to read CRM data. | Security |
+| Dashboard and timeline completion controls can retry an uncertain write after the recovery read fails. | SPEC-097 |
+
+Pipeline now sends the stage visible when the move began. The [deal service](../backend/deals/service.py) checks it in the write transaction and rejects a mismatch with HTTP 409. The board then refreshes. The [shared editor](../frontend/src/components/FormPanel.tsx) submits only changed fields on edits. Dashboard and timeline controls stay disabled during a refresh and after a failed read until fresh data arrives.
+
+The [UI proxy](../frontend/vite.config.ts) disables cross-origin sharing and preserves the original host and port. The [API](../backend/main.py) accepts only local hosts and rejects mismatched browser origins. Local clients without an Origin header still work.
+
+Six new [Playwright regressions](../e2e/review.spec.ts) failed before the fixes and passed afterward. Three new backend tests cover [stage conflicts](../backend/tests/test_deals.py) and [host and origin checks](../backend/tests/test_safety.py). On Windows with Chrome 158.0.8127.108, `npm test` passed all 90 tests (39 pytest, 4 launcher, 15 Vitest, 32 Playwright). The run used fresh pytest temporary and cache directories under ignored `tmp/`. The production build, Ruff and `git diff --check` passed. Phase 6 release checks remain open.
+
+## Branch review of 1ce7d26 on 2026-12-30
+
+All four Important findings were reproduced and fixed in the working tree. The review listed no separate nits.
+
+| Finding | Requirements |
+| --- | --- |
+| A lost DELETE response leaves the deleted record and timeline in the cache. | SPEC-097 |
+| Saving an activity description can undo a pending completion. | SPEC-063 |
+| Saving a stale deal editor can reopen a win and change sales totals. | SPEC-051, SPEC-058 |
+| Back can restore the wrong Dashboard link and feed when multiple entries share an owner. | SPEC-023 |
+
+The [four Chrome regression tests](../e2e/review.spec.ts) failed before the fixes and passed afterward. An uncertain deletion now refreshes the affected record and timeline without replaying the write. Activity and deal editors send only changed fields on edits. Back navigation identifies Dashboard links by feed, entry type and ID as well as destination.
+
+On Windows with Chrome 158.0.8127.108, `npm test` passed all 81 tests (36 pytest, 4 launcher, 15 Vitest, 26 Playwright). The run used fresh pytest temporary and cache directories under ignored `tmp/`. The production build and `git diff --check` passed. Phase 6 release checks remain open.
+
 ## Follow-up review of d17f51d on 2026-12-30
 
 All four Important findings were reproduced and fixed in the working tree. The review listed no separate nits.
