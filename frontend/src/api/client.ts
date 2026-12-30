@@ -38,7 +38,19 @@ export async function request<T>(
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
     });
-    const data = r.status === 204 ? null : await r.json();
+    // Individual deals fit in a safe integer, but sums can exceed that range.
+    const data =
+      r.status === 204
+        ? null
+        : JSON.parse(
+            await r.text(),
+            (key, value, context?: { source?: string }) =>
+              key.endsWith("_cents") &&
+              typeof value === "number" &&
+              !Number.isSafeInteger(value)
+                ? BigInt(context!.source!)
+                : value,
+          );
     if (!r.ok)
       throw new Failure(
         data.error?.message || "Request failed.",

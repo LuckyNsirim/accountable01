@@ -14,7 +14,7 @@ import {
 import { usd, title } from "../../components/format";
 import type { Stage, Month } from "./types";
 export function Bands({ stages }: { stages: Stage[] }) {
-  const largest = Math.max(...stages.map((s) => s.value_cents));
+  const largest = Math.max(...stages.map((s) => Number(s.value_cents)));
   return (
     <section className="funnel">
       <h2>Open value by stage</h2>
@@ -30,7 +30,7 @@ export function Bands({ stages }: { stages: Stage[] }) {
             <div className="track">
               <div
                 style={{
-                  width: (largest ? (100 * s.value_cents) / largest : 0) + "%",
+                  width: (largest ? (100 * Number(s.value_cents)) / largest : 0) + "%",
                   background: ["#06d6a0", "#ffc145", "#f78c6b", "#118ab2"][i],
                 }}
               />
@@ -45,6 +45,8 @@ export function Sales({ months }: { months: Month[] }) {
   const [active, show] = useState<Month>();
   const data = months.map((m) => ({
     ...m,
+    won_cents: Number(m.won_cents),
+    revenueLabel: usd(m.won_cents),
     label: new Date(m.month + "-01T12:00").toLocaleString("en-US", {
       month: "short",
     }),
@@ -82,7 +84,7 @@ export function Sales({ months }: { months: Month[] }) {
               interval={0}
               tick={{ fill: "#526f79" }}
               tickFormatter={(n) =>
-                n >= 100000 ? "$" + n / 100000 + "k" : usd(n)
+                n >= 100000 ? "$" + n / 100000 + "k" : usd(Math.round(n))
               }
               tickCount={5}
               domain={[0, "auto"]}
@@ -108,7 +110,7 @@ export function Sales({ months }: { months: Month[] }) {
                 position="top"
                 fill="#073b4c"
                 offset={12}
-                formatter={(v) => usd(Number(v))}
+                dataKey="revenueLabel"
               />
             </Line>
           </ComposedChart>

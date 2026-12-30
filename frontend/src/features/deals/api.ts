@@ -25,6 +25,7 @@ export const deals: Resource = {
     main_contact_id,
     value_cents,
     expected_close_date,
+    expected_stage,
     stage,
     probability,
     actual_close_date,
@@ -54,6 +55,7 @@ export const deals: Resource = {
         organization_id,
         main_contact_id,
         value_cents: cents,
+        expected_stage,
         stage,
         expected_close_date,
         probability:

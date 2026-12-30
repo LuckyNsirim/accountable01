@@ -72,6 +72,8 @@ export function DealForm(props: Editor) {
       ]}
       prepare={(d) => ({
         ...d,
+        expected_stage:
+          row.id && d.stage !== initial.stage ? initial.stage : undefined,
         probability:
           row.actual_close_date || d.stage !== initial.stage
             ? undefined

@@ -5,7 +5,7 @@ from pydantic import AwareDatetime, StrictBool, StrictInt, field_validator
 from backend.http import Day, Input
 
 
-class Edit(Input):
+class ActivityFields(Input):
     type: Literal["note", "call", "email"] = None
     description: str = None
     occurred_at: AwareDatetime = None
@@ -20,7 +20,11 @@ class Edit(Input):
         return v
 
 
-class Create(Edit):
+class Edit(ActivityFields):
+    expected_follow_up_date: Day | None = None
+
+
+class Create(ActivityFields):
     type: Literal["note", "call", "email"]
     description: str
     contact_id: StrictInt | None = None

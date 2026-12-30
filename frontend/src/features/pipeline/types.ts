@@ -1,10 +1,11 @@
 import type { Deal } from "../deals/types";
+import type { Cents } from "../../components/format";
 import type { Summary } from "../../components/SalesSummary";
 export type Column = {
   stage: string;
   count: number;
-  value_cents: number;
-  expected_cents: number;
+  value_cents: Cents;
+  expected_cents: Cents;
   default_probability: number;
   cards: Deal[];
 };

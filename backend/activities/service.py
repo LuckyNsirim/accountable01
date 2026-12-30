@@ -43,6 +43,13 @@ def save(c, id, data):
         old = {}
     else:
         old = detail(c, id)
+        expected = data.pop("expected_follow_up_date", old["follow_up_date"])
+        if expected != old["follow_up_date"]:
+            raise Problem(
+                "The follow-up date changed. Review the updated task before saving.",
+                status=409,
+                code="stale_follow_up",
+            )
     if "occurred_at" in data:
         data["occurred_at"] = data["occurred_at"].astimezone(UTC).isoformat()
     due = data.get("follow_up_date", old.get("follow_up_date"))

@@ -23,6 +23,7 @@ import { useBoard, commit } from "./api";
 import { next, pointer } from "./input";
 import { preview } from "./state";
 import type { Intent, Board } from "./types";
+const boardChanged = "Board changed. Move cancelled. Pick up the card again.";
 const allowed = (d: Deal) =>
   stages.filter((s) => s === d.stage || d.allowed_targets.includes(s));
 function Card({
@@ -74,6 +75,7 @@ export function Pipeline({ add }: { add: () => void }) {
   const [message, say] = useState("");
   // dnd-kit includes scrolling in its delta. Hit testing needs viewport coordinates.
   const cursor = useRef<PointerEvent | null>(null);
+  const dragBoard = useRef<Board | undefined>(undefined);
   useEffect(() => {
     function track(event: PointerEvent) {
       if (event.isPrimary) cursor.current = event;
@@ -103,7 +105,14 @@ export function Pipeline({ add }: { add: () => void }) {
       say("Order unchanged");
       return;
     }
-    setPending(preview(board!, i));
+    const updated =
+      board === dragBoard.current && board ? preview(board, i) : undefined;
+    if (!updated) {
+      say(boardChanged);
+      focus(card.id);
+      return;
+    }
+    setPending(updated);
     say("Saving");
     write.mutate(i, {
       onSuccess: () =>
@@ -126,6 +135,7 @@ export function Pipeline({ add }: { add: () => void }) {
     if (locked) return;
     if (!drag && e.key === " ") {
       e.preventDefault();
+      dragBoard.current = board;
       setDrag(d);
       mark({ card: d, stage: d.stage, position: d.position });
       return;
@@ -170,14 +180,22 @@ export function Pipeline({ add }: { add: () => void }) {
   return (
     <>
       <SalesSummary summary={board.summary} />
-      <div role="status" className={write.error ? "alert" : "sr"}>
+      <div
+        role="status"
+        className={
+          write.error || (!intent && message === boardChanged) ? "alert" : "sr"
+        }
+      >
         {intent
           ? title(intent.stage) + ", position " + (intent.position + 1)
           : message}
       </div>
       <DndContext
         sensors={sensors}
-        onDragStart={(e) => setDrag(e.active.data.current?.card)}
+        onDragStart={(e) => {
+          dragBoard.current = board;
+          setDrag(e.active.data.current?.card);
+        }}
         onDragCancel={() => drop()}
         onDragMove={(e) => {
           const ev = cursor.current ?? (e.activatorEvent as PointerEvent),

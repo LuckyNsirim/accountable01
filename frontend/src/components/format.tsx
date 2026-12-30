@@ -1,11 +1,13 @@
 import { TriangleAlert } from "lucide-react";
 export const title = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-export function dollars(cents: number, grouped = false) {
-  const whole = Math.trunc(cents / 100);
-  const fraction = String(cents % 100).padStart(2, "0");
+export type Cents = number | bigint;
+export function dollars(cents: Cents, grouped = false) {
+  const amount = BigInt(cents);
+  const whole = amount / 100n;
+  const fraction = String(amount % 100n).padStart(2, "0");
   return (grouped ? whole.toLocaleString("en-US") : whole) + "." + fraction;
 }
-export const usd = (n: number) => "$" + dollars(n, true).replace(/\.00$/, "");
+export const usd = (n: Cents) => "$" + dollars(n, true).replace(/\.00$/, "");
 export const stages = [
   "new",
   "qualified",

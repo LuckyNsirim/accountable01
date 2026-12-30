@@ -1,9 +1,9 @@
 import { BriefcaseBusiness, Target, Layers } from "lucide-react";
-import { usd } from "./format";
+import { usd, type Cents } from "./format";
 export type Summary = {
   open_count: number;
-  open_value_cents: number;
-  expected_cents: number;
+  open_value_cents: Cents;
+  expected_cents: Cents;
 };
 export function SalesSummary({ summary: s }: { summary: Summary }) {
   const values = [usd(s.open_value_cents), usd(s.expected_cents), s.open_count];

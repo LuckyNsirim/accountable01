@@ -1,7 +1,10 @@
 import { request, type Resource } from "../../api/client";
 import type { Entry } from "./types";
-export const complete = ({ id, done }: Entry) =>
-  request<Entry>("activities/" + id, "PATCH", { done: !done });
+export const complete = ({ id, done, follow_up_date }: Entry) =>
+  request<Entry>("activities/" + id, "PATCH", {
+    done: !done,
+    expected_follow_up_date: follow_up_date,
+  });
 export const activities: Resource = {
   kind: "activities",
   label: "activity",
@@ -14,6 +17,7 @@ export const activities: Resource = {
     description,
     occurred_at,
     follow_up_date,
+    expected_follow_up_date,
     done,
   }) =>
     request<Entry>("activities" + (id ? "/" + id : ""), id ? "PATCH" : "POST", {
@@ -27,6 +31,7 @@ export const activities: Resource = {
             ? new Date(occurred_at).toISOString()
             : null,
       follow_up_date: follow_up_date === "" ? null : follow_up_date,
+      expected_follow_up_date,
       done,
     }),
 };

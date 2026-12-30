@@ -65,7 +65,7 @@ test("SPEC-063 editing a stale description preserves completion", async ({
   await request.delete("/api/contacts/" + id);
 });
 
-async function negotiation(request: APIRequestContext) {
+async function negotiation(request: APIRequestContext, stopAtProposal = false) {
   const person = await contact(request);
   const deal = await (
     await request.post("/api/deals", {
@@ -79,10 +79,95 @@ async function negotiation(request: APIRequestContext) {
     })
   ).json();
   const path = "/api/deals/" + deal.id;
-  for (const stage of ["qualified", "proposal", "negotiation"])
+  for (const stage of stopAtProposal
+    ? ["qualified", "proposal"]
+    : ["qualified", "proposal", "negotiation"])
     expect((await request.patch(path, { data: { stage } })).ok()).toBe(true);
   return { person, deal, path };
 }
+
+test("SPEC-058 stale editor cannot reopen a later win", async ({
+  page,
+  request,
+}) => {
+  const { person, deal, path } = await negotiation(request, true);
+  try {
+    await page.goto("/deals/" + deal.id);
+    await page.getByRole("button", { name: "Edit" }).click();
+    const dialog = page.getByRole("dialog");
+    await dialog.getByLabel("Stage").selectOption("negotiation");
+    for (const stage of ["negotiation", "won"])
+      expect((await request.patch(path, { data: { stage } })).ok()).toBe(true);
+    const before = await (await request.get(path + "/timeline")).json();
+    const response = page.waitForResponse(
+      (r) => r.url().endsWith(path) && r.request().method() === "PATCH",
+    );
+    await dialog.getByText("Save").click();
+    expect((await response).status()).toBe(409);
+    await expect(dialog.getByRole("alert")).toContainText("changed stage");
+    expect((await (await request.get(path)).json()).stage).toBe("won");
+    expect(await (await request.get(path + "/timeline")).json()).toEqual(
+      before,
+    );
+  } finally {
+    await request.delete(path);
+    await request.delete("/api/contacts/" + person.id);
+  }
+});
+
+test("SPEC-053 a refreshed board cancels an in-progress move without writing", async ({
+  page,
+  request,
+}) => {
+  const { person, deal, path } = await negotiation(request);
+  try {
+    await page.goto("/pipeline");
+    const card = page.locator("#deal-" + deal.id);
+    await card.press("Space");
+    await card.press("ArrowRight");
+    expect(
+      (await request.patch(path, { data: { name: "Updated sale" } })).ok(),
+    ).toBe(true);
+    await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+    await expect(card).toContainText("Updated sale");
+    await card.press("Space");
+    await expect(page.getByText(/Board changed/)).toBeVisible();
+    expect((await (await request.get(path)).json()).stage).toBe("negotiation");
+  } finally {
+    await request.delete(path);
+    await request.delete("/api/contacts/" + person.id);
+  }
+});
+
+test("SPEC-063 stale completion leaves a rescheduled task open", async ({
+  page,
+  request,
+}) => {
+  const { id } = await contact(request);
+  try {
+    const item = await task(request, id);
+    const path = "/api/activities/" + item.id;
+    await page.goto("/");
+    const checkbox = page.getByRole("checkbox", {
+      name: "Mark done Review follow-up",
+    });
+    await expect(checkbox).toBeEnabled();
+    const data = { follow_up_date: "2027-01-12" };
+    expect((await request.patch(path, { data })).ok()).toBe(true);
+    const response = page.waitForResponse(
+      (r) => r.url().endsWith(path) && r.request().method() === "PATCH",
+    );
+    await checkbox.click();
+    expect((await response).status()).toBe(409);
+    await expect(page.getByLabel(data.follow_up_date).first()).toBeVisible();
+    expect(await (await request.get(path)).json()).toMatchObject({
+      ...data,
+      done: false,
+    });
+  } finally {
+    await request.delete("/api/contacts/" + id);
+  }
+});
 
 test("SPEC-051 058 renaming a stale negotiation preserves a later win", async ({
   page,

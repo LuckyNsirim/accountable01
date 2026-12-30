@@ -15,6 +15,13 @@ export function ActivityForm(props: Editor) {
     <Panel
       {...props}
       initial={initial}
+      prepare={(v) => ({
+        ...v,
+        expected_follow_up_date:
+          d.id && (v.done !== d.done || v.follow_up_date !== d.follow_up_date)
+            ? d.follow_up_date
+            : undefined,
+      })}
       fields={(v) => [
         ["parent_name", "Record", "fixed"],
         ["type", "Type", "select", ["note", "call", "email"]],

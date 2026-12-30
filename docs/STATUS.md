@@ -1,6 +1,21 @@
 # Accountable local MVP
 
-The Windows working tree implements the five Folio screens. **Release remains open.** The [plan](plan.md) tracks evidence against the [specification](spec.md). No commits were made.
+The Windows working tree implements the five Folio screens. **Release remains open.** The [plan](plan.md) tracks evidence against the [specification](spec.md).
+
+## Review of c4d7dbd on 2026-12-30
+
+The review reported four Important findings and no separate nits.
+
+| Finding | Requirements |
+| --- | --- |
+| A stale Proposal editor can reopen a later win when saving Negotiation. | SPEC-051, SPEC-058 |
+| Completing an outdated follow-up can remove a rescheduled task from Dashboard. | SPEC-061, SPEC-063 |
+| A board refresh during a drag can preview the wrong card or throw on a missing position. | SPEC-052, SPEC-053, SPEC-096 |
+| Browser arithmetic and JSON decoding can lose cents in forecasts and aggregate totals. | SPEC-075, SPEC-080 |
+
+All four findings were reproduced and fixed in the working tree. Stage edits and follow-up changes check the original stage or date before writing. A changed board cancels an in-progress move. The browser uses integer arithmetic for forecasts and preserves exact cents when decoding and displaying large totals. The existing per-deal limit is unchanged.
+
+On Windows with Chrome 158.0.8127.108, `npm test` passed all 95 tests (39 pytest, 4 launcher, 17 Vitest, 35 Playwright). [Browser regressions](../e2e/review.spec.ts) cover both stale writes and a refresh during a keyboard move. [Preview tests](../frontend/src/features/pipeline/state.test.ts) cover missing or replaced cards and exact cents beyond the safe integer range. The production build and `git diff --check` passed. Phase 6 release checks remain open.
 
 ## Follow-up review of 1ce7d26 on 2026-12-30
 

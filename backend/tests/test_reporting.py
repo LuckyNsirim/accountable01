@@ -101,6 +101,13 @@ def test_SPEC_063_073_083_105_107_113(api):
     assert patch(done=True)["done"]
     assert patch(description="Updated")["done"]
     assert not patch(follow_up_date="2026-11-01")["done"]
+    conflict = api.patch(
+        url, json={"expected_follow_up_date": "2026-12-31", "done": True}
+    )
+    assert conflict.status_code == 409
+    assert conflict.json()["error"]["code"] == "stale_follow_up"
+    assert patch(expected_follow_up_date="2026-11-01", done=True)["done"]
+    assert not patch(expected_follow_up_date="2026-11-01", done=False)["done"]
     report = api.get("/api/dashboard").json()
     assert (
         len(report["recent"]) == 10 and report["recent"][0]["description"] == "Updated"
