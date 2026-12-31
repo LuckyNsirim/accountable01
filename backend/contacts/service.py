@@ -51,7 +51,7 @@ def save(c, id, data):
         elif not c.scalar(select(org.c.id).where(org.c.id == company)):
             raise Problem("Choose an existing organization.", "organization_id")
         if id and company != old["organization_id"]:
-            deletion.check(impact(c, id))
+            deletion.check_allowed(impact(c, id))
     if id is None:
         id = c.execute(t.insert().values(**data)).inserted_primary_key[0]
     elif data:

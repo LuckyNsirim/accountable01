@@ -136,7 +136,6 @@ export function Panel({
                     const next = { ...d, [key]: value };
                     if (key === "organization_id" && r.kind === "deals")
                       next.main_contact_id = null;
-                    if (key === "follow_up_date") next.done = false;
                     set(next);
                   },
                 };

@@ -2,6 +2,22 @@
 
 The Windows working tree implements the five Folio screens. **Release remains open.** The [plan](plan.md) tracks evidence against the [specification](spec.md).
 
+## Review of 289def0 on 2026-12-31
+
+The review reported five Important findings and no separate nits.
+
+| Finding | Requirements |
+| --- | --- |
+| Restoring the original follow-up date in an edit can reopen a completed task. | SPEC-063 |
+| Tabbing away during a keyboard move leaves the drag active. | SPEC-019, SPEC-049 |
+| The UI server's workspace file permissions include the local database. | Data protection |
+| Omitting confirmation counts allows deletion of owned history and tasks. | SPEC-003, SPEC-107 |
+| Read errors hide storage recovery instructions. | SPEC-099 |
+
+All five findings were reproduced and fixed in the working tree. The server resets completion only when the saved date changes. Tab and Shift+Tab cancel keyboard moves and continue normal focus navigation. Vite limits file access to the frontend and installed dependencies. Contact, deal and activity deletes require matching preview counts, including zeros. Storage errors show the database path and recovery guidance alongside Retry.
+
+On Windows with Chrome 158.0.8127.108, `npm test` passed all 98 tests (39 pytest, 5 launcher, 18 Vitest, 36 Playwright). The production build passed. The [launcher check](../scripts/startup.test.mjs) inspects Vite's resolved file roots without reading the user database. [Deletion tests](../backend/tests/test_reporting.py) verify unconfirmed requests preserve owned records. Browser checks cover [completed activities](../e2e/activities.spec.ts), [keyboard cancellation](../e2e/pipeline.spec.ts) and [storage recovery](../e2e/recovery.spec.ts). Phase 6 remains open.
+
 ## Review of c4d7dbd on 2026-12-30
 
 The review reported four Important findings and no separate nits.

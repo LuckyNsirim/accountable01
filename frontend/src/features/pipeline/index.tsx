@@ -132,6 +132,10 @@ export function Pipeline({ add }: { add: () => void }) {
     });
   }
   function keyboard(e: KeyboardEvent, d: Deal) {
+    if (drag && e.key === "Tab") {
+      drop();
+      return;
+    }
     if (locked) return;
     if (!drag && e.key === " ") {
       e.preventDefault();

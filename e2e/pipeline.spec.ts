@@ -6,6 +6,11 @@ test("SPEC-048 049 052 059 keyboard and pointer", async ({ page: p }) => {
     first = lane.locator(".card").first();
   const original = await first.getAttribute("id");
   await first.focus();
+  for (const key of ["Space", "ArrowDown", "Tab"])
+    await p.keyboard.press(key);
+  await expect(p.locator(".marker")).toHaveCount(0);
+  await expect(lane.locator(".card").nth(1)).toBeFocused();
+  await first.focus();
   for (const key of ["Space", "ArrowDown", "Escape"])
     await p.keyboard.press(key);
   await expect(first).toHaveAttribute("id", original!);

@@ -63,7 +63,9 @@ def test_SPEC_002_056_057_058_061_083_109_110_111(api):
         "stage_events": 6,
         "unfinished_tasks": 1,
     }
-    assert api.delete(url).status_code == 204
+    assert api.delete(url).status_code == 409
+    assert len(timeline()) == 7
+    assert api.delete(url + "?confirmed_counts=1,6,1").status_code == 204
     assert not dash()["recent"] and not dash()["follow_ups"]
 
 
@@ -128,8 +130,11 @@ def test_SPEC_063_073_083_105_107_113(api):
         ).status_code
         == 409
     )
-    assert api.delete("/api/deals/" + str(deal["id"])).status_code == 204
-    assert api.delete(p).status_code == 204
+    assert api.delete(f"/api/deals/{deal['id']}?confirmed_counts=0,0,0").status_code == 204
+    assert api.delete(p).status_code == 409
+    assert api.delete(url).status_code == 409
+    assert api.get(url).status_code == 200
+    assert api.delete(p + "?confirmed_counts=12,0,11").status_code == 204
     assert api.get(url).status_code == 404
     assert api.get(a).json() == {"items": []}
     assert api.post("/api/stage_events", json={}).status_code in [404, 405]

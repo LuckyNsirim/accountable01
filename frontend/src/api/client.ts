@@ -23,6 +23,7 @@ export class Failure extends Error {
     public impact?: Impact,
     public unknown = false,
     public status = 0,
+    public code?: string,
   ) {
     super(message);
   }
@@ -58,6 +59,7 @@ export async function request<T>(
         data.error?.impact,
         false,
         r.status,
+        data.error?.code,
       );
     return data;
   } catch (e) {

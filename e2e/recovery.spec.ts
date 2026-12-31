@@ -1,4 +1,16 @@
 import { test, expect } from "@playwright/test";
+test("SPEC-099 storage guidance clears after retry", async ({ page }) => {
+  const message = "Check access to data/test.sqlite3.";
+  await page.route("**/api/pipeline", (route) => route.fulfill({
+    status: 500,
+    json: { error: { code: "unavailable", message } },
+  }), { times: 1 });
+  await page.goto("/pipeline");
+  await expect(page.getByRole("alert")).toContainText(message);
+  await page.getByRole("button", { name: "Retry" }).click();
+  await expect(page.locator(".board")).toBeVisible();
+  await expect(page.getByText(message)).toHaveCount(0);
+});
 test("SPEC-023 Back after deletion replaces cached details", async ({
   page,
   request,

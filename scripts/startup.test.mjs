@@ -5,6 +5,16 @@ import { fork, spawn } from "node:child_process";
 import { once } from "node:events";
 import { rmSync } from "node:fs";
 import { temporary } from "./temporary.mjs";
+import { resolve } from "node:path";
+import { resolveConfig } from "vite";
+
+test("the UI server excludes CRM storage from its file roots", async () => {
+  const config = await resolveConfig({ root: "frontend" }, "serve");
+  const database = resolve("data/accountable.sqlite3");
+  for (const root of config.server.fs.allow) {
+    assert.equal(database.startsWith(resolve(root)), false, root);
+  }
+});
 
 async function bind(port) {
   const server = net
@@ -76,12 +86,16 @@ test(
         for (const kind of ["deals", "contacts", "organizations"]) {
           const rows = await list(kind);
           assert.ok(rows.length);
-          for (const row of rows)
-            assert.equal(
-              (await fetch(api + kind + "/" + row.id, { method: "DELETE" }))
-                .status,
-              204,
-            );
+          for (const row of rows) {
+            const url = new URL(api + kind + "/" + row.id);
+            if (kind !== "organizations") {
+              const impact = await (await fetch(url + "/deletion-impact")).json();
+              url.searchParams.set("confirmed_counts", [
+                impact.activities, impact.stage_events, impact.unfinished_tasks,
+              ].join(","));
+            }
+            assert.equal((await fetch(url, { method: "DELETE" })).status, 204);
+          }
         }
       });
       await run(async () => {

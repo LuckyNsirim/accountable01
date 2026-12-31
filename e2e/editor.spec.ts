@@ -1,3 +1,4 @@
+import { deleteFixture } from "./support/cleanup";
 import { test, expect } from "./support/test";
 
 test("SPEC-051 132 editor offers only legal transitions and preserves overrides on ordinary edits", async ({
@@ -61,5 +62,5 @@ test("SPEC-051 132 editor offers only legal transitions and preserves overrides 
   ).json();
   expect(events.items).toHaveLength(13);
   await p.goto("/");
-  await request.delete("/api/deals/" + id);
+  await deleteFixture(request, "/api/deals/" + id);
 });

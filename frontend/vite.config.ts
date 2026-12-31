@@ -5,6 +5,8 @@ export default defineConfig({
   optimizeDeps: { entries: ["index.html"] },
   server: {
     host: "127.0.0.1",
+    // Keep the workspace's data directory outside the UI server's file roots.
+    fs: { allow: [".", "../node_modules"] },
     cors: false,
     strictPort: true,
     port: Number(process.env.UI_PORT || 5173),

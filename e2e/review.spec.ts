@@ -1,3 +1,4 @@
+import { deleteFixture } from "./support/cleanup";
 import { test, expect, type APIRequestContext } from "@playwright/test";
 
 async function contact(request: APIRequestContext) {
@@ -62,7 +63,7 @@ test("SPEC-063 editing a stale description preserves completion", async ({
   await page.getByRole("dialog").getByText("Save").click();
   await expect(row).toContainText("edited");
   expect((await (await request.get(path)).json()).done).toBe(true);
-  await request.delete("/api/contacts/" + id);
+  await deleteFixture(request, "/api/contacts/" + id);
 });
 
 async function negotiation(request: APIRequestContext, stopAtProposal = false) {
@@ -110,8 +111,8 @@ test("SPEC-058 stale editor cannot reopen a later win", async ({
       before,
     );
   } finally {
-    await request.delete(path);
-    await request.delete("/api/contacts/" + person.id);
+    await deleteFixture(request, path);
+    await deleteFixture(request, "/api/contacts/" + person.id);
   }
 });
 
@@ -134,8 +135,8 @@ test("SPEC-053 a refreshed board cancels an in-progress move without writing", a
     await expect(page.getByText(/Board changed/)).toBeVisible();
     expect((await (await request.get(path)).json()).stage).toBe("negotiation");
   } finally {
-    await request.delete(path);
-    await request.delete("/api/contacts/" + person.id);
+    await deleteFixture(request, path);
+    await deleteFixture(request, "/api/contacts/" + person.id);
   }
 });
 
@@ -165,7 +166,7 @@ test("SPEC-063 stale completion leaves a rescheduled task open", async ({
       done: false,
     });
   } finally {
-    await request.delete("/api/contacts/" + id);
+    await deleteFixture(request, "/api/contacts/" + id);
   }
 });
 
@@ -188,8 +189,8 @@ test("SPEC-051 058 renaming a stale negotiation preserves a later win", async ({
   expect(
     (await (await request.get(path + "/timeline")).json()).items,
   ).toHaveLength(4);
-  await request.delete(path);
-  await request.delete("/api/contacts/" + person.id);
+  await deleteFixture(request, path);
+  await deleteFixture(request, "/api/contacts/" + person.id);
 });
 
 test("SPEC-023 Back restores the exact Dashboard entry for a repeated owner", async ({
@@ -208,7 +209,7 @@ test("SPEC-023 Back restores the exact Dashboard entry for a repeated owner", as
   ).toBeVisible();
   await page.goBack();
   await expect(links.last()).toBeFocused();
-  await request.delete("/api/contacts/" + id);
+  await deleteFixture(request, "/api/contacts/" + id);
 });
 
 test("SPEC-052 059 a stale reorder cannot reopen or reorder a later win", async ({
@@ -239,8 +240,8 @@ test("SPEC-052 059 a stale reorder cannot reopen or reorder a later win", async 
       (await (await request.get(path + "/timeline")).json()).items,
     ).toHaveLength(4);
   } finally {
-    await request.delete(path);
-    await request.delete("/api/contacts/" + person.id);
+    await deleteFixture(request, path);
+    await deleteFixture(request, "/api/contacts/" + person.id);
   }
 });
 
@@ -273,7 +274,7 @@ for (const [kind, changes] of [
           ...changes,
         });
       } finally {
-        await request.delete("/api" + path);
+        await deleteFixture(request, "/api" + path);
       }
     },
   );
@@ -323,7 +324,7 @@ for (const view of ["dashboard", "timeline"])
           ).toBeEnabled();
         expect(writes).toBe(1);
       } finally {
-        await request.delete("/api" + parent);
+        await deleteFixture(request, "/api" + parent);
       }
     },
   );

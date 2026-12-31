@@ -1,4 +1,5 @@
 import { test, expect } from "./support/test";
+import { deleteFixture } from "./support/cleanup";
 import { fork, spawnSync } from "node:child_process";
 import { once } from "node:events";
 import { rmSync } from "node:fs";
@@ -37,13 +38,9 @@ test("SPEC-094 115 116 126 131 Folio forecast survives offline restart", async (
     await expect(p.locator(".feed").first()).toContainText("Overdue");
     await p.goto("about:blank");
     for (const row of (await get("deals")).items)
-      expect((await request.delete(api + "deals/" + row.id)).status()).toBe(
-        204,
-      );
+      await deleteFixture(request, api + "deals/" + row.id);
     for (const item of (await get("activities")).items)
-      expect(
-        (await request.delete(api + "activities/" + item.id)).status(),
-      ).toBe(204);
+      await deleteFixture(request, api + "activities/" + item.id);
     await p.goto(origin);
     await expect(p.getByText("No recent activity")).toBeVisible();
     await expect(p.getByText("No follow-ups due")).toBeVisible();

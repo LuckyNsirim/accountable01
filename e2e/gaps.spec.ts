@@ -1,3 +1,4 @@
+import { deleteFixture } from "./support/cleanup";
 import { test, expect } from "./support/test";
 test("SPEC-048 052 drag stays aligned after scrolling both axes", async ({
   page,
@@ -95,7 +96,7 @@ test("SPEC-048 052 053 059 132 pointer cancel, empty lane and pending lock", asy
   await expect(p.getByText("Saved locally")).toBeVisible();
   expect(writes).toBe(2);
   await p.goto("about:blank");
-  await request.delete(path);
+  await deleteFixture(request, path);
   expect((await (await request.get("/api/pipeline")).json()).summary).toEqual(
     before.summary,
   );

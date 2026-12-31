@@ -20,7 +20,7 @@ def test_SPEC_108_081_090(api):
     url = "/api/deals/" + str(ids[1])
     api.patch(url, json={"position": 2})
     assert [d["name"] for d in board()["columns"][0]["cards"]] == list("ACBD")
-    api.delete(url)
+    assert api.delete(url + "?confirmed_counts=0,0,0").status_code == 204
     assert [d["position"] for d in board()["columns"][0]["cards"]] == [0, 1, 2]
     api.patch("/api/deals/" + str(ids[0]), json={"stage": "lost"})
     assert board()["summary"]["open_count"] == 2

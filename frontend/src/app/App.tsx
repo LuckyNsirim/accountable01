@@ -182,6 +182,9 @@ export function App() {
         q.state.error &&
         (q.state.error as Failure).status !== 404,
     );
+  const storageError = errors.find(
+    (q) => (q.state.error as Failure).code === "unavailable",
+  )?.state.error;
   const health = read<{ today: string }>("health");
   return (
     <>
@@ -243,6 +246,7 @@ export function App() {
             {errors.some((e) => e.state.data)
               ? "Saved data may be stale."
               : "Could not load records."}
+            {storageError && <p>{storageError.message}</p>}
             <button onClick={() => client.refetchQueries({ type: "active" })}>
               Retry
             </button>

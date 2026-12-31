@@ -29,7 +29,8 @@ def test_SPEC_076_078_102_107(api):
     for item in [a, b]:
         u = url + "/" + str(item["id"])
         assert api.patch(u, json={"phone": None}).json()["phone"] is None
-        assert api.delete(u).status_code == 204
+        assert api.delete(u).status_code == 409
+        assert api.delete(u + "?confirmed_counts=0,0,0").status_code == 204
     assert api.delete(org).status_code == 204
     assert (
         api.post(url, json={"name": "New"}).json()["organization_id"]

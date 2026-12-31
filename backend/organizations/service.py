@@ -53,5 +53,5 @@ def impact(c, id):
 
 
 def remove(c, id):
-    deletion.check(impact(c, id))
+    deletion.check_allowed(impact(c, id))
     c.execute(org.delete().where(org.c.id == id))

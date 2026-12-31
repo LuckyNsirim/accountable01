@@ -16,6 +16,23 @@ import { Panel } from "./FormPanel";
 import { DealForm } from "../features/deals/DealForm";
 import { deals } from "../features/deals/api";
 import { usd } from "./format";
+import { ActivityForm } from "../features/activities/Timeline";
+import { activities } from "../features/activities/api";
+
+test("SPEC-063 reverting a date preserves the completed task", async () => {
+  const save = vi.fn().mockResolvedValue({});
+  const initial = { id: 1, follow_up_date: "2026-12-29", done: true };
+  render(
+    <QueryClientProvider client={client}>
+      <ActivityForm initial={initial} resource={{ ...activities, save }} close={vi.fn()} />
+    </QueryClientProvider>,
+  );
+  const date = screen.getByLabelText("Follow-up date");
+  fireEvent.change(date, { target: { value: "" } });
+  fireEvent.change(date, { target: { value: initial.follow_up_date } });
+  fireEvent.click(screen.getByText("Save"));
+  await waitFor(() => expect(save).toHaveBeenCalledWith({ id: 1 }));
+});
 beforeAll(() => {
   HTMLDialogElement.prototype.showModal = function () {
     this.open = true;

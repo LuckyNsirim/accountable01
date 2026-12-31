@@ -26,6 +26,12 @@ for (const kind of ["contacts", "deals"])
         await task.click();
         await expect(task).toHaveCount(0);
         await p.goto(url);
+        await row.getByRole("button", { name: "Edit" }).click();
+        await dialog.getByLabel("Follow-up date").fill("2026-12-30");
+        await dialog.getByLabel("Follow-up date").fill("2026-12-29");
+        await expect(dialog.getByLabel("Done")).toBeChecked();
+        await dialog.getByText("Save", { exact: true }).click();
+        await expect(row).toContainText("Done");
         await row.getByText("Reopen").click();
         await expect(row).toContainText("Open");
         await row.getByText("Delete").click();

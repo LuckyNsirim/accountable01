@@ -26,7 +26,7 @@ def impact(c, blockers=None, owned=False, history=False):
     }
 
 
-def check(result, confirmed_counts=None):
+def check_allowed(result):
     if not result["allowed"]:
         raise Problem(
             "Reassign or delete the linked records first.",
@@ -34,12 +34,18 @@ def check(result, confirmed_counts=None):
             code="linked",
             impact=result,
         )
+
+
+def check(result, confirmed_counts):
+    check_allowed(result)
     counts = ",".join(
         str(result[key]) for key in ("activities", "stage_events", "unfinished_tasks")
     )
-    if confirmed_counts is not None and counts != confirmed_counts:
+    if counts != confirmed_counts:
         raise Problem(
-            "Deletion details changed. Review the updated counts before deleting.",
+            "Review and confirm the current counts before deleting."
+            if confirmed_counts is None
+            else "Deletion details changed. Review the updated counts before deleting.",
             status=409,
             code="impact_changed",
             impact=result,
