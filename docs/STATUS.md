@@ -2,9 +2,9 @@
 
 The Windows working tree implements the five Folio screens in the [product specification](spec.md). **Release remains open.**
 
-## Dark mode specification on 2026-12-31
+## Dark mode plan on 2026-12-31
 
-The [Folio specification](spec.md#light-and-dark-modes) now covers the [dark mode intent](changes/dark-mode/intent.md), including the rail switch, browser preference, brand colors and verification steps. The app still uses light mode only. Implementation, the Playwright test and four comparison screenshots in `docs/changes/dark-mode/` are pending.
+The [dark mode plan](changes/dark-mode/plan.md) maps the [intent](changes/dark-mode/intent.md) and [Folio specification](spec.md#light-and-dark-modes) to four phases. The app still uses light mode only. Implementation, new unit and browser tests, four comparison screenshots and the walkthrough are pending.
 
 ## Deploy workflow on 2026-12-31
 
