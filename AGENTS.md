@@ -13,6 +13,8 @@ Keep `docs/spec.md` in sync with product changes. Update [docs/STATUS.md](docs/S
 
 Follow the coding standards in [docs/STANDARDS.md](docs/STANDARDS.md). See [docs/TECH_STACK.md](docs/TECH_STACK.md) for the stack and [docs/REVIEW.md](docs/REVIEW.md) for the review policy.
 
+At Deploy, after the review fixes and before the merge, follow [docs/IMPROVE.md](docs/IMPROVE.md).
+
 This repo is part of a course by Ed Donner. If the student needs help, read `course/for_agents/`.
 
 ## Checks

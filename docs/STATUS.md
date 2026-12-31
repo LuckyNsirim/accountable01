@@ -2,6 +2,10 @@
 
 The Windows working tree implements the five Folio screens in the [product specification](spec.md). **Release remains open.**
 
+## Deploy workflow on 2026-12-31
+
+[AGENTS.md](../AGENTS.md) now directs contributors to [improve the harness](IMPROVE.md) after review fixes and before merging.
+
 ## Branch CI on 2026-12-31
 
 The [workflow](../.github/workflows/ci.yml) on top of `ad60c20` passed actionlint. The Linux Gitleaks download matched its published checksum. In a disposable checkout, the scans passed on clean files and rejected a synthetic token both in a file and later in history alone. A forced Chrome failure produced `playwright-report/index.html`. The hosted job and artifact upload await a branch push.
