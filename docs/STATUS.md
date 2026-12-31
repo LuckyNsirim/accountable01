@@ -1,6 +1,12 @@
-# Accountable local MVP
+# Accountable status
 
-The Windows working tree implements the five Folio screens. **Release remains open.** The [plan](plan.md) tracks evidence against the [specification](spec.md).
+The Windows working tree implements the five Folio screens in the [product specification](spec.md). **Release remains open.**
+
+## Documentation reorganization on 2026-12-31
+
+The product specification now stands alone. The MVP [intent](changes/mvp/intent.md) and [plan](changes/mvp/plan.md) moved into the branch folder layout described in [AGENTS.md](../AGENTS.md). The [review policy](REVIEW.md) now calls out code missing from the specification.
+
+All local documentation links resolve and all 140 requirement IDs match the MVP plan. On the second `npm test` run, 97 of 98 tests passed. The [tracking test](../backend/tests/test_plan.py) still expects the previous plan location and two-way links. The [deal lifecycle test](../e2e/lifecycle.spec.ts) timed out on the first run and passed on the second. No code changed.
 
 ## Review of 289def0 on 2026-12-31
 
