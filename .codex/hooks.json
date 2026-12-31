@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(apply_patch|Bash|mcp__.*)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"require(require('node:child_process').execSync('git rev-parse --show-toplevel').toString().trim() + '/scripts/codex-hook.mjs')\""
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"require(require('node:child_process').execSync('git rev-parse --show-toplevel').toString().trim() + '/scripts/codex-hook.mjs')\"",
+            "statusMessage": "Running npm run check:quick"
+          }
+        ]
+      }
+    ]
+  }
+}

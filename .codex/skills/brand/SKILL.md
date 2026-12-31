@@ -1,3 +1,7 @@
+---
+name: brand
+description: Accountables's fonts, colors, and tone. Use for any UI work.
+---
 # Brand
 
 ## Fonts
@@ -38,3 +42,5 @@ Avoid over-use of gradient fills.
 
 Plain business English. Short labels, no jargon, no exclamation marks. Money is always shown with its currency.
 Down-to-earth language without LLM smells like "It's not X. It's Y." and overly profound pithy statements where not needed.
+
+
