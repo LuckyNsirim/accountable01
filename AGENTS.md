@@ -15,9 +15,13 @@ Follow the coding standards in [docs/STANDARDS.md](docs/STANDARDS.md). See [docs
 
 This repo is part of a course by Ed Donner. If the student needs help, read `course/for_agents/`.
 
-## Tests
+## Checks
 
-Run `npm test` from the repository root before finishing changes. It runs backend
-pytest tests, Node launcher tests, frontend Vitest tests and Playwright end-to-end
-tests in installed Chrome. All suites run even if an earlier suite fails. The
-command exits nonzero if any suite fails. Fix failures and rerun the full command.
+Run `npm run check` from the repository root before finishing changes. It checks
+formatting, lint and complexity (maximum 15), types and secrets, then runs
+`npm test`. The unit suites (pytest, Node launcher tests and Vitest) each enforce
+80% coverage. Playwright runs the end-to-end tests in installed Chrome.
+All checks run even after failures. Fix failures and rerun the full command.
+
+Use `npm run check:quick` during development to skip only Playwright.
+Use `npm run format` to apply Prettier and Ruff formatting.

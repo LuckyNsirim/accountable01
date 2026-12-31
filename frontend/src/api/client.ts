@@ -72,7 +72,7 @@ export async function request<T>(
     );
   }
 }
-export function read<T>(path: string, enabled = true) {
+export function useRead<T>(path: string, enabled = true) {
   return useQuery<T, Failure>({
     queryKey: [path],
     queryFn: () => request<T>(path),
@@ -104,8 +104,22 @@ export function useSave<T, V>(
     },
   });
 }
-export type Row = { id: number; name: string; [field: string]: any };
-export type Draft = Record<string, any>;
+export type Draft = {
+  [field: string]: unknown;
+  id?: number;
+  name?: string;
+  description?: string;
+  organization_id?: number | null;
+  main_contact_id?: number | null;
+  status?: string;
+  stage?: string;
+  occurred_at?: string;
+  value_cents?: number | string;
+  allowed_targets?: string[];
+  actual_close_date?: string | null;
+  follow_up_date?: string | null;
+};
+export type Row = Draft & { id: number; name: string };
 export function changedFields(initial: Draft, draft: Draft): Draft {
   if (!initial.id) return draft;
   return Object.fromEntries(

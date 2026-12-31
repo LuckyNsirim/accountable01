@@ -1,42 +1,71 @@
 import { Link, useSearchParams } from "react-router-dom";
-import {
-  useReactTable,
-  getCoreRowModel,
-  flexRender,
-} from "@tanstack/react-table";
-import { read, type Resource, type Row, type Draft } from "../api/client";
+import { createTable, getCoreRowModel } from "@tanstack/react-table";
+import { useRead, type Resource, type Row, type Draft } from "../api/client";
 import { title, usd, stages, Due, dateLabel } from "./format";
-export function compare(a: any, b: any, desc: boolean, x: number, y: number) {
+export function compare(
+  a: unknown,
+  b: unknown,
+  desc: boolean,
+  x: number,
+  y: number,
+) {
   if (a == null || b == null) return a == b ? x - y : a == null ? 1 : -1;
   return (
     (typeof a === "string"
-      ? a.localeCompare(b, undefined, { sensitivity: "base" })
-      : a - b) * (desc ? -1 : 1) || x - y
+      ? a.localeCompare(String(b), undefined, { sensitivity: "base" })
+      : Number(a) - Number(b)) * (desc ? -1 : 1) || x - y
   );
 }
 export function matches(
   values: string[],
   term: string,
   status: string,
-  actual: string,
+  actual?: string,
 ) {
   return (
     (!status || status === actual) &&
     values.some((v) => v.toLowerCase().includes(term.trim().toLowerCase()))
   );
 }
-export function display(key: string, v: any): string {
+export function display(key: string, v: unknown): string {
   if (v == null) return "";
-  if (key.endsWith("_cents")) return usd(v);
+  if (
+    key.endsWith("_cents") &&
+    (typeof v === "number" || typeof v === "bigint")
+  )
+    return usd(v);
   if (key === "probability") return v + "%";
-  if (key === "display_date") return dateLabel(v);
-  return ["stage", "status"].includes(key) ? title(v) : String(v);
+  if (key === "display_date") return dateLabel(String(v));
+  return ["stage", "status"].includes(key) ? title(String(v)) : String(v);
 }
 export type Actions = (
   resource: Resource,
   draft: Draft,
   remove?: boolean,
 ) => void;
+function useTableControls(r: Resource, filter: Draft) {
+  const [params, set] = useSearchParams();
+  const prefix = Object.keys(filter).length ? r.kind + "_" : "";
+  const get = (k: string) => params.get(prefix + k) || "";
+  function change(values: Record<string, string>) {
+    const next = new URLSearchParams(params);
+    for (const [k, v] of Object.entries(values)) {
+      if (v) next.set(prefix + k, v);
+      else next.delete(prefix + k);
+    }
+    set(next, { replace: true });
+  }
+  const term = get("search"),
+    status = r.kind === "contacts" ? get("status") : "",
+    sort = Object.hasOwn(r.columns, get("sort"))
+      ? get("sort")
+      : r.kind === "deals"
+        ? "display_date"
+        : "name",
+    desc = get("dir") === "desc";
+  return { term, status, sort, desc, change };
+}
+
 export function DataTable({
   resource: r,
   action,
@@ -48,30 +77,15 @@ export function DataTable({
   filter?: Draft;
   defaults?: Draft;
 }) {
-  const [params, set] = useSearchParams();
-  const prefix = Object.keys(filter).length ? r.kind + "_" : "";
-  const get = (k: string) => params.get(prefix + k) || "";
-  function change(values: Record<string, string>) {
-    const next = new URLSearchParams(params);
-    for (const [k, v] of Object.entries(values))
-      v ? next.set(prefix + k, v) : next.delete(prefix + k);
-    set(next, { replace: true });
-  }
-  const term = get("search"),
-    status = r.kind === "contacts" ? get("status") : "",
-    sort = Object.hasOwn(r.columns, get("sort"))
-      ? get("sort")
-      : r.kind === "deals"
-        ? "display_date"
-        : "name",
-    desc = get("dir") === "desc";
-  const query = read<{ items: Row[] }>(
-    r.kind + "?" + new URLSearchParams(filter),
-  );
+  const { term, status, sort, desc, change } = useTableControls(r, filter);
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(filter))
+    params.set(key, String(value));
+  const query = useRead<{ items: Row[] }>(r.kind + "?" + params);
   const all = query.data?.items || [];
   const keys = Object.keys(r.columns);
   const sortValue = (row: Row) =>
-    sort === "stage" ? stages.indexOf(row.stage) : row[sort];
+    sort === "stage" ? stages.indexOf(String(row.stage)) : row[sort];
   const data = all
     .filter((row) =>
       matches(
@@ -82,21 +96,17 @@ export function DataTable({
       ),
     )
     .sort((a, b) => compare(sortValue(a), sortValue(b), desc, a.id, b.id));
-  const table = useReactTable<Row>({
+  // The URL owns all controls. Derive a fresh row model from this render's data.
+  const table = createTable<Row>({
+    state: { columnPinning: { left: [], right: [] } },
+    onStateChange: () => {},
+    renderFallbackValue: null,
     data,
     autoResetPageIndex: false,
     getCoreRowModel: getCoreRowModel<Row>(),
     columns: keys.map((k) => ({
       accessorKey: k,
       header: r.columns[k],
-      cell: ({ row: { original: o } }) =>
-        k === "name" ? (
-          <Link to={"/" + r.kind + "/" + o.id}>{o.name}</Link>
-        ) : k === "display_date" ? (
-          <Due row={o as any} />
-        ) : (
-          display(k, o[k]) || "—"
-        ),
     })),
   });
   return (
@@ -174,7 +184,11 @@ export function DataTable({
                           : ""
                       }
                     >
-                      {flexRender(c.column.columnDef.cell, c.getContext())}
+                      <RecordCell
+                        record={row.original}
+                        field={c.column.id}
+                        kind={r.kind}
+                      />
                     </td>
                   ))}
                   <td>
@@ -198,4 +212,22 @@ export function DataTable({
       )}
     </section>
   );
+}
+
+function RecordCell({
+  record,
+  field,
+  kind,
+}: {
+  record: Row;
+  field: string;
+  kind: string;
+}) {
+  if (field === "name")
+    return <Link to={"/" + kind + "/" + record.id}>{record.name}</Link>;
+  if (field === "display_date" && typeof record.display_date === "string")
+    return (
+      <Due row={{ display_date: record.display_date, late: !!record.late }} />
+    );
+  return display(field, record[field]) || "—";
 }

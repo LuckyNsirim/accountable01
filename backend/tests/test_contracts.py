@@ -1,10 +1,35 @@
 from datetime import date
 
 import pytest
+from fastapi.testclient import TestClient
 from sqlalchemy.exc import IntegrityError
 from test_deals import create
 
 from backend.database.schema import activities, contacts, deals, events, organizations
+
+
+def test_SPEC_100_105_omitted_fields_are_distinct_from_null(api: TestClient) -> None:
+    data = create(api)
+    deal = api.post("/api/deals", json=data).json()
+    activity = api.post(
+        "/api/activities",
+        json={"type": "note", "description": "Check in", "deal_id": deal["id"]},
+    ).json()
+    assert activity["occurred_at"]
+    for path, field in [
+        (f"organizations/{data['organization_id']}", "name"),
+        (f"contacts/{data['main_contact_id']}", "name"),
+        (f"deals/{deal['id']}", "probability"),
+        (f"activities/{activity['id']}", "occurred_at"),
+        (f"activities/{activity['id']}", "description"),
+    ]:
+        url = f"/api/{path}"
+        before = api.get(url).json()
+        assert api.patch(url, json={}).json() == before
+        invalid = api.patch(url, json={field: None})
+        assert invalid.status_code == 422
+        assert field in invalid.json()["error"]["fields"]
+        assert api.get(url).json() == before
 
 
 def test_SPEC_077_079_101_103_104_105(api):

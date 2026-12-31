@@ -1,14 +1,31 @@
+from typing import TypedDict
+
 from backend.database.schema import OPEN, STAGES
 
 from .lifecycle import DEFAULTS
 
 
-def expected(value, probability):
+class Card(TypedDict):
+    stage: str
+    value_cents: int
+    expected_cents: int
+
+
+class Column(TypedDict):
+    stage: str
+    default_probability: int
+    count: int
+    value_cents: int
+    expected_cents: int
+    cards: list[Card]
+
+
+def expected(value: int, probability: int) -> int:
     return (value * probability + 50) // 100
 
 
-def summarize(rows):
-    columns = []
+def summarize(rows: list[Card]) -> tuple[dict[str, int], list[Column]]:
+    columns: list[Column] = []
     for stage in STAGES:
         cards = [d for d in rows if d["stage"] == stage]
         columns.append(

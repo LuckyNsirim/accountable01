@@ -2,6 +2,12 @@
 
 The Windows working tree implements the five Folio screens in the [product specification](spec.md). **Release remains open.**
 
+## Repository checks on 2026-12-31
+
+The [harness change](changes/harness/plan.md) on top of `ef4328c` adds repository checks and coverage gates. The [tracking test](../backend/tests/test_plan.py) now validates all 140 IDs, their labels and the standalone spec's local links. New component tests caught and verified fixes for lost Back focus in tables and stale storage errors after a fast retry. The API tests distinguish omitted PATCH fields from explicit nulls.
+
+On Windows with Node 24.14.1, Python 3.12.12 and Chrome 158.0.8127.108, the quick run passed 40 pytest, 5 launcher and 36 Vitest tests. Coverage reached 94.74% for the backend, 97.62% of launcher lines and 93.27% of frontend lines. The browser suite passed 36 tests, including all five screens at 1366 × 768, 1600 × 1000, 1600 × 1149, 1320 × 800 and 1024 × 768. The production build passed. The user database checksum was unchanged. Cross-platform offline checks and human review remain open.
+
 ## Documentation reorganization on 2026-12-31
 
 The product specification now stands alone. The MVP [intent](changes/mvp/intent.md) and [plan](changes/mvp/plan.md) moved into the branch folder layout described in [AGENTS.md](../AGENTS.md). The [review policy](REVIEW.md) now calls out code missing from the specification.
@@ -117,7 +123,9 @@ npm ci
 ```
 
 - `npm run dev` starts FastAPI on 127.0.0.1 port 8000 and Vite on port 5173. Wait for Ready, then open [Dashboard](http://127.0.0.1:5173/). Press Ctrl+C to stop both. If a port is occupied, free it before retrying.
-- `npm test` runs pytest, all `scripts/**/*.test.mjs` launcher tests, Vitest and Playwright in installed Chrome. It continues after suite failures and exits nonzero if any suite fails. It starts its own servers with temporary databases and ports. The test runner defaults `UV_CACHE_DIR` to the repository's `.uv-cache/`. Screenshots go to `test-results/review/`.
+- `npm run check` runs Prettier, ESLint, Ruff, TypeScript, ty, Gitleaks and `npm test`. Git must be available. Gitleaks scans history, staged changes, tracked files and non-ignored new files. An untracked `.env` stays private. Any failure makes the final exit code nonzero.
+- `npm run check:quick` skips only Playwright. `npm run format` applies Prettier and Ruff formatting.
+- `npm test` runs pytest, all `scripts/**/*.test.mjs` launcher tests, Vitest and Playwright in installed Chrome. It requires at least 80% backend coverage including branches, 80% each for launcher lines, branches and functions, and 80% each for frontend statements, lines, branches and functions. It continues after suite failures and exits nonzero if any suite fails. It starts its own servers with temporary databases and ports. The test runner defaults `UV_CACHE_DIR` to the repository's `.uv-cache/`. Screenshots go to `test-results/review/`.
 - `npm run build` type-checks and bundles the frontend. `uv run ruff check backend` checks Python.
 - **Stop the app before running `npm run seed`. This permanently replaces all CRM records with fresh samples.** Back up the file first to keep edits.
 
@@ -142,7 +150,7 @@ A separate seeded sentinel file supplied through the parent environment had the 
 | 5 | 62 / 64 | 019, 138 |
 | 6 | 2 / 13 | 006, 119, 129, 007, 009, 016, 017, 135, 010, 127, 136 |
 
-The linked test files identify cases by SPEC number or workflow. [Tracking check](../backend/tests/test_plan.py) compares all 140 anchors and return links. Implemented rows need additional evidence. Blocked rows need an external platform or human review.
+The linked test files identify cases by SPEC number or workflow. The [tracking check](../backend/tests/test_plan.py) validates all 140 requirement anchors. Implemented rows need additional evidence. Blocked rows need an external platform or human review.
 
 ### Phase 1
 

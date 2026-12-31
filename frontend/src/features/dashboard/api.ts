@@ -1,3 +1,3 @@
-import { read } from "../../api/client";
+import { useRead } from "../../api/client";
 import type { Report } from "./types";
-export const useReport = () => read<Report>("dashboard");
+export const useReport = () => useRead<Report>("dashboard");

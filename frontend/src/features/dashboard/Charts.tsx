@@ -30,7 +30,9 @@ export function Bands({ stages }: { stages: Stage[] }) {
             <div className="track">
               <div
                 style={{
-                  width: (largest ? (100 * Number(s.value_cents)) / largest : 0) + "%",
+                  width:
+                    (largest ? (100 * Number(s.value_cents)) / largest : 0) +
+                    "%",
                   background: ["#06d6a0", "#ffc145", "#f78c6b", "#118ab2"][i],
                 }}
               />

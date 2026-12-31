@@ -36,7 +36,7 @@ export const deals: Resource = {
       });
     let cents: number | undefined;
     if (!id || value_cents !== undefined) {
-      if (!/^\d+(\.\d{1,2})?$/.test(value_cents || ""))
+      if (!/^\d+(\.\d{1,2})?$/.test(String(value_cents ?? "")))
         throw new Failure("Check the amount", {
           value_cents: "Use USD with up to two decimals.",
         });

@@ -3,7 +3,7 @@ import { useRef, useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import {
   changedFields,
-  read,
+  useRead,
   request,
   useSave,
   type Resource,
@@ -17,7 +17,7 @@ export type Editor = {
   resource: Resource;
   initial: Draft;
   remove?: boolean;
-  close: (saved?: Row) => void;
+  close: (saved?: Row | null) => void;
 };
 export function Panel({
   resource: r,
@@ -29,30 +29,17 @@ export function Panel({
   prepare,
   fieldValue,
 }: {
-  fieldValue?: (d: Draft, key: string) => string | number | undefined;
+  fieldValue?: FieldValue;
   fields: Field[] | ((d: Draft) => Field[]);
   children?: (d: Draft, set: (v: Draft) => void) => ReactNode;
   prepare?: (d: Draft) => Draft;
 } & Editor) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const original = useRef(initial);
+  const [original] = useState(initial);
   const [d, set] = useState(initial);
   const [discard, ask] = useState(false);
-  const path = r.kind + "/" + d.id;
-  const preview = read<Impact>(path + "/deletion-impact", !!remove);
-  const save = useSave(
-    (v: Draft) => {
-      if (!remove) return r.save(changedFields(original.current, v));
-      const counts = [v.activities, v.stage_events, v.unfinished_tasks].join(",");
-      const suffix = r.kind === "organizations" ? "" : "?confirmed_counts=" + counts;
-      return request<Row>(path + suffix, "DELETE");
-    },
-    remove ? path : undefined,
-  );
-  const impact = remove && (preview.isFetching || preview.isError)
-    ? undefined
-    : save.error?.impact || (remove ? preview.data : undefined);
-  const dirty = !remove && JSON.stringify(original.current) !== JSON.stringify(d);
+  const { preview, save, impact } = usePanelSave(r, original, remove);
+  const dirty = !remove && JSON.stringify(original) !== JSON.stringify(d);
   useEffect(() => {
     if (!dirty) return;
     const warn = (event: BeforeUnloadEvent) => event.preventDefault();
@@ -84,8 +71,7 @@ export function Panel({
       ?.querySelector<HTMLElement>("[aria-invalid=true], [role=alert]")
       ?.focus();
   }, [save.error]);
-  const label =
-    (remove ? "Delete" : initial.id ? "Edit" : "Add") + " " + r.label;
+  const label = panelTitle(r.label, original, remove);
   return createPortal(
     <dialog
       ref={dialog}
@@ -115,70 +101,15 @@ export function Panel({
               {d.name || d.description} {impact?.allowed && "will be deleted."}
             </p>
           ) : (
-            (typeof fields === "function" ? fields(d) : fields).map(
-              ([key, label, type, options]) => {
-                const error = save.error?.fields[key];
-                const attrs = {
-                  "aria-label": label,
-                  id: key,
-                  name: key,
-                  "aria-invalid": !!error,
-                  value: (fieldValue ? fieldValue(d, key) : d[key]) ?? "",
-                  disabled: save.isPending || type === "fixed",
-                  onChange: (
-                    e: React.ChangeEvent<
-                      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-                    >,
-                  ) => {
-                    let value: any = e.target.value;
-                    if (key.endsWith("_id"))
-                      value = value ? Number(value) : null;
-                    const next = { ...d, [key]: value };
-                    if (key === "organization_id" && r.kind === "deals")
-                      next.main_contact_id = null;
-                    set(next);
-                  },
-                };
-                return (
-                  <label key={key}>
-                    {label}
-                    {Array.isArray(options) ? (
-                      <select {...attrs}>
-                        {key.endsWith("_id") && (
-                          <option value="">Select</option>
-                        )}
-                        {options.map((o) =>
-                          typeof o === "string" ? (
-                            <option key={o} value={o}>
-                              {title(o)}
-                            </option>
-                          ) : (
-                            <option key={o.id} value={o.id}>
-                              {o.name}
-                            </option>
-                          ),
-                        )}
-                      </select>
-                    ) : type === "textarea" ? (
-                      <textarea {...attrs} />
-                    ) : type === "checkbox" ? (
-                      <input
-                        {...attrs}
-                        type="checkbox"
-                        checked={!!d[key]}
-                        onChange={(e) => set({ ...d, [key]: e.target.checked })}
-                      />
-                    ) : (
-                      <input
-                        {...attrs}
-                        type={type === "fixed" ? "text" : type}
-                      />
-                    )}
-                    {error && <small className="alert">{error}</small>}
-                  </label>
-                );
-              },
-            )
+            <FormFields
+              r={r}
+              fields={typeof fields === "function" ? fields(d) : fields}
+              fieldValue={fieldValue}
+              d={d}
+              set={set}
+              errors={save.error?.fields}
+              pending={save.isPending}
+            />
           )}
           {!remove && !save.isPending && children?.(d, set)}
           {impact && (
@@ -209,34 +140,166 @@ export function Panel({
             </p>
           )}
         </div>
-        {discard ? (
-          <footer>
-            Discard changes?
-            <button type="button" onClick={() => ask(false)}>
-              Keep editing
-            </button>
-            <button type="button" onClick={() => close()}>
-              Discard
-            </button>
-          </footer>
-        ) : (
-          <footer>
-            <button type="button" disabled={save.isPending} onClick={cancel}>
-              Cancel
-            </button>
-            {(!remove || impact?.allowed) && (
-              <button
-                className={remove ? "danger" : "primary"}
-                disabled={save.isPending || save.error?.unknown}
-                type="submit"
-              >
-                {save.isPending ? "Saving" : remove ? "Delete" : "Save"}
-              </button>
-            )}
-          </footer>
-        )}
+        <PanelActions
+          discard={discard}
+          keep={() => ask(false)}
+          cancel={cancel}
+          close={close}
+          remove={remove}
+          impact={impact}
+          save={save}
+        />
       </form>
     </dialog>,
     document.body,
+  );
+}
+
+function panelTitle(label: string, original: Draft, remove?: boolean) {
+  return (remove ? "Delete" : original.id ? "Edit" : "Add") + " " + label;
+}
+
+function usePanelSave(r: Resource, original: Draft, remove?: boolean) {
+  const path = r.kind + "/" + original.id;
+  const preview = useRead<Impact>(path + "/deletion-impact", !!remove);
+  const save = useSave(
+    (v: Draft) => {
+      if (!remove) return r.save(changedFields(original, v));
+      const counts = [v.activities, v.stage_events, v.unfinished_tasks].join(
+        ",",
+      );
+      const suffix =
+        r.kind === "organizations" ? "" : "?confirmed_counts=" + counts;
+      return request<null>(path + suffix, "DELETE");
+    },
+    remove ? path : undefined,
+  );
+  const impact =
+    remove && (preview.isFetching || preview.isError)
+      ? undefined
+      : save.error?.impact || (remove ? preview.data : undefined);
+
+  return { preview, save, impact };
+}
+
+type FieldValue = (d: Draft, key: string) => unknown;
+function FormFields({
+  r,
+  fields,
+  fieldValue,
+  d,
+  set,
+  errors,
+  pending,
+}: {
+  r: Resource;
+  fields: Field[];
+  fieldValue?: FieldValue;
+  d: Draft;
+  set: (d: Draft) => void;
+  errors?: Record<string, string>;
+  pending: boolean;
+}) {
+  return fields.map(([key, label, type, options]) => {
+    const error = errors?.[key];
+    const attrs = {
+      "aria-label": label,
+      id: key,
+      name: key,
+      "aria-invalid": !!error,
+      value: String((fieldValue ? fieldValue(d, key) : d[key]) ?? ""),
+      disabled: pending || type === "fixed",
+      onChange: (
+        e: React.ChangeEvent<
+          HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+        >,
+      ) => {
+        let value: string | number | null = e.target.value;
+        if (key.endsWith("_id")) value = value ? Number(value) : null;
+        const next = { ...d, [key]: value };
+        if (key === "organization_id" && r.kind === "deals")
+          next.main_contact_id = null;
+        set(next);
+      },
+    };
+    return (
+      <label key={key}>
+        {label}
+        {Array.isArray(options) ? (
+          <select {...attrs}>
+            {key.endsWith("_id") && <option value="">Select</option>}
+            {options.map((o) =>
+              typeof o === "string" ? (
+                <option key={o} value={o}>
+                  {title(o)}
+                </option>
+              ) : (
+                <option key={o.id} value={o.id}>
+                  {o.name}
+                </option>
+              ),
+            )}
+          </select>
+        ) : type === "textarea" ? (
+          <textarea {...attrs} />
+        ) : type === "checkbox" ? (
+          <input
+            {...attrs}
+            type="checkbox"
+            checked={!!d[key]}
+            onChange={(e) => set({ ...d, [key]: e.target.checked })}
+          />
+        ) : (
+          <input {...attrs} type={type === "fixed" ? "text" : type} />
+        )}
+        {error && <small className="alert">{error}</small>}
+      </label>
+    );
+  });
+}
+
+function PanelActions({
+  discard,
+  keep,
+  close,
+  cancel,
+  remove,
+  impact,
+  save,
+}: {
+  discard: boolean;
+  keep: () => void;
+  close: () => void;
+  cancel: () => void;
+  remove?: boolean;
+  impact?: Impact;
+  save: ReturnType<typeof usePanelSave>["save"];
+}) {
+  const pending = save.isPending;
+  return discard ? (
+    <footer>
+      Discard changes?
+      <button type="button" onClick={keep}>
+        Keep editing
+      </button>
+      <button type="button" onClick={() => close()}>
+        Discard
+      </button>
+    </footer>
+  ) : (
+    <footer>
+      <button type="button" disabled={pending} onClick={cancel}>
+        Cancel
+      </button>
+      {(!remove || impact?.allowed) && (
+        <button
+          className={remove ? "danger" : "primary"}
+          disabled={pending || save.error?.unknown}
+          type="submit"
+        >
+          {pending ? "Saving" : remove ? "Delete" : "Save"}
+        </button>
+      )}
+    </footer>
   );
 }

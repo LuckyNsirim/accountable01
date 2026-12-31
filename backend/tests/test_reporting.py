@@ -130,7 +130,9 @@ def test_SPEC_063_073_083_105_107_113(api):
         ).status_code
         == 409
     )
-    assert api.delete(f"/api/deals/{deal['id']}?confirmed_counts=0,0,0").status_code == 204
+    assert (
+        api.delete(f"/api/deals/{deal['id']}?confirmed_counts=0,0,0").status_code == 204
+    )
     assert api.delete(p).status_code == 409
     assert api.delete(url).status_code == 409
     assert api.get(url).status_code == 200

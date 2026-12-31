@@ -3,20 +3,20 @@ import { dollars } from "../../components/format";
 import { Panel, type Editor } from "../../components/FormPanel";
 import { ContactForm } from "../contacts/ContactForm";
 import { contacts } from "../contacts/api";
-import { read, type Row } from "../../api/client";
+import { useRead, type Row } from "../../api/client";
 export function DealForm(props: Editor) {
   const [adding, add] = useState(false);
-  const orgs = read<{ items: Row[] }>("organizations");
-  const people = read<{ items: Row[] }>("contacts");
+  const orgs = useRead<{ items: Row[] }>("organizations");
+  const people = useRead<{ items: Row[] }>("contacts");
   const row = props.initial;
-  const rules = read<{ probabilities: Record<string, number> }>("health");
+  const rules = useRead<{ probabilities: Record<string, number> }>("health");
   const initial = {
     stage: "new",
     probability: 5,
     ...row,
-    value_cents: row.id ? dollars(row.value_cents) : "",
+    value_cents: row.id ? dollars(Number(row.value_cents)) : "",
   };
-  const choices = (id: number) =>
+  const choices = (id?: number | null) =>
     people.data?.items.filter((v) => v.organization_id === id) || [];
   return (
     <Panel
@@ -24,7 +24,7 @@ export function DealForm(props: Editor) {
       initial={initial}
       fieldValue={(d, key) =>
         key === "probability" && d.stage !== initial.stage
-          ? rules.data?.probabilities[d.stage]
+          ? rules.data?.probabilities[d.stage ?? initial.stage]
           : d[key]
       }
       fields={(d) => [

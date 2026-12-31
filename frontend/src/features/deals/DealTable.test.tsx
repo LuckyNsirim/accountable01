@@ -49,3 +49,12 @@ test("SPEC-018 038 default chronological dates, numeric amounts, stable stage or
     vi.unstubAllGlobals();
   }
 });
+
+test.each(["2.001", "-10", "90071992547409.92"])(
+  "SPEC-072 reject invalid deal value %s before posting",
+  async (value_cents) => {
+    await expect(deals.save({ value_cents })).rejects.toMatchObject({
+      fields: { value_cents: expect.any(String) },
+    });
+  },
+);

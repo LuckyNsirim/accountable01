@@ -1,4 +1,5 @@
-import { read, useSave, type Row } from "../../api/client";
+import { useState } from "react";
+import { useRead, useSave, type Row } from "../../api/client";
 import { Panel, type Editor, type Field } from "../../components/FormPanel";
 import type { Actions } from "../../components/DataTable";
 import { activities, complete } from "./api";
@@ -6,11 +7,13 @@ import type { Entry } from "./types";
 import { title } from "../../components/format";
 export function ActivityForm(props: Editor) {
   const d = props.initial;
-  const t = new Date(d.occurred_at || Date.now());
-  const local = new Date(+t - t.getTimezoneOffset() * 60000)
-    .toISOString()
-    .slice(0, 16);
-  const initial = { type: "note", ...d, occurred_at: local };
+  const [initial] = useState(() => {
+    const t = new Date(d.occurred_at ?? Date.now());
+    const local = new Date(+t - t.getTimezoneOffset() * 60000)
+      .toISOString()
+      .slice(0, 16);
+    return { type: "note", ...d, occurred_at: local };
+  });
   return (
     <Panel
       {...props}
@@ -44,7 +47,7 @@ export function Timeline({
   row: Row;
   action: Actions;
 }) {
-  const q = read<{ items: Entry[] }>(kind + "/" + row.id + "/timeline");
+  const q = useRead<{ items: Entry[] }>(kind + "/" + row.id + "/timeline");
   const write = useSave(complete);
   const locked = write.isPending || q.isFetching || q.isError;
   return (
@@ -81,10 +84,7 @@ export function Timeline({
           {e.kind === "activity" && (
             <>
               {e.follow_up_date && (
-                <button
-                  disabled={locked}
-                  onClick={() => write.mutate(e)}
-                >
+                <button disabled={locked} onClick={() => write.mutate(e)}>
                   {e.done ? "Reopen" : "Mark done"}
                 </button>
               )}

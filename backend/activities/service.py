@@ -39,7 +39,8 @@ def save(c, id, data):
                 "Parent is unavailable.",
                 "contact_id" if contact is not None else "deal_id",
             )
-        data["occurred_at"] = data["occurred_at"] or now()
+        if "occurred_at" not in data:
+            data["occurred_at"] = now()
         old = {}
     else:
         old = detail(c, id)

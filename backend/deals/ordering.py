@@ -1,4 +1,4 @@
-from sqlalchemy import select
+from sqlalchemy import Connection, select
 
 from backend.database.schema import deals as t
 from backend.http import Problem
@@ -20,7 +20,12 @@ def lane(c, stage):
     )
 
 
-def rewrite(c, orders, moving=None, changes=None):
+def rewrite(
+    c: Connection,
+    orders: dict[str, list[int]],
+    moving: int | None = None,
+    changes: dict[str, object] | None = None,
+) -> None:
     ids = [i for order in orders.values() for i in order]
     if not ids:
         return
@@ -29,12 +34,6 @@ def rewrite(c, orders, moving=None, changes=None):
     )
     for stage, order in orders.items():
         for index, key in enumerate(order):
-            c.execute(
-                t.update()
-                .where(t.c.id == key)
-                .values(
-                    **dict(
-                        changes if key == moving else {}, stage=stage, position=index
-                    )
-                )
-            )
+            fields = changes if key == moving and changes else {}
+            values = {**fields, "stage": stage, "position": index}
+            c.execute(t.update().where(t.c.id == key).values(values))

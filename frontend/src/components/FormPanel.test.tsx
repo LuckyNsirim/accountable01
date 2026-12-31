@@ -9,7 +9,7 @@ import {
 import userEvent from "@testing-library/user-event";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router-dom";
-import { client, Failure } from "../api/client";
+import { client, Failure, type Row } from "../api/client";
 import { OrganizationForm } from "../features/organizations/OrganizationForm";
 import { organizations } from "../features/organizations/api";
 import { Panel } from "./FormPanel";
@@ -24,7 +24,11 @@ test("SPEC-063 reverting a date preserves the completed task", async () => {
   const initial = { id: 1, follow_up_date: "2026-12-29", done: true };
   render(
     <QueryClientProvider client={client}>
-      <ActivityForm initial={initial} resource={{ ...activities, save }} close={vi.fn()} />
+      <ActivityForm
+        initial={initial}
+        resource={{ ...activities, save }}
+        close={vi.fn()}
+      />
     </QueryClientProvider>,
   );
   const date = screen.getByLabelText("Follow-up date");
@@ -79,10 +83,10 @@ test("SPEC-039 095 field error retains draft, focus and dirty cancel", async () 
 });
 test("SPEC-095 duplicate submission while pending", async () => {
   const close = vi.fn();
-  let resolve!: (value: unknown) => void;
+  let resolve!: (value: Row) => void;
   const save = vi.fn(
     () =>
-      new Promise<any>((done) => {
+      new Promise<Row>((done) => {
         resolve = done;
       }),
   );
@@ -98,7 +102,9 @@ test("SPEC-095 duplicate submission while pending", async () => {
   const button = screen.getByText("Save");
   fireEvent.click(button);
   await screen.findByText("Saving");
-  expect(screen.getByLabelText("Name (required)").matches(":disabled")).toBe(true);
+  expect(screen.getByLabelText("Name (required)").matches(":disabled")).toBe(
+    true,
+  );
   fireEvent.click(button);
   expect(save).toHaveBeenCalledOnce();
   resolve({ id: 1, name: "Hi" });
@@ -137,14 +143,29 @@ test("SPEC-062 linked deletion displays counts and blocks submit", async () => {
 
 test("SPEC-062 cached approval cannot authorize deletion during or after a failed refresh", async () => {
   client.setQueryData(["organizations/1/deletion-impact"], {
-    allowed: true, blockers: [], activities: 0, stage_events: 0, unfinished_tasks: 0,
+    allowed: true,
+    blockers: [],
+    activities: 0,
+    stage_events: 0,
+    unfinished_tasks: 0,
   });
   let fail!: () => void;
-  vi.stubGlobal("fetch", () => new Promise((_, reject) => { fail = () => reject(Error()); }));
+  vi.stubGlobal(
+    "fetch",
+    () =>
+      new Promise((_, reject) => {
+        fail = () => reject(Error());
+      }),
+  );
   render(
     <QueryClientProvider client={client}>
-      <Panel resource={organizations} initial={{ id: 1, name: "Company" }}
-        fields={[]} remove close={() => {}} />
+      <Panel
+        resource={organizations}
+        initial={{ id: 1, name: "Company" }}
+        fields={[]}
+        remove
+        close={() => {}}
+      />
     </QueryClientProvider>,
   );
   const button = () => screen.queryByRole("button", { name: "Delete" });
@@ -158,15 +179,28 @@ test("SPEC-075 preserve exact cents when editing a large deal", () => {
   vi.stubGlobal("fetch", async () => Response.json({ items: [] }));
   render(
     <QueryClientProvider client={client}>
-      <DealForm resource={deals} initial={{ id: 1, value_cents: 9007199254740990 }}
-        close={() => {}} />
+      <DealForm
+        resource={deals}
+        initial={{ id: 1, value_cents: 9007199254740990 }}
+        close={() => {}}
+      />
     </QueryClientProvider>,
   );
-  expect((screen.getByLabelText(/Value/) as HTMLInputElement).value).toBe("90071992547409.90");
+  expect((screen.getByLabelText(/Value/) as HTMLInputElement).value).toBe(
+    "90071992547409.90",
+  );
   expect(usd(9007199254740990)).toBe("$90,071,992,547,409.90");
 });
 
 test("SPEC-057 clearing the actual date reports a field error", async () => {
-  await expect(deals.save({ id: 1, stage: "won", value_cents: "1", actual_close_date: "" }))
-    .rejects.toMatchObject({ fields: { actual_close_date: expect.any(String) } });
+  await expect(
+    deals.save({
+      id: 1,
+      stage: "won",
+      value_cents: "1",
+      actual_close_date: "",
+    }),
+  ).rejects.toMatchObject({
+    fields: { actual_close_date: expect.any(String) },
+  });
 });

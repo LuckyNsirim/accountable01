@@ -364,7 +364,10 @@ For a Proposal deal, the server returns the full saved deal with probability 70 
 | --- | --- |
 | <a id="spec-115"></a>`SPEC-115` `npm run dev` | Starts both services and prints the Ready URL. Open it to reach Dashboard. A missing database gets sample data. An existing empty database stays empty. Ctrl+C stops both services. |
 | <a id="spec-116"></a>`SPEC-116` `npm run seed` | **Permanently replaces all local CRM records with fresh samples.** Stop the app and back up any data you want to keep before running this command. |
-| <a id="spec-117"></a>`SPEC-117` `npm test` | Runs pytest, Node launcher tests, Vitest and Playwright with installed Chrome. It manages its own services and isolated databases, continues after suite failures and exits nonzero if any suite fails. |
+| <a id="spec-117"></a>`SPEC-117` `npm test` | Runs pytest, Node launcher tests, Vitest and Playwright with installed Chrome. The first three suites each enforce at least 80% coverage. The command manages its own services and isolated databases, continues after suite failures and exits nonzero if any suite fails. |
+| `npm run check` | Checks frontend formatting, ESLint rules and TypeScript, backend formatting, Ruff rules and ty, then runs Gitleaks and `npm test`. Functions must have cyclomatic complexity of 15 or less. Any failed check fails the command. |
+| `npm run check:quick` | Runs the same checks and coverage requirements, skipping only Playwright. |
+| `npm run format` | Applies Prettier to the frontend and Ruff formatting to the backend. |
 
 <a id="spec-118"></a>`SPEC-118` The sample set includes fictional companies in several industries, every contact status and deal stage, several cards per open stage, recent wins and losses, future and late closes, notes, calls, emails and completed, overdue, today and upcoming tasks. Dates are relative to initialization. Closed deals have histories and saved last open stages for reopening.
 

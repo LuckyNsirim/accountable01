@@ -1,7 +1,7 @@
-import { read, type Row } from "../../api/client";
+import { useRead, type Row } from "../../api/client";
 import { Panel, type Editor } from "../../components/FormPanel";
 export function ContactForm(props: Editor) {
-  const orgs = read<{ items: Row[] }>("organizations");
+  const orgs = useRead<{ items: Row[] }>("organizations");
   return (
     <Panel
       {...props}

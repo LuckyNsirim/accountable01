@@ -160,22 +160,7 @@ export function Pipeline({ add }: { add: () => void }) {
     e.preventDefault();
     if (e.key === "Escape") return drop();
     if (e.key === " ") return drop(intent);
-    const stage = next(
-      allowed(d),
-      intent.stage,
-      e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : 0,
-    );
-    const max =
-      board!.columns.find((c) => c.stage === stage)!.count -
-      Number(stage === d.stage);
-    const position = Math.min(
-      max,
-      Math.max(
-        0,
-        intent.position +
-          (e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0),
-      ),
-    );
+    const { stage, position } = keyboardDestination(board!, intent, e.key);
     mark({ card: d, stage, position });
     document
       .querySelector('[data-stage="' + stage + '"]')
@@ -271,4 +256,25 @@ export function Pipeline({ add }: { add: () => void }) {
       </DndContext>
     </>
   );
+}
+
+function keyboardDestination(board: Board, intent: Intent, key: string) {
+  const d = intent.card;
+  const stage = next(
+    allowed(d),
+    intent.stage,
+    key === "ArrowLeft" ? -1 : key === "ArrowRight" ? 1 : 0,
+  );
+  const max =
+    board.columns.find((c) => c.stage === stage)!.count -
+    Number(stage === d.stage);
+  const position = Math.min(
+    max,
+    Math.max(
+      0,
+      intent.position + (key === "ArrowDown" ? 1 : key === "ArrowUp" ? -1 : 0),
+    ),
+  );
+
+  return { stage, position };
 }

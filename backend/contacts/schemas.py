@@ -1,12 +1,11 @@
 from typing import Literal
 
-from pydantic import EmailStr, StrictInt
+from pydantic import MISSING, EmailStr, StrictInt
 
 from backend.http import Input
 
 
-class Edit(Input):
-    name: str = None
+class ContactFields(Input):
     status: Literal["lead", "qualified", "customer"] = "lead"
     organization_id: StrictInt | None = None
     job_title: str | None = None
@@ -14,5 +13,9 @@ class Edit(Input):
     phone: str | None = None
 
 
-class Create(Edit):
+class Edit(ContactFields):
+    name: str | MISSING = MISSING
+
+
+class Create(ContactFields):
     name: str
