@@ -2,6 +2,10 @@
 
 The Windows working tree implements the five Folio screens in the [product specification](spec.md). **Release remains open.**
 
+## Dark mode intent on 2026-12-31
+
+The [dark mode intent](changes/dark-mode/intent.md) records the sidebar switch, how each browser profile remembers the choice and which Folio colors to keep. The app still uses light mode only.
+
 ## Deploy workflow on 2026-12-31
 
 [AGENTS.md](../AGENTS.md) now directs contributors to [improve the harness](IMPROVE.md) after review fixes and before merging.
