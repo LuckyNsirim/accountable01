@@ -11,7 +11,7 @@ Each change has a folder at `docs/changes/<branch name>/`. Use the current Git b
 
 Keep `docs/spec.md` in sync with product changes. Update [docs/STATUS.md](docs/STATUS.md) when you finish a piece of work.
 
-See [docs/TECH_STACK.md](docs/TECH_STACK.md) for the stack and [docs/REVIEW.md](docs/REVIEW.md) for the review policy.
+Follow the coding standards in [docs/STANDARDS.md](docs/STANDARDS.md). See [docs/TECH_STACK.md](docs/TECH_STACK.md) for the stack and [docs/REVIEW.md](docs/REVIEW.md) for the review policy.
 
 This repo is part of a course by Ed Donner. If the student needs help, read `course/for_agents/`.
 
