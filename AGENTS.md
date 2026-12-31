@@ -19,9 +19,13 @@ This repo is part of a course by Ed Donner. If the student needs help, read `cou
 
 Run `npm run check` from the repository root before finishing changes. It checks
 formatting, lint and complexity (maximum 15), types and secrets, then runs
-`npm test`. The unit suites (pytest, Node launcher tests and Vitest) each enforce
+`npm test`. The unit suites (pytest, Node and Vitest) each enforce
 80% coverage. Playwright runs the end-to-end tests in installed Chrome.
 All checks run even after failures. Fix failures and rerun the full command.
 
 Use `npm run check:quick` during development to skip only Playwright.
 Use `npm run format` to apply Prettier and Ruff formatting.
+
+Lefthook formats staged files and checks lint, types and staged secrets before
+a commit. Codex's Stop hook returns quick-check failures once per turn. Fix
+them and rerun the checks. Leave `.env` untouched.

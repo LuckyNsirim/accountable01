@@ -52,28 +52,33 @@ function scanWorktree() {
 }
 
 const format = process.argv.includes("--format");
-check("Prettier", [
-  ...npm,
-  "run",
-  "prettier",
-  "--",
-  format ? "--write" : "--check",
-]);
-check("Ruff format", [
-  ...uv,
-  "ruff",
-  "format",
-  "backend",
-  ...(format ? [] : ["--check"]),
-]);
+const commit = process.argv.includes("--commit");
+if (!commit) {
+  check("Prettier", [
+    ...npm,
+    "run",
+    "prettier",
+    "--",
+    format ? "--write" : "--check",
+  ]);
+  check("Ruff format", [
+    ...uv,
+    "ruff",
+    "format",
+    "backend",
+    ...(format ? [] : ["--check"]),
+  ]);
+}
 if (!format) {
   check("ESLint", [...npm, "run", "lint"]);
   check("Ruff check", [...uv, "ruff", "check", "backend"]);
   check("TypeScript", [...npm, "run", "typecheck", "-w", "frontend"]);
   check("ty", [...uv, "ty", "check", "--error-on-warning", "backend"]);
   const secrets = [...npm, "run", "secrets", "--", "git"];
-  check("Gitleaks history", [...secrets, "--log-opts=--all"]);
+  if (!commit) check("Gitleaks history", [...secrets, "--log-opts=--all"]);
   check("Gitleaks index", [...secrets, "--staged"]);
+}
+if (!format && !commit) {
   try {
     scanWorktree();
   } catch (error) {

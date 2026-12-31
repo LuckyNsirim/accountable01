@@ -2,6 +2,12 @@
 
 The Windows working tree implements the five Folio screens in the [product specification](spec.md). **Release remains open.**
 
+## Git and Codex hooks on 2026-12-31
+
+The [harness change](changes/harness/plan.md) on top of `587218c` adds [Lefthook](../lefthook.yml) and two [Codex hooks](../.codex/hooks.json). In a disposable Windows checkout, a real commit formatted staged TypeScript and Python and preserved an unstaged line. A second commit failed ESLint, Ruff, TypeScript, ty and staged Gitleaks. Neither ran tests.
+
+Codex CLI 0.180.0 listed both project hooks for review. Direct Stop events ran the real quick check on clean and failing code. A failure returned diagnostics and the second stop passed. [Regression tests](../scripts/codex-hook.test.mjs) verify the single retry and the decisions for patch, shell and MCP inputs without touching a real `.env`.
+
 ## Repository checks on 2026-12-31
 
 The [harness change](changes/harness/plan.md) on top of `ef4328c` adds repository checks and coverage gates. The [tracking test](../backend/tests/test_plan.py) now validates all 140 IDs, their labels and the standalone spec's local links. New component tests caught and verified fixes for lost Back focus in tables and stale storage errors after a fast retry. The API tests distinguish omitted PATCH fields from explicit nulls.
@@ -122,10 +128,12 @@ uv sync --frozen
 npm ci
 ```
 
+In a local Git checkout, `npm ci` installs the pre-commit hook. To reinstall it manually, run `npm exec --offline -- lefthook install`. Use `/hooks` in Codex to review and trust both project hooks before relying on them. The guard also rejects literal `.env` reads in shell commands. It allows `.env.example` and cannot identify every path computed by a program.
+
 - `npm run dev` starts FastAPI on 127.0.0.1 port 8000 and Vite on port 5173. Wait for Ready, then open [Dashboard](http://127.0.0.1:5173/). Press Ctrl+C to stop both. If a port is occupied, free it before retrying.
 - `npm run check` runs Prettier, ESLint, Ruff, TypeScript, ty, Gitleaks and `npm test`. Git must be available. Gitleaks scans history, staged changes, tracked files and non-ignored new files. An untracked `.env` stays private. Any failure makes the final exit code nonzero.
 - `npm run check:quick` skips only Playwright. `npm run format` applies Prettier and Ruff formatting.
-- `npm test` runs pytest, all `scripts/**/*.test.mjs` launcher tests, Vitest and Playwright in installed Chrome. It requires at least 80% backend coverage including branches, 80% each for launcher lines, branches and functions, and 80% each for frontend statements, lines, branches and functions. It continues after suite failures and exits nonzero if any suite fails. It starts its own servers with temporary databases and ports. The test runner defaults `UV_CACHE_DIR` to the repository's `.uv-cache/`. Screenshots go to `test-results/review/`.
+- `npm test` runs pytest, all `scripts/**/*.test.mjs` launcher and hook tests, Vitest and Playwright in installed Chrome. It requires at least 80% backend coverage including branches, 80% each for Node lines, branches and functions, and 80% each for frontend statements, lines, branches and functions. It continues after suite failures and exits nonzero if any suite fails. It starts its own servers with temporary databases and ports. The test runner defaults `UV_CACHE_DIR` to the repository's `.uv-cache/`. Screenshots go to `test-results/review/`.
 - `npm run build` type-checks and bundles the frontend. `uv run ruff check backend` checks Python.
 - **Stop the app before running `npm run seed`. This permanently replaces all CRM records with fresh samples.** Back up the file first to keep edits.
 

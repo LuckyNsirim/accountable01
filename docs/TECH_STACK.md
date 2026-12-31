@@ -17,6 +17,7 @@ Commands are npm scripts in a `package.json` at the repo root, with `frontend/` 
 - `npm test` runs all the tests and fails if any test fails
 - `npm run check` runs formatting, lint, complexity, type, secret and test checks. `npm run check:quick` skips only Playwright
 - `npm run format` applies Prettier and Ruff formatting
+- `npm run check:commit` runs lint, types and staged Gitleaks after Lefthook formats staged files
 - `npm run seed` resets the database to the sample data
 
 `docs/STATUS.md` says how to run the app. `README.md` is the course's own guide, so leave it as it is.
