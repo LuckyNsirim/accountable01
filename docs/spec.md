@@ -29,9 +29,9 @@ This specification defines current product behavior. The `SPEC` identifiers give
 
 ### Scope and presentation
 
-<a id="spec-007"></a>`SPEC-007` Accountable uses the light Folio design for laptops and desktops. The [brand guidelines](../.codex/skills/brand/SKILL.md), [Dashboard](mockups/folio-dashboard.html), [Pipeline](mockups/folio-pipeline.html) and [shared mockup styles](mockups/assets/screens.css) illustrate its visual language. The screens below describe the live interactions and data.
+<a id="spec-007"></a>`SPEC-007` Accountable uses the Folio design in [light and dark modes](#light-and-dark-modes) on laptops and desktops. Light mode is the default. The [brand guidelines](../.codex/skills/brand/SKILL.md) cover both modes. The [Dashboard](mockups/folio-dashboard.html) and [Pipeline](mockups/folio-pipeline.html) mockups and their [shared styles](mockups/assets/screens.css) illustrate light mode.
 
-<a id="spec-008"></a>`SPEC-008` The product runs locally without sign-in, accounts, shared access, user attribution or remote hosting. Sales use US dollars and reporting is confined to Dashboard. There are no configurable stages, tags, custom fields, imports, exports, ERP or AI features. Calls and emails are logged manually. There are no email, phone or calendar integrations, dark mode or phone layouts.
+<a id="spec-008"></a>`SPEC-008` The product runs locally without sign-in, accounts, shared access, user attribution or remote hosting. Sales use US dollars and reporting is confined to Dashboard. There are no configurable stages, tags, custom fields, imports, exports, ERP or AI features. Calls and emails are logged manually. The app has no phone layout and no email, phone or calendar integrations.
 
 ### Daily workflow
 
@@ -47,40 +47,58 @@ This specification defines current product behavior. The `SPEC` identifiers give
 
 ## 2. Folio design system
 
+### Light and dark modes
+
+Every page in all five sections, including record pages, has a switch labeled **Dark mode** in the left rail, directly above the local save indicator. Turning it on or off changes the colors immediately without leaving the page or reloading it.
+
+Accountable remembers the choice in the current browser profile across navigation, reloads and restarts. Direct links open in the saved mode, even offline. With no saved choice, the switch is off and the app opens in light mode. The device's appearance setting has no effect.
+
+Both modes use the same layout, typography and spacing. Apart from the switch, light mode preserves the original Folio appearance. Charts, tooltips, tables, forms, dialogs and messages all follow the selected mode. This includes loading and empty states, validation errors and save results.
+
 ### Desktop layout
 
-[Folio Dashboard screenshot](mockups/folio-dashboard.png) · [Folio Pipeline screenshot](mockups/folio-pipeline.png)
+Light mode · [Folio Dashboard screenshot](mockups/folio-dashboard.png) · [Folio Pipeline screenshot](mockups/folio-pipeline.png)
 
 | Element | Specification at desktop width |
 | --- | --- |
-| <a id="spec-011"></a>`SPEC-011` Shell | Fixed 180 px white left rail. Main area on Mist `#F0F4F5` with 24 px outer padding. Keep the route title, date and primary action on one row with 18 px below. |
-| Rail | Use the three-color Accountable mark and wordmark. Left-align 14 px labels and outline icons. Active section has Midnight fill, light text and a rounded rectangle. Include the local save indicator at the bottom. |
-| Panels | White, 11 px corner radius, 19 px vertical and 22 px horizontal padding, 14 px gaps. Avoid outlines, edge stripes, gradients and a rule across the page top. Use spacing to group content. |
+| <a id="spec-011"></a>`SPEC-011` Shell | Fixed 180 px left rail. Main area with 24 px outer padding. Keep the route title, date and primary action on one row with 18 px below. |
+| Rail | Use the three-color Accountable mark and wordmark. Left-align 14 px labels and outline icons. Highlight the active section with a rounded rectangle. Keep the Dark mode switch and local save indicator at the bottom. |
+| Panels | Use an 11 px corner radius, 19 px vertical and 22 px horizontal padding, 14 px gaps. Avoid outlines, edge stripes, gradients and a rule across the page top. Use spacing to group content. |
 | <a id="spec-012"></a>`SPEC-012` Type | Instrument Sans for titles (30 px bold), panel headings (21 px bold), body (15 px), controls (14 px) and secondary copy (13 px). JetBrains Mono for numeric details such as dates and amounts. Both fonts and Lucide outline icons load locally. |
 | <a id="spec-013"></a>`SPEC-013` Summary | Three adjacent tiles in the same order on Dashboard and Pipeline. Use relative widths 1.15, 1.15 and 0.85. Set 14 px labels above 32 px semibold figures, with a large line icon aligned right. Use a briefcase, target and stack respectively. |
 | <a id="spec-014"></a>`SPEC-014` Dashboard grid | Two aligned columns, 1.35 to 1, right column at least 390 px. Pair the sales chart with stage value, then follow-ups with recent activity. Keep section headings visible while scrolling long feeds. |
-| <a id="spec-015"></a>`SPEC-015` Pipeline grid | Six equal lanes, minimum 182 px each, 10 px gutters. Sticky 10 px radius headers with 11 by 13 px padding. White cards use 9 px radius, 12 by 13 px padding and 7 px vertical gaps. |
+| <a id="spec-015"></a>`SPEC-015` Pipeline grid | Six equal lanes, minimum 182 px each, 10 px gutters. Sticky 10 px radius headers with 11 by 13 px padding. Cards use 9 px radius, 12 by 13 px padding and 7 px vertical gaps. |
 | <a id="spec-016"></a>`SPEC-016` Smaller laptops | At 1320 px and below, main padding shrinks to 20 px, summary figures to 27 px and icons to 30 px. The Dashboard columns have minimum widths of 490 and 352 px. At 1076 px and below, panels and tiles stack. Wide tables and the board scroll inside their own areas. The rail stays labeled. |
 
 ### Color, content and controls
 
-| <a id="spec-017"></a>`SPEC-017` Role | Folio treatment |
+| <a id="spec-017"></a>`SPEC-017` Surface or role | Light mode | Dark mode |
+| --- | --- | --- |
+| Page | Mist `#F0F4F5` | `#04232E` |
+| Rail, panels, cards and dialogs | White `#FFFFFF` | Black `#000000` |
+| Body text | Midnight `#073B4C` | Sea Mist `#CDD8DB` |
+| Active section | Midnight fill and light text | A distinct fill against the black rail with a legible label and icon |
+| Pipeline headers | 31% stage color mixed with white, Midnight labels and white count badges | Tint the dark surface with the stage color. Use Sea Mist labels and dark count badges. |
+| Late and Delete | Late uses dark Raspberry `#BC254A`. Delete uses `#AB2044` on `#FFEDF2`. | Use lighter Raspberry text on dark surfaces. |
+
+| Role in both modes | Folio color |
 | --- | --- |
 | Open value, New, primary action | Sea Green `#06D6A0` |
 | Expected revenue, Qualified, secondary emphasis | Marigold `#FFC145` |
 | Open deals, Proposal, tertiary emphasis | Coral `#F78C6B` |
 | Negotiation and information | Cerulean `#118AB2` |
-| Late and destructive actions | Late uses a warning icon and label in dark Raspberry `#BC254A`. Delete uses `#AB2044` text on `#FFEDF2`. |
-| Won and Lost | Sea Green check and Won label, neutral Sea Mist `#CDD8DB` and Lost label |
-| Text | Midnight `#073B4C` on light surfaces and the first three fills. Sea Mist on dark surfaces. Use white on solid information and alert fills. Darken colored small text on white for readability. |
+| Alerts and destructive actions | Raspberry `#EF476F` adjusted for contrast. Pair the Late label with a warning icon. |
+| Won and Lost | Sea Green check and Won label, neutral Sea Mist and Lost label |
 
-Use saturated fills for summary tiles. Mix each lane color at 31% with white for the header, keeping Midnight labels and white count badges. Use short business labels, sentence case and no exclamation marks. Display USD as **$12,500** or **$12,500.50** when cents matter. Use **USD** in chart legends and currency input labels. Right-align numeric table cells. Abbreviate money only on axes. Show the year on cross-year dates and expose the full date to assistive technology.
+Keep the saturated summary tiles and stage colors in both modes wherever contrast allows. Use Midnight text on Sea Green, Marigold and Coral fills. Use white text on solid information and alert fills, darkening the fill where needed for legibility.
+
+Use short business labels, sentence case and no exclamation marks. Display USD as **$12,500** or **$12,500.50** when cents matter. Use **USD** in chart legends and currency input labels. Right-align numeric table cells. Abbreviate money only on axes. Show the year on cross-year dates and expose the full date to assistive technology.
 
 ### Interaction and accessibility
 
-- <a id="spec-018"></a>`SPEC-018` Use semantic navigation, real links for records, labeled inputs and buttons. Indicate the active route and sorted column programmatically. Provide a visible focus ring and an accessible name for each icon-only action.
+- <a id="spec-018"></a>`SPEC-018` Use semantic navigation, real links for records, labeled inputs and buttons. Indicate the active route and sorted column programmatically. The Dark mode switch shows its on or off state and exposes its label and state to assistive technology. Provide a visible focus ring in both modes and an accessible name for each icon-only action.
 - <a id="spec-019"></a>`SPEC-019` Keep all actions available by keyboard. Tab follows visual order. Focus a panel heading or first field on open, keep modal focus inside and restore focus to the trigger on close. Escape cancels a drag or requests dismissal of the top panel.
-- <a id="spec-020"></a>`SPEC-020` Show errors in text beside the affected field, focus the first error and announce save results and moves. Pair status colors with words or symbols. Check contrast at actual text sizes and use darker variants where needed.
+- <a id="spec-020"></a>`SPEC-020` Show errors in text beside the affected field, focus the first error and announce save results and moves. Pair status colors with words or symbols. Check contrast at actual text sizes in both modes. For colored text, especially Sea Green and Marigold, use darker variants on light surfaces and lighter variants on dark surfaces as needed.
 - <a id="spec-021"></a>`SPEC-021` Each month has keyboard and pointer details. Expand **Sales data** to read the exact values in a table. The charts render without animation.
 
 ## 3. Screens and workflows
@@ -104,7 +122,7 @@ Use saturated fills for summary tiles. Mix each lane color at 31% with white for
 | Position | Content and behavior |
 | --- | --- |
 | <a id="spec-025"></a>`SPEC-025` Top row | Open value and expected revenue, with an open deal count. Link to Pipeline. |
-| <a id="spec-026"></a>`SPEC-026` Middle left, wide | A dark green line with point markers and amount labels above an aligned Coral bar chart with deal counts inside the bars. Label the series Revenue won (USD) and Deals won. Use the same six calendar months ending this month, oldest first. Include zero months. Show exact month, amount and count on hover or focus. |
+| <a id="spec-026"></a>`SPEC-026` Middle left, wide | A green line with point markers and amount labels above an aligned Coral bar chart with deal counts inside the bars. Use dark green in light mode and a lighter green against black in dark mode. Label the series Revenue won (USD) and Deals won. Use the same six calendar months ending this month, oldest first. Include zero months. Show exact month, amount and count on hover or focus. |
 | <a id="spec-027"></a>`SPEC-027` Middle right | Four horizontal funnel bands in open stage order. Scale each width to the largest current stage value. Show stage, count and USD value even when zero. |
 | <a id="spec-028"></a>`SPEC-028` Lower left | Follow-ups grouped into Overdue, Today and Upcoming, earliest due first. Include every unfinished dated activity, its owner link, description, date and Mark done action. |
 | <a id="spec-029"></a>`SPEC-029` Lower right | Ten most recent activities and stage changes across all records, newest first. Show time, description and a link to the contact or deal. |
@@ -273,12 +291,16 @@ Organizations and Contacts default to name ascending. Deals defaults to close da
 
 | <a id="spec-087"></a>`SPEC-087` Boundary | Ownership |
 | --- | --- |
-| React shell | Routes, rail, focus restoration, URL filters, local date refresh, shared typography and components. |
+| React shell | Routes, rail, display mode, focus restoration, URL filters, local date refresh, shared typography and components. |
 | Feature views | Summary tiles, sales chart, stage bands, task list, activity feed, record tables, editor panels, timeline and sortable board. Reuse the same Deal editor and summary components across routes. |
 | Client data layer | Typed requests, pending states, cached reads, optimistic board preview and refresh after writes. Use server IDs as stable keys. Keep drafts and drag state local. |
 | FastAPI routes | Parse JSON, validate types, translate service errors, return read models and expose a consistent schema. |
 | Domain services | Enforce lifecycle, relationships, dates, deletion impact and calculations. Apply edits against the stored source state. |
 | Storage | Provide SQLAlchemy Core tables, connections, transaction support and sample initialization. Feature services and queries perform ordered reads. Keep database access out of views and route handlers. |
+
+The shell reads and saves the display preference in the current browser profile. Changing modes leaves CRM records and the local save indicator untouched.
+
+Keep all color values for both modes in one set of shared tokens. Components and charts use those tokens for text, surfaces, fills, strokes and interaction states. Define mode differences only in the tokens.
 
 ### Atomic deal update
 
@@ -416,11 +438,13 @@ Move Warehouse fit-out ($36,000) from Proposal to the gap between West coast lau
 | Linked records | All three lists support creation, search, sorting, editing and confirmed deletion. Status filters and record links work. Invalid relationships and destructive cascades to linked records are blocked. |
 | Daily sales workflow | Dashboard leads directly to Pipeline. Board and editor enforce the same stages. Accepted moves persist at the chosen position and update the forecast and history exactly once. Rejected moves leave the records unchanged. |
 | Activities and reporting | Timelines, tasks, monthly wins, stage values and totals agree with current records after edits, closure, reopening and deletion. |
-| Appearance and accessibility | A person checks all five screens and their actions in Chrome at 1366 × 768 and 1600 × 1000, including keyboard use, focus, contrast, scrolling, long content, empty states and errors. The console stays free of errors. |
+| Appearance and accessibility | A person checks all five sections and their actions in both modes in Chrome at 1366 × 768 and 1600 × 1000, including keyboard use, focus, contrast, scrolling, long content, empty states and errors. The console stays free of errors. |
 
 ### End-to-end checklist
 
 <a id="spec-128"></a>`SPEC-128` Run `npm test` against isolated data. Use pytest for backend rules and persistence, Node tests for startup and shutdown, Vitest for UI behavior and Playwright in installed Google Chrome for browser workflows. The release checks also require a person to use the app.
+
+In the Playwright test for **Dark mode**, start with a fresh browser profile and a dark device setting. Confirm that Dashboard opens in light mode with the switch off. Turn it on by keyboard, check the page colors, open Pipeline and reload. Verify that the dark appearance and switch state persist. Switch back to light mode and verify both again after a reload.
 
 1. <a id="spec-129"></a>`SPEC-129` Verify startup on Windows, macOS and Linux. Confirm Dashboard loads first, every screen has sample data and an offline restart preserves edits. Verify reset restores samples.
 2. <a id="spec-130"></a>`SPEC-130` On each list add, search, sort, open, edit, cancel deletion and delete. Create a lead without a company, verify its “independant” link and reassign it. Verify deals reject a main contact from another organization. Check status filters, relationship links, blocked deletions, confirmed cleanup and persistence after restart.
@@ -428,6 +452,8 @@ Move Warehouse fit-out ($36,000) from Proposal to the gap between West coast lau
 4. <a id="spec-132"></a>`SPEC-132` Exercise both creation paths and every transition in the matrix through board and editor. Reject skips, backward moves and incorrect reopenings, including direct API requests. Verify only open deals accept probability overrides. Check rollback on failed saves. Reorder at top, middle and bottom and drop into an empty column. Verify reordering preserves overrides and adds no history.
 5. <a id="spec-133"></a>`SPEC-133` Check late, today and future dates on cards and rows. Log, edit and delete all activity types on both parent types. Complete and reopen tasks. Verify dashboard groups, newest-first history and local date boundaries.
 6. <a id="spec-134"></a>`SPEC-134` Reconcile charts and forecasts against known data, including rounding, empty months, closing, reopening and deletion. Edit a win’s actual close date into the previous month. Verify its count and revenue move together. Reopen it and verify both disappear, the expected date returns and both stage events remain. Repeat with a loss and verify won totals stay unchanged.
-7. <a id="spec-135"></a>`SPEC-135` Before release, have a person repeat the workflows in a real browser, inspect every section and action against the brand at laptop and desktop widths, check keyboard access and confirm a clean browser console. Record findings and resolve defects before sign-off.
+7. <a id="spec-135"></a>`SPEC-135` Before release, have a person repeat the workflows in a real browser, inspect every section and action against the brand in both modes at laptop and desktop widths, check keyboard access and confirm a clean browser console. Reopen the same browser profile and check that it remembers the mode. Record findings and resolve defects before sign-off.
+
+Save four screenshots showing Dashboard and Pipeline in each mode with the same data and viewport. Compare the light views with the original Folio design. Only the switch should differ. In dark mode, inspect chart labels, stage colors, badges and drag indicators against their backgrounds.
 
 <a id="spec-136"></a>`SPEC-136` Record the tested revision, operating systems, browser, viewports, suite results, manual findings and unresolved issues in [STATUS.md](STATUS.md). Release requires passing automated checks, offline evidence on all three platforms for that revision and a completed human walkthrough.
