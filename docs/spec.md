@@ -390,6 +390,8 @@ After [hook review](STATUS.md#run-locally), Codex runs `npm run check:quick` whe
 
 ## 9. Verification and release
 
+On each branch push, the [GitHub Actions workflow](../.github/workflows/ci.yml) scans Git history and the checkout with Gitleaks. A leak stops the job before dependency setup. The job then runs `npm run check` with the runner's installed Chrome. If the check fails, the job uploads the Playwright HTML report when available.
+
 ### Reference scenario from Folio
 
 <a id="spec-126"></a>`SPEC-126` Use the 15 open cards in the [Folio board](mockups/folio-pipeline.png) as a deterministic test fixture. With the example clock set to December 29, 2026, Annual renewal and Retail pilot are late. The closed cards do not affect these figures.

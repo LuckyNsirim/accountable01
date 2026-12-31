@@ -2,6 +2,14 @@
 
 The Windows working tree implements the five Folio screens in the [product specification](spec.md). **Release remains open.**
 
+## Branch CI on 2026-12-31
+
+The [workflow](../.github/workflows/ci.yml) on top of `ad60c20` passed actionlint. The Linux Gitleaks download matched its published checksum. In a disposable checkout, the scans passed on clean files and rejected a synthetic token both in a file and later in history alone. A forced Chrome failure produced `playwright-report/index.html`. The hosted job and artifact upload await a branch push.
+
+A delayed dashboard import reproduced a frontend test timeout. The [test](../frontend/src/app/App.test.tsx) now preloads the module and passes with the same delay, assertions and timeouts.
+
+With `CI=true`, `npm run check` passed all 120 tests (40 pytest, 8 Node, 36 Vitest, 36 Playwright) on Windows with Node 26.15.1, Python 3.12.12 and Chrome 158.0.8127.108. The HTML report survived cleanup and the local database checksum was unchanged.
+
 ## Git and Codex hooks on 2026-12-31
 
 The [harness change](changes/harness/plan.md) on top of `587218c` adds [Lefthook](../lefthook.yml) and two [Codex hooks](../.codex/hooks.json). In a disposable Windows checkout, a real commit formatted staged TypeScript and Python and preserved an unstaged line. A second commit failed ESLint, Ruff, TypeScript, ty and staged Gitleaks. Neither ran tests.

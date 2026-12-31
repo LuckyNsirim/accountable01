@@ -374,6 +374,8 @@ test("SPEC-024 026 028 029 dashboard reconciles sales and tasks and links to the
       },
     ],
   };
+  // Load the lazy chart bundle before the first UI assertion starts its timer.
+  await import("../features/dashboard");
   const { writes } = mount("/", {
     dashboard,
     pipeline: { summary, columns: [], today: health.today },
