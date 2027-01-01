@@ -185,6 +185,20 @@ dd {
   margin: 5px 0;
   white-space: pre-wrap;
 }
+@media (max-height: 450px) {
+  .folio aside {
+    padding-block: 8px;
+  }
+  .folio nav {
+    margin-top: 8px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  .folio nav a {
+    padding-block: 8px;
+    outline-offset: -3px;
+  }
+}
 @media (max-width: 1320px) {
   body.folio {
     --pad: 20px;

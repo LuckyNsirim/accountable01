@@ -64,7 +64,7 @@ Light mode · [Folio Dashboard screenshot](mockups/folio-dashboard.png) · [Foli
 | Element | Specification at desktop width |
 | --- | --- |
 | <a id="spec-011"></a>`SPEC-011` Shell | Fixed 180 px left rail. Main area with 24 px outer padding. Keep the route title, date and primary action on one row with 18 px below. |
-| Rail | Use the three-color Accountable mark and wordmark. Left-align 14 px labels and outline icons. Highlight the active section with a rounded rectangle. Keep the Dark mode switch and local save indicator at the bottom. |
+| Rail | Use the three-color Accountable mark and wordmark. Left-align 14 px labels and outline icons. Highlight the active section with a rounded rectangle. Keep the Dark mode switch and local save indicator visible at the bottom. In short windows, reduce vertical spacing and let the navigation links scroll independently if needed. |
 | Panels | Use an 11 px corner radius, 19 px vertical and 22 px horizontal padding, 14 px gaps. Avoid outlines, edge stripes, gradients and a rule across the page top. Use spacing to group content. |
 | <a id="spec-012"></a>`SPEC-012` Type | Instrument Sans for titles (30 px bold), panel headings (21 px bold), body (15 px), controls (14 px) and secondary copy (13 px). JetBrains Mono for numeric details such as dates and amounts. Both fonts and Lucide outline icons load locally. |
 | <a id="spec-013"></a>`SPEC-013` Summary | Three adjacent tiles in the same order on Dashboard and Pipeline. Use relative widths 1.15, 1.15 and 0.85. Set 14 px labels above 32 px semibold figures, with a large line icon aligned right. Use a briefcase, target and stack respectively. |

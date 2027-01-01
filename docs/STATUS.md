@@ -2,6 +2,16 @@
 
 The Windows working tree implements the five Folio screens in the [product specification](spec.md). **Release remains open.**
 
+## Save status in short windows on 2026-12-31
+
+At `c7f9039`, the 40 px Dark mode switch pushed the save indicator below the viewport in both modes. In Chrome at 1366 × 384, the status text moved from 348.5–364.5 px on `main` to 388.5–404.5 px. Scrolling the page could not reveal it because the rail is fixed. This hid the feedback required by [SPEC-093](spec.md#spec-093) and [SPEC-095](spec.md#spec-095).
+
+The [rail styles](../frontend/src/styles/app.css) now reduce vertical spacing in windows up to 450 px high. At 1366 × 384, all five links fit and the status text sits at 342.5–358.5 px in both modes. At 1366 × 320, only the links scroll. The switch and status stay visible while tabbing through the links.
+
+Both [Chrome regression tests](../e2e/dark-mode.spec.ts) failed before the fix and passed afterward. A separate check with delayed reads and writes confirmed that Loading, Saving and Saved locally stayed visible, including while switching modes during a save. The rail kept its original spacing at 1366 × 768. All four fresh Dashboard and Pipeline captures at 1600 × 1000 matched the images below byte for byte.
+
+On Windows with Chrome 158.0.8127.108, `npm run check` passed all 131 tests (40 pytest, 8 Node, 43 Vitest and 40 Playwright) in the working tree based on `c7f9039`.
+
 ## Dark mode on 2026-12-31
 
 The working tree on `dark-mode` at `1a9a58b` adds the [Dark mode switch](spec.md#light-and-dark-modes) and [shared Folio colors](../frontend/src/styles/tokens.css). Light remains the default. The [preference tests](../frontend/src/app/displayMode.test.ts), [shell test](../frontend/src/app/App.test.tsx) and [Chrome workflows](../e2e/dark-mode.spec.ts) cover storage failures, keyboard use, navigation, reloads and rendered colors. The chart now shows zero counts and keeps digits legible on short bars.

@@ -42,6 +42,11 @@ Follow the [intent](intent.md) and the [Folio specification](../../spec.md#light
 - [x] Extend the screenshot run at 1600 × 1000. Keep the existing light checks at every width. Restore light mode after each dark capture.
 - [ ] Run the full checks and complete the comparisons and walkthrough under Proof. Record results and any outstanding review in `docs/STATUS.md`.
 
+**Review follow-up — Short windows**
+
+- [x] Reproduce the hidden save indicator at 1366 × 384 in Chrome. Keep all five links, the switch and the status visible at that size in both modes.
+- [x] Reduce rail spacing in short windows. At 1366 × 320, verify that keyboard users can reach every link while the switch and status stay visible. Check the existing laptop and desktop layouts again.
+
 ## Risks
 
 | Risk | How to address it |

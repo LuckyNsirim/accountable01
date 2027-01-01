@@ -15,6 +15,54 @@ function switchOnRail(page: Page) {
   return page.getByRole("switch", { name: "Dark mode" });
 }
 
+async function checkFullRail(page: Page, message: string) {
+  const rail = page.getByRole("complementary");
+  const status = rail.getByRole("status");
+  await expect(status).toHaveText(message);
+  await page.evaluate(() => document.fonts.ready);
+  const links = rail.getByRole("link");
+  await expect(links).toHaveCount(5);
+  for (const link of await links.all())
+    await expect(link).toBeInViewport({ ratio: 1 });
+  await expect(switchOnRail(page)).toBeInViewport({ ratio: 1 });
+  await expect(status).toBeInViewport({ ratio: 1 });
+}
+
+test("SPEC-011 093 095 the full rail fits a short window in both modes", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1366, height: 384 });
+  await page.route("**/api/dashboard", (route) => route.abort(), { times: 1 });
+  await page.goto("/");
+  await checkFullRail(page, "Read failed");
+
+  await switchOnRail(page).click();
+  await expect(switchOnRail(page)).toBeChecked();
+  await page.getByRole("button", { name: "Retry" }).click();
+  await checkFullRail(page, "Saved locally");
+});
+
+test("SPEC-011 019 tabbing through a shorter rail keeps the status in view", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1366, height: 320 });
+  await page.goto("/contacts");
+  const rail = page.getByRole("complementary");
+  const status = rail.getByRole("status");
+  await expect(status).toHaveText("Saved locally");
+  const links = rail.getByRole("link");
+  await expect(links).toHaveCount(5);
+  for (const link of await links.all()) {
+    await page.keyboard.press("Tab");
+    await expect(link).toBeFocused();
+    await expect(link).toBeInViewport({ ratio: 1 });
+    await expect(switchOnRail(page)).toBeInViewport({ ratio: 1 });
+    await expect(status).toBeInViewport({ ratio: 1 });
+  }
+  await page.keyboard.press("Tab");
+  await expect(switchOnRail(page)).toBeFocused();
+});
+
 async function checkMode(page: Page, panel: Locator, mode: "light" | "dark") {
   const colors = mode === "dark" ? dark : light;
   await expect(switchOnRail(page)).toBeChecked({ checked: mode === "dark" });
