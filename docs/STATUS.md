@@ -2,6 +2,16 @@
 
 The Windows working tree implements the five Folio screens in the [product specification](spec.md). **Release remains open.**
 
+## Pipeline keyboard moves in CI on 2026-12-31
+
+In [CI run 53065670454](https://github.com/LuckyNsirim/accountable01/actions/runs/53065670454) on `98bacbe`, the [deal lifecycle test](../e2e/lifecycle.spec.ts) timed out waiting for “Seasonal order” in Lost. The Playwright report showed the last completed move was to Qualified.
+
+Delaying the save notification in Chrome reproduced the failure. The card appeared in Qualified while the rail still showed “Saved locally” from the previous move. The database already held the new stage, but the board was still refreshing. It ignored all four keys for the next move while locked, as required by [SPEC-053](spec.md#spec-053).
+
+The test now focuses the card once. After the card appears in its new column, the test waits for the board to unlock and [keyboard focus to return](spec.md#spec-049). It still checks the rail and verifies the saved stage through the API.
+
+The lifecycle test passed three times with delayed notifications and board refreshes, then five consecutive times at normal speed with retries disabled. On Windows with Node 24.14.1 and Chrome 158.0.8127.108, `npm run check` with `CI=true` passed all 131 tests in the working tree based on `98bacbe`. The local CRM database checksum was unchanged.
+
 ## Dark mode review checks on 2026-12-31
 
 Review caught clipping twice. The [MVP review](#phase-6) found clipped chart endpoints. On this branch, all 129 tests passed while a short window hid the save indicator. The screenshot test counted markers and found the status text without checking how much was in view.
@@ -47,7 +57,7 @@ An automated Chrome walkthrough covered all five sections in both modes at 1366 
 
 ## Branch CI on 2026-12-31
 
-The [workflow](../.github/workflows/ci.yml) on top of `ad60c20` passed actionlint. The Linux Gitleaks download matched its published checksum. In a disposable checkout, the scans passed on clean files and rejected a synthetic token both in a file and later in history alone. A forced Chrome failure produced `playwright-report/index.html`. The hosted job and artifact upload await a branch push.
+The [workflow](../.github/workflows/ci.yml) on top of `ad60c20` passed actionlint. The Linux Gitleaks download matched its published checksum. In a disposable checkout, the scans passed on clean files and rejected a synthetic token both in a file and later in history alone. A forced Chrome failure produced `playwright-report/index.html`. The [dark-mode run](#pipeline-keyboard-moves-in-ci-on-2026-12-31) confirmed the hosted job uploaded the report on failure.
 
 A delayed dashboard import reproduced a frontend test timeout. The [test](../frontend/src/app/App.test.tsx) now preloads the module and passes with the same delay, assertions and timeouts.
 

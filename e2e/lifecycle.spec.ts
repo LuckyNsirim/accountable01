@@ -1,5 +1,5 @@
 import { test, expect } from "./support/test";
-test("SPEC-002 009 042 046 057 130 132 134 capture, close, correct, reopen and clean up", async ({
+test("SPEC-002 009 042 046 049 053 057 130 132 134 capture, close, correct, reopen and clean up", async ({
   page: p,
   request,
 }) => {
@@ -24,8 +24,8 @@ test("SPEC-002 009 042 046 057 130 132 134 capture, close, correct, reopen and c
   await expect(card).toContainText("5%");
   await expect(card).toContainText("Late");
   const url = "/api/deals/" + (await card.getAttribute("id"))!.slice(5);
+  await card.focus();
   const move = async (stage: string, arrows: number) => {
-    await card.focus();
     await p.keyboard.press("Space");
     for (let i = 0; i < Math.abs(arrows); i++)
       await p.keyboard.press(arrows > 0 ? "ArrowRight" : "ArrowLeft");
@@ -35,6 +35,9 @@ test("SPEC-002 009 042 046 057 130 132 134 capture, close, correct, reopen and c
         .locator("[data-stage=" + stage + "] .card")
         .filter({ hasText: "Seasonal order" }),
     ).toBeVisible();
+    // The preview can appear while the rail still shows the previous save.
+    await expect(p.locator(".board")).toHaveAttribute("aria-busy", "false");
+    await expect(card).toBeFocused();
     await expect(p.getByText("Saved locally")).toBeVisible();
     expect((await (await request.get(url)).json()).stage).toBe(stage);
   };
