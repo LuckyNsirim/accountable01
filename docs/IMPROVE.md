@@ -2,7 +2,8 @@
 
 Run this at Deploy, after the review fixes and before the merge.
 
-1. Look at what went wrong on this change: the review's findings, what the person corrected and what the checks caught.
-2. For a mistake that has happened twice, add the correction to AGENTS.md or docs/REVIEW.md, or suggest a change to docs/STANDARDS.md for the person to make. If a tool can catch it, add it to the checks instead.
-3. Remove anything out of date.
-4. Improve this file, so that the next round makes a better change. Keep this as the last step.
+1. Compare the review findings and the person's corrections with what the checks caught. What slipped through, and why?
+2. Look for two independent examples of the same mistake in this change or [STATUS.md](STATUS.md). Count a finding and its retest once. Check what the review fixes already cover.
+3. For a recurring gap, extend the closest automated check. Show that it fails on the broken behavior and passes with the fix. If the correction needs human judgment, add it to [AGENTS.md](../AGENTS.md) or [REVIEW.md](REVIEW.md), or suggest a change to [STANDARDS.md](STANDARDS.md) for the person to make.
+4. Remove outdated or duplicate guidance. Record the evidence and results in [STATUS.md](STATUS.md). Keep outstanding human checks separate from automated results.
+5. As the last step, improve this file using what you learned on this change.

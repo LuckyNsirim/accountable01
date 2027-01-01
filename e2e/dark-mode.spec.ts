@@ -1,4 +1,5 @@
 import { test, expect, type Page, type Locator } from "@playwright/test";
+import { checkFullRail, switchOnRail } from "./support/visibility";
 
 const light = {
   page: "rgb(240, 244, 245)",
@@ -10,23 +11,6 @@ const dark = {
   surface: "rgb(0, 0, 0)",
   ink: "rgb(205, 216, 219)",
 };
-
-function switchOnRail(page: Page) {
-  return page.getByRole("switch", { name: "Dark mode" });
-}
-
-async function checkFullRail(page: Page, message: string) {
-  const rail = page.getByRole("complementary");
-  const status = rail.getByRole("status");
-  await expect(status).toHaveText(message);
-  await page.evaluate(() => document.fonts.ready);
-  const links = rail.getByRole("link");
-  await expect(links).toHaveCount(5);
-  for (const link of await links.all())
-    await expect(link).toBeInViewport({ ratio: 1 });
-  await expect(switchOnRail(page)).toBeInViewport({ ratio: 1 });
-  await expect(status).toBeInViewport({ ratio: 1 });
-}
 
 test("SPEC-011 093 095 the full rail fits a short window in both modes", async ({
   page,

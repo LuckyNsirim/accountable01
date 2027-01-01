@@ -2,6 +2,16 @@
 
 The Windows working tree implements the five Folio screens in the [product specification](spec.md). **Release remains open.**
 
+## Dark mode review checks on 2026-12-31
+
+Review caught clipping twice. The [MVP review](#phase-6) found clipped chart endpoints. On this branch, all 129 tests passed while a short window hid the save indicator. The screenshot test counted markers and found the status text without checking how much was in view.
+
+The [screenshot test](../e2e/screens.spec.ts) now shares [visibility checks](../e2e/support/visibility.ts) with the short-window tests added in `5183075`. It checks all five rail links, the switch and the status before every capture. On Dashboard it also checks all six revenue markers and labels.
+
+At 1366 × 384 on `c7f9039`, the old assertion passed with only 25% of the status box in view. The new check failed. In a separate Chrome test, the checks rejected a partially clipped chart marker and label and passed when both were fully visible.
+
+On Windows with Chrome 158.0.8127.108, `npm run check` passed all 131 tests in the working tree based on `5183075`. A focused run with fresh samples reproduced all four 1600 × 1000 images byte for byte. The [plan](changes/dark-mode/plan.md) tracks the remaining human walkthrough separately.
+
 ## Save status in short windows on 2026-12-31
 
 At `c7f9039`, the 40 px Dark mode switch pushed the save indicator below the viewport in both modes. In Chrome at 1366 × 384, the status text moved from 348.5–364.5 px on `main` to 388.5–404.5 px. Scrolling the page could not reveal it because the rail is fixed. This hid the feedback required by [SPEC-093](spec.md#spec-093) and [SPEC-095](spec.md#spec-095).
@@ -225,7 +235,7 @@ Package review traced Pipeline through the Deals client to the deal service and 
 
 ### Phase 6
 
-6A–6E remain open. [Screens](../e2e/screens.spec.ts) captures all five routes at 1366 × 768, 1600 × 1000, 1320 × 800 and 1024 × 768. Visual inspection found clipped chart endpoints and wrapping action labels. The line and bars now share month centers, and actions stay on one line. The browser checks block non-loopback page requests. The restart scenario also reports offline browser status. These checks do not establish host-level network isolation.
+6A–6E remain open. The initial [screenshot run](../e2e/screens.spec.ts) covered all five routes at 1366 × 768, 1600 × 1000, 1320 × 800 and 1024 × 768. Visual inspection found clipped chart endpoints and wrapping action labels. The line and bars now share month centers, and actions stay on one line. The browser checks block non-loopback page requests. The restart scenario also reports offline browser status. These checks do not establish host-level network isolation.
 
 | Intent | Evidence and outstanding review |
 | --- | --- |

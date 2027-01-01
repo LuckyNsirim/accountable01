@@ -1,13 +1,27 @@
 import { test, expect } from "./support/test";
+import {
+  checkFullRail,
+  expectFullyVisible,
+  switchOnRail,
+} from "./support/visibility";
 import { mkdirSync } from "node:fs";
 import type { Page } from "@playwright/test";
 
-async function capture(page: Page, name: string) {
+async function capture(page: Page, route: string, suffix: string) {
   await page.mouse.move(0, 0);
+  await checkFullRail(page, "Saved locally");
+  if (!route) {
+    await expectFullyVisible(page.locator(".recharts-line-dot"), 6);
+    await expectFullyVisible(page.locator(".revenue-label"), 6);
+  }
+  const name = (route || "dashboard") + "-" + suffix;
   await page.screenshot({ path: "test-results/review/" + name + ".png" });
 }
 
-test("SPEC-007 016 022 024 135 Folio review", async ({ page: p, browser }) => {
+test("SPEC-007 011 016 022 024 026 135 Folio review", async ({
+  page: p,
+  browser,
+}) => {
   test.setTimeout(90000);
   console.log("Chrome", browser.version());
   mkdirSync("test-results/review", { recursive: true });
@@ -27,9 +41,7 @@ test("SPEC-007 016 022 024 135 Folio review", async ({ page: p, browser }) => {
       "deals",
     ]) {
       await p.goto("/" + route);
-      await expect(p.getByText("Saved locally")).toBeVisible();
       if (!route) {
-        await expect(p.locator(".recharts-line-dot")).toHaveCount(6);
         const point = p.locator(".points button").first();
         await point.focus();
         await expect(p.locator("output")).toContainText("2026-07");
@@ -53,10 +65,9 @@ test("SPEC-007 016 022 024 135 Folio review", async ({ page: p, browser }) => {
           p.locator(".lane").first().locator("header + button"),
         ).toHaveText("Add deal");
       }
-      const name = (route || "dashboard") + "-" + width;
-      const toggle = p.getByRole("switch", { name: "Dark mode" });
+      const toggle = switchOnRail(p);
       await expect(toggle).not.toBeChecked();
-      await capture(p, name + (height === 1149 ? "-tall" : ""));
+      await capture(p, route, width + (height === 1149 ? "-tall" : ""));
       if (
         width === 1600 &&
         height === 1000 &&
@@ -65,8 +76,7 @@ test("SPEC-007 016 022 024 135 Folio review", async ({ page: p, browser }) => {
         await toggle.click();
         await expect(toggle).toBeChecked();
         await toggle.blur();
-        await expect(p.getByText("Saved locally")).toBeVisible();
-        await capture(p, name + "-dark");
+        await capture(p, route, width + "-dark");
         await toggle.click();
         await expect(toggle).not.toBeChecked();
       }

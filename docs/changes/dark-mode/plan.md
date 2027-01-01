@@ -40,7 +40,8 @@ Follow the [intent](intent.md) and the [Folio specification](../../spec.md#light
 **Phase 4 — Verify both modes**
 
 - [x] Extend the screenshot run at 1600 × 1000. Keep the existing light checks at every width. Restore light mode after each dark capture.
-- [ ] Run the full checks and complete the comparisons and walkthrough under Proof. Record results and any outstanding review in `docs/STATUS.md`.
+- [x] Run the full checks, compare the screenshots and record the automated walkthrough in [STATUS.md](../../STATUS.md).
+- [ ] Complete the human walkthrough under Proof at both sizes. Resolve the light Pipeline contrast finding and record the results before release.
 
 **Review follow-up — Short windows**
 
@@ -66,8 +67,8 @@ Follow the [intent](intent.md) and the [Folio specification](../../spec.md#light
 **End-to-end tests — Playwright in installed Chrome**
 
 - `e2e/dark-mode.spec.ts` — Start with a fresh profile and a dark device setting. Dashboard opens light with the switch off. Tab to it and press Space. Check focus, checked state and actual page and panel colors immediately. Open Pipeline, reload and verify dark colors and switch state. Click back to light, reload and verify both again.
-- In a second test, open Organizations, Contacts and Deals in dark mode, including a direct record link. Check a form, validation message and dialog against their backgrounds. Confirm chart text and a Pipeline card use the expected colors in the browser.
-- `e2e/screens.spec.ts` — Use the same isolated sample data, date and viewport for all four images. Wait for fonts, six chart points or six lanes, and a settled save indicator. Capture without hover or focus artifacts. Copy only the reviewed images from `test-results/review/` to `docs/changes/dark-mode/` as `dashboard-light.png`, `dashboard-dark.png`, `pipeline-light.png` and `pipeline-dark.png`.
+- Open Organizations, Contacts and Deals in dark mode, including a direct record link. Check a form, validation message and dialog against their backgrounds. Confirm chart text and a Pipeline card use the expected colors in the browser.
+- `e2e/screens.spec.ts` — Use the same isolated sample data, date and viewport for all four images. After fonts load, check that all five rail links, the switch and “Saved locally” are fully visible before each capture. Check all six revenue markers and labels for clipping on Dashboard and wait for six lanes on Pipeline. Capture without hover or focus artifacts. Copy only the reviewed images from `test-results/review/` to `docs/changes/dark-mode/` as `dashboard-light.png`, `dashboard-dark.png`, `pipeline-light.png` and `pipeline-dark.png`.
 
 **Acceptance checks**
 
