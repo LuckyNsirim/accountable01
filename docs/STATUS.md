@@ -2,9 +2,22 @@
 
 The Windows working tree implements the five Folio screens in the [product specification](spec.md). **Release remains open.**
 
-## Dark mode plan on 2026-12-31
+## Dark mode on 2026-12-31
 
-The [dark mode plan](changes/dark-mode/plan.md) maps the [intent](changes/dark-mode/intent.md) and [Folio specification](spec.md#light-and-dark-modes) to four phases. The app still uses light mode only. Implementation, new unit and browser tests, four comparison screenshots and the walkthrough are pending.
+The working tree on `dark-mode` at `1a9a58b` adds the [Dark mode switch](spec.md#light-and-dark-modes) and [shared Folio colors](../frontend/src/styles/tokens.css). Light remains the default. The [preference tests](../frontend/src/app/displayMode.test.ts), [shell test](../frontend/src/app/App.test.tsx) and [Chrome workflows](../e2e/dark-mode.spec.ts) cover storage failures, keyboard use, navigation, reloads and rendered colors. The chart now shows zero counts and keeps digits legible on short bars.
+
+On Windows 10 build 19045 with Chrome 158.0.8127.108, Node 24.14.1 and Python 3.12.12, the baseline passed 120 tests. The production build and `npm run check` passed with 129 tests (40 pytest, 8 Node, 43 Vitest and 38 Playwright). Tests used isolated data. The local CRM database checksum was unchanged.
+
+| December 29 sample data at 1600 × 1000 | Light | Dark |
+| --- | --- | --- |
+| Dashboard | [Light Dashboard](changes/dark-mode/dashboard-light.png) | [Dark Dashboard](changes/dark-mode/dashboard-dark.png) |
+| Pipeline | [Light Pipeline](changes/dark-mode/pipeline-light.png) | [Dark Pipeline](changes/dark-mode/pipeline-dark.png) |
+
+The [screenshot run](../e2e/screens.spec.ts) retained all five light viewports. With fresh samples, both light images matched the baseline pixel for pixel before adding the switch. Afterward, only the switch changed. The Folio references use different sample records and taller viewports.
+
+An automated Chrome walkthrough covered all five sections in both modes at 1366 × 768 and 1600 × 1000. It exercised focus, pointer and keyboard moves, scrolling, chart details, slow loads, empty states, long records, nested dialogs, validation and save results. Only deliberate validation failures logged HTTP 422 responses. With external requests blocked, restarting the services and reopening Chrome with the same profile and origin restored each mode on a direct deal link.
+
+**Open review.** Sampled dark text contrast was at least 5.13:1. The original light Pipeline “Expected” text on New, Proposal, Negotiation and Won headers measured 3.65:1 to 4.27:1. The [plan](changes/dark-mode/plan.md) preserves these light colors. A person still needs to review both modes at both sizes and resolve the contrast finding before release. Offline verification on macOS and Linux remains open.
 
 ## Deploy workflow on 2026-12-31
 

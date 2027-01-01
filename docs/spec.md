@@ -53,6 +53,8 @@ Every page in all five sections, including record pages, has a switch labeled **
 
 Accountable remembers the choice in the current browser profile across navigation, reloads and restarts. Direct links open in the saved mode, even offline. With no saved choice, the switch is off and the app opens in light mode. The device's appearance setting has no effect.
 
+The preference belongs to the current app address. If the browser blocks reading it, Accountable opens in light mode. If saving the preference fails, the selected mode stays active until the page reloads.
+
 Both modes use the same layout, typography and spacing. Apart from the switch, light mode preserves the original Folio appearance. Charts, tooltips, tables, forms, dialogs and messages all follow the selected mode. This includes loading and empty states, validation errors and save results.
 
 ### Desktop layout

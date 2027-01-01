@@ -12,10 +12,6 @@
   box-sizing: border-box;
 }
 body {
-  --ink: #073b4c;
-  --green: #06d6a0;
-  --muted: #526f79;
-  --page: #f0f4f5;
   --rail: 216px;
   --gap: 20px;
   --pad: 32px;
@@ -55,7 +51,7 @@ a[href]:hover {
 }
 :focus-visible,
 :target {
-  outline: 3px solid #118ab2;
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 .row,
@@ -86,16 +82,13 @@ aside {
   width: var(--rail);
   display: flex;
   flex-direction: column;
-  background: var(--ink);
   padding: 32px 16px;
-  color: #cdd8db;
 }
 .brand {
   font-size: 22px;
   letter-spacing: -1px;
   font-weight: 700;
   justify-content: center;
-  color: white;
 }
 nav {
   margin-top: 56px;
@@ -108,15 +101,13 @@ nav a {
   gap: 14px;
   border-radius: 10px;
 }
-nav .active,
 .cta,
 button {
   background: var(--green);
-  color: var(--ink);
+  color: var(--on-bright);
   font-weight: 700;
 }
 .local {
-  margin-top: auto;
   padding: 16px;
   font-size: 13px;
 }
@@ -153,7 +144,7 @@ button {
 .metric,
 section,
 article {
-  background: white;
+  background: var(--surface);
   border-radius: var(--radius);
 }
 .metric {
@@ -239,11 +230,12 @@ small {
   background: var(--page);
 }
 .track div {
+  background: var(--stage);
   height: 20px;
   border-radius: inherit;
 }
 em {
-  background: #edf3f4;
+  background: var(--soft);
   font-size: 12px;
   letter-spacing: 0;
   font-weight: 600;
@@ -260,13 +252,13 @@ h2 em {
   height: 350px;
   overflow: auto;
   scrollbar-width: thin;
-  scrollbar-color: #cdd8db transparent;
+  scrollbar-color: var(--scrollbar) transparent;
   padding-top: 0;
 }
 .feed h2 {
   position: sticky;
   top: 0;
-  background: white;
+  background: var(--surface);
   padding: 22px 0 12px;
 }
 h3 {
@@ -275,7 +267,7 @@ h3 {
   margin: 14px 0 4px;
 }
 h3:first-of-type {
-  color: #b82749;
+  color: var(--overdue);
 }
 .item {
   min-height: 60px;
@@ -288,7 +280,7 @@ h3:first-of-type {
   margin-bottom: 3px;
 }
 .item b + a {
-  color: #116d8c;
+  color: var(--task-link);
   font-weight: 500;
   font-size: 13px;
 }
@@ -312,26 +304,26 @@ time {
   width: 35px;
   height: 35px;
   border-radius: 50%;
-  background: #e1f3fa;
-  color: #096489;
+  background: var(--activity-bg);
+  color: var(--activity);
 }
 .badge.circle-check {
-  background: #d5faf0;
-  color: #066650;
+  background: var(--completed-bg);
+  color: var(--completed);
 }
 .badge.phone {
-  background: #fff0cb;
-  color: #855500;
+  background: var(--call-bg);
+  color: var(--call);
 }
 .badge.arrow-right-left {
-  background: #ffe6db;
-  color: #963d20;
+  background: var(--move-bg);
+  color: var(--move);
 }
 .badge svg {
   width: 17px;
 }
 .alert {
-  color: #bc254a;
+  color: var(--alert);
   font-weight: 600;
 }
 .board {
@@ -364,7 +356,7 @@ header h2 i {
   background: var(--stage);
 }
 header h2 svg {
-  color: #00896a;
+  color: var(--won-check);
 }
 header strong {
   display: block;
@@ -372,6 +364,7 @@ header strong {
   margin: 13px 0 3px;
 }
 header small {
+  color: var(--stage-detail);
   font-size: 12px;
 }
 header small span {
@@ -395,7 +388,7 @@ article {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  box-shadow: 0 2px 4px #073b4c07;
+  box-shadow: 0 2px 4px var(--card-shadow);
 }
 article > b {
   font-size: 16px;
@@ -408,7 +401,7 @@ article > b {
   width: 22px;
   height: 22px;
   color: var(--ink);
-  background: color-mix(in srgb, var(--tint) 36%, white);
+  background: var(--stage-header);
   border-radius: 6px;
   font-weight: 700;
   font-size: 11px;
@@ -447,8 +440,9 @@ article > b {
   font-size: 14px;
 }
 .folio nav .active {
-  color: white;
-  background: var(--ink);
+  color: var(--on-active);
+  background: var(--active);
+  font-weight: 700;
 }
 .folio h1 {
   font-size: 30px;
@@ -457,16 +451,16 @@ article > b {
   margin-bottom: 18px;
 }
 .folio .metric {
-  background: #06d6a0;
+  background: var(--green);
   flex-direction: row-reverse;
   justify-content: space-between;
   padding: 17px 22px;
 }
 .folio .metric:nth-child(2) {
-  background: #ffc145;
+  background: var(--marigold);
 }
 .folio .metric:nth-child(3) {
-  background: #f78c6b;
+  background: var(--coral);
 }
 .folio .symbol {
   background: transparent;
@@ -478,7 +472,7 @@ article > b {
   stroke-width: 1.25;
 }
 .folio .label {
-  color: var(--ink);
+  color: var(--on-bright);
   font-weight: 600;
   font-size: 14px;
   margin-bottom: 3px;
@@ -511,7 +505,7 @@ article > b {
 }
 .folio header {
   padding: 11px 13px;
-  background: color-mix(in srgb, var(--stage) 31%, white);
+  background: var(--stage-header);
   border-radius: 10px;
 }
 .folio header strong {
@@ -519,7 +513,7 @@ article > b {
   font-size: 18px;
 }
 .folio header em {
-  background: white;
+  background: var(--surface);
   margin-left: auto;
 }
 .folio article {

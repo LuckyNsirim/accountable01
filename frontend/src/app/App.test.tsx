@@ -122,6 +122,8 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   client.clear();
+  localStorage.clear();
+  delete document.documentElement.dataset.mode;
   vi.unstubAllGlobals();
 });
 function change(label: string | RegExp, value: string) {
@@ -133,6 +135,44 @@ function click(label: string) {
 function link(name: string) {
   return screen.findByRole("link", { name });
 }
+
+test("SPEC-007 018 changing display mode preserves the filtered list, record and save state", async () => {
+  const { router, writes } = mount("/contacts?search=Ada&status=lead");
+  const person = await link(contact.name);
+  const status = await screen.findByText("Saved locally");
+  const rail = within(screen.getByRole("complementary"));
+  const toggle = rail.getByRole("switch", { name: "Dark mode" });
+  expect(status.previousElementSibling).toBe(toggle);
+  expect(toggle.getAttribute("aria-checked")).toBe("false");
+
+  const location = router.state.location;
+  toggle.focus();
+  fireEvent.click(toggle);
+  expect(document.activeElement).toBe(toggle);
+  expect(toggle.getAttribute("aria-checked")).toBe("true");
+  expect(document.documentElement.dataset.mode).toBe("dark");
+  expect(localStorage.getItem("accountable.displayMode")).toBe("dark");
+  expect(router.state.location).toBe(location);
+  expect(screen.getByDisplayValue("Ada")).toBeTruthy();
+  expect(screen.getByDisplayValue("Lead")).toBeTruthy();
+  expect(status.textContent).toBe("Saved locally");
+
+  fireEvent.click(person);
+  await screen.findByText(note.description);
+  await screen.findByText("Saved locally");
+  expect(router.state.location.pathname).toBe("/contacts/2");
+  expect(rail.getByRole("switch", { checked: true })).toBe(toggle);
+  expect(document.documentElement.dataset.mode).toBe("dark");
+  toggle.focus();
+  fireEvent.click(toggle);
+  expect(document.activeElement).toBe(toggle);
+  expect(toggle.getAttribute("aria-checked")).toBe("false");
+  expect(document.documentElement.dataset.mode).toBe("light");
+  expect(localStorage.getItem("accountable.displayMode")).toBe("light");
+  expect(router.state.location.pathname).toBe("/contacts/2");
+  expect(status.textContent).toBe("Saved locally");
+  expect(writes).not.toHaveBeenCalled();
+});
 
 test("SPEC-023 033 035 related links, contact status and Back restore the list", async () => {
   const { router } = mount("/organizations");

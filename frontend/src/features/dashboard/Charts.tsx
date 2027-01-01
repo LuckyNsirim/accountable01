@@ -5,6 +5,7 @@ import {
   Area,
   BarChart,
   Bar,
+  Rectangle,
   Line,
   XAxis,
   YAxis,
@@ -19,8 +20,8 @@ export function Bands({ stages }: { stages: Stage[] }) {
     <section className="funnel">
       <h2>Open value by stage</h2>
       <div className="bands">
-        {stages.map((s, i) => (
-          <div key={s.stage}>
+        {stages.map((s) => (
+          <div key={s.stage} data-stage={s.stage}>
             <div className="row">
               <b>
                 {title(s.stage)} <em>{s.count}</em>
@@ -33,7 +34,6 @@ export function Bands({ stages }: { stages: Stage[] }) {
                   width:
                     (largest ? (100 * Number(s.value_cents)) / largest : 0) +
                     "%",
-                  background: ["#06d6a0", "#ffc145", "#f78c6b", "#118ab2"][i],
                 }}
               />
             </div>
@@ -67,9 +67,9 @@ export function Sales({ months }: { months: Month[] }) {
         </small>
       </h2>
       <div className="legend">
-        <i style={{ background: "#00785e" }} />
+        <i style={{ background: "var(--revenue)" }} />
         Revenue won (USD)
-        <i style={{ background: "#f78c6b" }} />
+        <i style={{ background: "var(--coral)" }} />
         Deals won
       </div>
       <div className="plot">
@@ -77,14 +77,14 @@ export function Sales({ months }: { months: Month[] }) {
           <ComposedChart data={data} margin={margin}>
             <CartesianGrid
               vertical={false}
-              stroke="#cdd8db"
+              stroke="var(--chart-grid)"
               strokeDasharray="4 4"
             />
             <XAxis hide dataKey="label" scale="band" />
             <YAxis
               width={52}
               interval={0}
-              tick={{ fill: "#526f79" }}
+              tick={{ fill: "var(--muted)" }}
               tickFormatter={(n) =>
                 n >= 100000 ? "$" + n / 100000 + "k" : usd(Math.round(n))
               }
@@ -96,21 +96,21 @@ export function Sales({ months }: { months: Month[] }) {
             <Area
               dataKey="won_cents"
               stroke="none"
-              fill="#00785e"
+              fill="var(--revenue)"
               fillOpacity={0.07}
               isAnimationActive={false}
             />
             <Line
               dataKey="won_cents"
               isAnimationActive={false}
-              stroke="#00785e"
+              stroke="var(--revenue)"
               strokeWidth={3}
-              dot={{ r: 5, fill: "white", strokeWidth: 3 }}
+              dot={{ r: 5, fill: "var(--surface)", strokeWidth: 3 }}
             >
               <LabelList
                 className="revenue-label"
                 position="top"
-                fill="#073b4c"
+                fill="var(--ink)"
                 offset={12}
                 dataKey="revenueLabel"
               />
@@ -124,26 +124,31 @@ export function Sales({ months }: { months: Month[] }) {
               dataKey="label"
               tickLine={false}
               axisLine={false}
-              tick={{ fill: "#526f79" }}
+              tick={{ fill: "var(--muted)" }}
               interval={0}
               height={23}
               padding={{ left: 52 }}
             />
+            {/* An explicit shape keeps zero-height bars in the label data. */}
             <Bar
               dataKey="won_count"
+              shape={<Rectangle />}
               barSize={38}
               isAnimationActive={false}
-              fill="#f78c6b"
+              fill="var(--coral)"
               radius={[4, 4, 0, 0]}
             >
               <LabelList
                 position="center"
-                fill="#073b4c"
+                fill="var(--on-bright)"
+                stroke="var(--count-outline)"
+                strokeWidth={3}
+                paintOrder="stroke"
                 formatter={(v) => Number(v) || ""}
               />
               <LabelList
                 position="top"
-                fill="#073b4c"
+                fill="var(--ink)"
                 formatter={(v) => (Number(v) ? "" : "0")}
               />
             </Bar>

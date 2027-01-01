@@ -21,25 +21,25 @@ Follow the [intent](intent.md) and the [Folio specification](../../spec.md#light
 
 **Phase 1 — Preserve light mode**
 
-- [ ] Run `npm test` before editing. Keep the 1600 × 1000 Dashboard and Pipeline images from `test-results/review/` in a separate temporary folder for comparison.
-- [ ] Extract the current light colors into tokens by purpose, including text on bright fills, focus rings, shadows and translucent backgrounds. Keep the existing stylesheet order.
-- [ ] Migrate the logo, charts and board. Match bands and lanes by stage name. Check for remaining color literals in the production styles and components. Repeat the captures and resolve any visual differences before adding the switch.
+- [x] Run `npm test` before editing. Keep the 1600 × 1000 Dashboard and Pipeline images from `test-results/review/` in a separate temporary folder for comparison.
+- [x] Extract the current light colors into tokens by purpose, including text on bright fills, focus rings, shadows and translucent backgrounds. Keep the existing stylesheet order.
+- [x] Migrate the logo, charts and board. Match bands and lanes by stage name. Check for remaining color literals in the production styles and components. Repeat the captures and resolve any visual differences before adding the switch.
 
 **Phase 2 — Restore the saved appearance**
 
-- [ ] Add the preference tests and confirm they fail before implementing storage. Use one `localStorage` key, `accountable.displayMode`, with only `light` and `dark` as valid values.
-- [ ] Apply the preference on startup, including direct links. Define all mode differences in the token file. Use a `#04232E` page, black rail, panels, cards and dialogs, and Sea Mist text. Keep Midnight on the bright summary tiles and primary actions.
-- [ ] Check the [color and contrast rules](../../spec.md#color-content-and-controls) on forms, tables, feeds and messages. Use a lighter green revenue line, dark stage tints and dark count badges. Run `npm run check:quick`.
+- [x] Add the preference tests and confirm they fail before implementing storage. Use one `localStorage` key, `accountable.displayMode`, with only `light` and `dark` as valid values.
+- [x] Apply the preference on startup, including direct links. Define all mode differences in the token file. Use a `#04232E` page, black rail, panels, cards and dialogs, and Sea Mist text. Keep Midnight on the bright summary tiles and primary actions.
+- [x] Check the [color and contrast rules](../../spec.md#color-content-and-controls) on forms, tables, feeds and messages. Use a lighter green revenue line, dark stage tints and dark count badges. Run `npm run check:quick`.
 
 **Phase 3 — Connect the switch**
 
-- [ ] Add the shell and Playwright tests below. Confirm the missing switch causes the expected failure.
-- [ ] Put one visibly labeled **Dark mode** switch directly above the save indicator in the 180 px rail. Anchor both at the bottom. Expose the switch name and checked state, show its position and provide visible keyboard focus.
-- [ ] On activation, update the document and switch immediately and save the choice. Keep the current page mounted, preserve focus and leave CRM data and save status alone. Run the unit and browser tests again.
+- [x] Add the shell and Playwright tests below. Confirm the missing switch causes the expected failure.
+- [x] Put one visibly labeled **Dark mode** switch directly above the save indicator in the 180 px rail. Anchor both at the bottom. Expose the switch name and checked state, show its position and provide visible keyboard focus.
+- [x] On activation, update the document and switch immediately and save the choice. Keep the current page mounted, preserve focus and leave CRM data and save status alone. Run the unit and browser tests again.
 
 **Phase 4 — Verify both modes**
 
-- [ ] Extend the screenshot run at 1600 × 1000. Keep the existing light checks at every width. Restore light mode after each dark capture.
+- [x] Extend the screenshot run at 1600 × 1000. Keep the existing light checks at every width. Restore light mode after each dark capture.
 - [ ] Run the full checks and complete the comparisons and walkthrough under Proof. Record results and any outstanding review in `docs/STATUS.md`.
 
 ## Risks

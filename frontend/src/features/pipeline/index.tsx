@@ -1,10 +1,4 @@
-import {
-  useEffect,
-  useRef,
-  useState,
-  type KeyboardEvent,
-  type CSSProperties,
-} from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Link } from "react-router-dom";
 import {
   DndContext,
@@ -199,7 +193,7 @@ export function Pipeline({ add }: { add: () => void }) {
         onDragEnd={() => drop(intent)}
       >
         <div className="board" aria-busy={locked}>
-          {board.columns.map((c, i) => {
+          {board.columns.map((c) => {
             const dest = intent?.stage === c.stage ? intent : undefined;
             const before =
               dest &&
@@ -212,22 +206,10 @@ export function Pipeline({ add }: { add: () => void }) {
                   "lane" +
                   (drag && allowed(drag).includes(c.stage) ? " eligible" : "")
                 }
-                style={
-                  {
-                    "--stage": [
-                      "#06d6a0",
-                      "#ffc145",
-                      "#f78c6b",
-                      "#118ab2",
-                      "#06d6a0",
-                      "#cdd8db",
-                    ][i],
-                  } as CSSProperties
-                }
               >
                 <header>
                   <h2>
-                    {i === 4 ? <CheckCircle /> : <i />}
+                    {c.stage === "won" ? <CheckCircle /> : <i />}
                     {title(c.stage)} <em>{c.count}</em>
                   </h2>
                   <strong>{usd(c.value_cents)}</strong>
@@ -235,7 +217,7 @@ export function Pipeline({ add }: { add: () => void }) {
                     Expected <span>{usd(c.expected_cents)}</span>
                   </small>
                 </header>
-                {!i && (
+                {c.stage === "new" && (
                   <button className="primary" disabled={locked} onClick={add}>
                     <Plus /> Add deal
                   </button>

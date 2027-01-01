@@ -6,6 +6,7 @@ import {
   Suspense,
 } from "react";
 import { useNavigation } from "./navigation";
+import { setDisplayMode } from "./displayMode";
 import {
   useNavigate,
   useBlocker,
@@ -166,6 +167,26 @@ function storageMessage() {
   )?.state.error?.message;
 }
 
+function DarkModeSwitch() {
+  const [dark, setDark] = useState(
+    () => document.documentElement.dataset.mode === "dark",
+  );
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={dark}
+      onClick={() => {
+        setDisplayMode(dark ? "light" : "dark");
+        setDark(!dark);
+      }}
+    >
+      Dark mode
+      <span aria-hidden="true" />
+    </button>
+  );
+}
+
 export function App() {
   useNavigation();
   // Include both the deal draft and any nested contact editor.
@@ -195,9 +216,9 @@ export function App() {
       <aside>
         <div className="brand">
           <svg width="37" height="36" viewBox="0 0 37 36" aria-hidden="true">
-            <path fill="#06D6A0" d="M0 32 14 4h10L10 32Z" />
-            <path fill="#FFC145" d="m16 32 10-20 5 10-5 10Z" />
-            <path fill="#F78C6B" d="m29 32 4-8 4 8Z" />
+            <path fill="var(--green)" d="M0 32 14 4h10L10 32Z" />
+            <path fill="var(--marigold)" d="m16 32 10-20 5 10-5 10Z" />
+            <path fill="var(--coral)" d="m29 32 4-8 4 8Z" />
           </svg>
           Accountable
         </div>
@@ -212,6 +233,7 @@ export function App() {
             );
           })}
         </nav>
+        <DarkModeSwitch />
         <div className="local" role="status">
           <HardDrive />
           {saving

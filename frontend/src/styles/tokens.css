@@ -1,0 +1,123 @@
+:root {
+  color-scheme: light;
+  --midnight: #073b4c;
+  --sea-mist: #cdd8db;
+  --green: #06d6a0;
+  --marigold: #ffc145;
+  --coral: #f78c6b;
+  --cerulean: #118ab2;
+  --white: #fff;
+  --on-bright: var(--midnight);
+
+  --page: #f0f4f5;
+  --surface: var(--white);
+  --soft: #edf3f4;
+  --ink: var(--midnight);
+  --muted: #526f79;
+  --link: #116881;
+  --task-link: #116d8c;
+  --active: var(--midnight);
+  --on-active: var(--white);
+  --focus: var(--cerulean);
+  --field-border: #b3c6cc;
+  --switch-track: var(--muted);
+  --switch-thumb: var(--surface);
+  --scrollbar: var(--sea-mist);
+  --backdrop: #04232e55;
+
+  --late-badge: #bc254a;
+  --alert: var(--late-badge);
+  --overdue: #b82749;
+  --error: #a91f41;
+  --danger: #ab2044;
+  --danger-bg: #ffedf2;
+  --activity: #096489;
+  --activity-bg: #e1f3fa;
+  --completed: #066650;
+  --completed-bg: #d5faf0;
+  --call: #855500;
+  --call-bg: #fff0cb;
+  --move: #963d20;
+  --move-bg: #ffe6db;
+
+  --revenue: #00785e;
+  --chart-grid: var(--sea-mist);
+  --count-outline: none;
+  --tooltip: var(--midnight);
+  --on-tooltip: var(--white);
+  --stage-tint: 31%;
+  --stage-detail: var(--muted);
+  --won-check: #00896a;
+  --card-shadow: #073b4c07;
+  --hover-shadow: #073b4c20;
+  --eligible: #118ab211;
+  --marker: var(--cerulean);
+}
+
+:root[data-mode="dark"] {
+  color-scheme: dark;
+  --page: #04232e;
+  --surface: #000;
+  --soft: #183942;
+  --ink: var(--sea-mist);
+  --muted: #9cb5be;
+  --link: #73d3f3;
+  --task-link: var(--link);
+  --active: #10556c;
+  --focus: #58cef2;
+  --field-border: #668792;
+  --switch-track: var(--green);
+  --switch-thumb: var(--on-bright);
+  --scrollbar: var(--field-border);
+  --backdrop: #00151fc2;
+
+  --alert: #ff86a2;
+  --overdue: var(--alert);
+  --error: var(--alert);
+  --danger: #ff9db3;
+  --danger-bg: #411121;
+  --activity: var(--link);
+  --activity-bg: #062f40;
+  --completed: var(--green);
+  --completed-bg: #063b30;
+  --call: var(--marigold);
+  --call-bg: #392903;
+  --move: var(--coral);
+  --move-bg: #3d2016;
+
+  --revenue: var(--green);
+  --chart-grid: #42606b;
+  --count-outline: var(--coral);
+  --tooltip: var(--active);
+  --stage-tint: 36%;
+  --stage-detail: var(--ink);
+  --won-check: var(--green);
+  --card-shadow: #0004;
+  --hover-shadow: #58cef245;
+  --eligible: #118ab266;
+  --marker: var(--focus);
+}
+
+[data-stage] {
+  --stage-header: color-mix(
+    in srgb,
+    var(--stage) var(--stage-tint),
+    var(--surface)
+  );
+}
+[data-stage="new"],
+[data-stage="won"] {
+  --stage: var(--green);
+}
+[data-stage="qualified"] {
+  --stage: var(--marigold);
+}
+[data-stage="proposal"] {
+  --stage: var(--coral);
+}
+[data-stage="negotiation"] {
+  --stage: var(--cerulean);
+}
+[data-stage="lost"] {
+  --stage: var(--sea-mist);
+}

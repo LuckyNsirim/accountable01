@@ -1,12 +1,12 @@
 aside {
-  background: white;
+  background: var(--surface);
   color: var(--muted);
 }
 main {
   overflow-wrap: anywhere;
 }
 main a:not(.cta, .summary, .card) {
-  color: #116881;
+  color: var(--link);
   font-weight: 600;
 }
 main a:hover {
@@ -41,15 +41,40 @@ footer {
   margin: 0;
   width: auto;
   font: 600 14px Instrument;
-  background: #edf3f4;
+  background: var(--soft);
+  color: var(--ink);
   cursor: pointer;
 }
 .folio button.primary {
   background: var(--green);
+  color: var(--on-bright);
 }
 .folio button.danger {
-  color: #ab2044;
-  background: #ffedf2;
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+.folio button[role="switch"] {
+  margin-top: auto;
+  padding: 10px 16px;
+  justify-content: space-between;
+  background: none;
+}
+[role="switch"] span {
+  display: flex;
+  width: 34px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--switch-track);
+}
+[role="switch"] span::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--switch-thumb);
+}
+[role="switch"][aria-checked="true"] span {
+  justify-content: flex-end;
 }
 button:hover {
   filter: brightness(0.95);
@@ -64,11 +89,11 @@ select {
   width: auto;
   height: auto;
   padding: 10px 12px;
-  border: 1px solid #b3c6cc;
+  border: 1px solid var(--field-border);
   border-radius: 8px;
   font: inherit;
   color: inherit;
-  background: white;
+  background: var(--surface);
 }
 .scroll {
   overflow: auto;
@@ -99,6 +124,7 @@ th {
   flex-wrap: nowrap;
 }
 dialog {
+  background: var(--surface);
   margin: 0 0 0 auto;
   border: 0;
   color: var(--ink);
@@ -108,7 +134,7 @@ dialog {
   padding: 0;
 }
 dialog::backdrop {
-  background: #04232e55;
+  background: var(--backdrop);
 }
 form {
   display: flex;
@@ -144,7 +170,7 @@ textarea {
   min-height: 120px;
 }
 [role="alert"] {
-  color: #a91f41;
+  color: var(--error);
 }
 dl {
   display: grid;
@@ -189,7 +215,7 @@ dd {
   cursor: grab;
 }
 .card:hover article {
-  box-shadow: 0 3px 12px #073b4c20;
+  box-shadow: 0 3px 12px var(--hover-shadow);
 }
 .card .due {
   flex-wrap: wrap;
@@ -202,8 +228,8 @@ dd {
   margin-left: auto;
   padding: 2px 7px;
   border-radius: 5px;
-  background: #bc254a;
-  color: white;
+  background: var(--late-badge);
+  color: var(--white);
   font: 700 12px Instrument;
 }
 .alert svg,
@@ -219,14 +245,14 @@ dd {
   min-height: 50vh;
 }
 .eligible {
-  background: #118ab211;
+  background: var(--eligible);
 }
 .marker {
-  box-shadow: 0 -4px #118ab2;
+  box-shadow: 0 -4px var(--marker);
 }
 .marker:empty {
   height: 4px;
-  background: #118ab2;
+  background: var(--marker);
   margin-top: 8px;
 }
 .folio .lane button {
@@ -261,8 +287,8 @@ dd {
   position: absolute;
   bottom: 34%;
   left: 25%;
-  background: var(--ink);
-  color: white;
+  background: var(--tooltip);
+  color: var(--on-tooltip);
   padding: 8px;
   pointer-events: none;
 }
@@ -307,15 +333,11 @@ h2 small {
 .feed h3:not(.alert) {
   color: var(--muted);
 }
-.recharts-text {
-  fill: var(--ink);
-}
 main a:has(> .summary) {
-  color: var(--ink);
   text-decoration: none;
 }
 main .summary {
-  color: var(--ink);
+  color: var(--on-bright);
 }
 .legend i + i {
   margin-left: 18px;
@@ -357,7 +379,6 @@ button,
 .plot .recharts-label {
   font-size: 12px;
   font-weight: 650;
-  fill: var(--ink);
 }
 .plot .recharts-cartesian-axis-tick-value {
   font-size: 12px;
@@ -370,6 +391,6 @@ button,
 }
 .plot .revenue-label {
   paint-order: stroke;
-  stroke: white;
+  stroke: var(--surface);
   stroke-width: 3px;
 }
