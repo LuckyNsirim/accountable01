@@ -15,6 +15,8 @@ On Windows 10 build 19045 with Chrome 158.0.8127.108, Node 24.14.1 and Python 3.
 
 The [screenshot run](../e2e/screens.spec.ts) retained all five light viewports. With fresh samples, both light images matched the baseline pixel for pixel before adding the switch. Afterward, only the switch changed. The Folio references use different sample records and taller viewports.
 
+At `65d8a11`, `npm run check` passed all 129 tests on Windows on the first run, including the Chrome test for switching modes and reloading. A separate Playwright run with fresh samples reproduced all four images above byte for byte. Each light image differed from the pre-switch baseline only within the switch and its label.
+
 An automated Chrome walkthrough covered all five sections in both modes at 1366 × 768 and 1600 × 1000. It exercised focus, pointer and keyboard moves, scrolling, chart details, slow loads, empty states, long records, nested dialogs, validation and save results. Only deliberate validation failures logged HTTP 422 responses. With external requests blocked, restarting the services and reopening Chrome with the same profile and origin restored each mode on a direct deal link.
 
 **Open review.** Sampled dark text contrast was at least 5.13:1. The original light Pipeline “Expected” text on New, Proposal, Negotiation and Won headers measured 3.65:1 to 4.27:1. The [plan](changes/dark-mode/plan.md) preserves these light colors. A person still needs to review both modes at both sizes and resolve the contrast finding before release. Offline verification on macOS and Linux remains open.
